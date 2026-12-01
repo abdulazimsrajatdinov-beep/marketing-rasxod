@@ -104,6 +104,16 @@ body.rp .month{background:#fff;border-color:var(--ln);backdrop-filter:none}body.
 .rep header{border-bottom:3px solid var(--gold)!important}.rep h1{font-weight:800;letter-spacing:-.02em}
 .r tfoot td{background:#1E3A34;color:#fff;border-top:0!important}.tblw{box-shadow:var(--sh);border-radius:16px!important}
 @media print{.r tfoot td{background:#fff!important;color:#000!important;border-top:2px solid #000!important}}
+.bl{width:100px;border:1.5px dashed #D9C79F;border-radius:11px;padding:8px 10px;background:#FFF8EA;cursor:pointer;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-weight:700;font-size:15px;color:var(--tx)}
+.bl:hover{border-color:var(--gold);background:#FFF2D6}.bl small{font-size:11.5px;color:var(--warn);font-weight:700}
+.bl.e{color:#B9B1A4;font-weight:500}
+.blist{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.bi{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.bi span{flex:1;font-weight:600;overflow-wrap:anywhere}.bi b{font-weight:800;white-space:nowrap}
+.bi button{border:0;background:var(--badb);color:var(--bad);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
+.brow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bsum{display:flex;justify-content:space-between;font-weight:800;border-top:2px solid var(--ln);padding-top:10px}
+@media(max-width:760px){.bl{width:100%}}
 /* report */
 .rep{max-width:980px;margin:0 auto;padding:28px 18px 60px}
 .rep header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--tx);padding-bottom:14px;margin-bottom:18px}
@@ -128,6 +138,16 @@ table.r{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
   <label class="f">Limit (sum)<input name="amount" inputmode="numeric" placeholder="Limit qoymaw ushın bos qaldırıń"></label>
   <div class="acts"><button type="button" class="btn sec" id="bfX">Biykar etiw</button><button class="btn">Saqlaw</button></div>
 </form></dialog>
+
+<dialog id="bld"><div class="dlg">
+  <h3>Blogerler</h3><p class="mu" id="blT" style="margin:0"></p>
+  <div class="blist" id="blL"></div>
+  <div class="bsum" id="blS"></div>
+  <form id="blF" class="brow"><label class="f">Bloger atı<input name="n" placeholder="@asad.pegas" required maxlength="80"></label>
+   <label class="f">Tólengen summa<input name="a" inputmode="numeric" placeholder="0" required></label></form>
+  <p class="err" id="blE" hidden></p>
+  <div class="acts"><button type="button" class="btn sec" id="blX">Jabıw</button><button type="submit" form="blF" class="btn">+ Qosıw</button></div>
+</div></dialog>
 
 <dialog id="shd"><div class="dlg">
   <h3>Básshıǵa jiberiw</h3>
@@ -170,13 +190,15 @@ function login(err){
   $("#lf").onsubmit=e=>{e.preventDefault();code=e.target.c.value.trim().toUpperCase();try{localStorage.setItem("mr_code",code)}catch(x){}load()};
 }
 async function load(){
-  try{D=await rpc("mr_data",{p_code:code,p_month:month});M=matrix(D.cells);render()}
+  try{D=await rpc("mr_data",{p_code:code,p_month:month});D.bloggers=D.bloggers||[];M=matrix(D.cells);render()}
   catch(e){if(e.message==="denied"){try{localStorage.removeItem("mr_code")}catch(x){}login(true)}else{$("#app").innerHTML='<div class="wrap"><p class="mu">Internet baylanısın tekseriń hám betti jańalań.</p></div>'}}
 }
 function limitCell(b){const s=rowSum(M,b.id),bu=+(D.budgets[b.id]||0),p=bu?Math.round(s/bu*100):0;
   const k=s>bu?"bad":(p>85?"w":"ok");
   return `<div class="lim">${bu?`<span class="pill ${k}">${s>bu?"Asqan · ":""}${p}%</span><div class="lbar"><i class="${k}" style="width:${Math.min(100,p)}%"></i></div>`:''}
   <span class="mu">${bu?"Limit "+fmt(bu):"Limit joq"}</span><a href="#" data-bud="${b.id}">${bu?"Ózgertiw":"Limit qoyıw"}</a></div>`}
+function blCell(b){const L=D.bloggers.filter(x=>x.branch===b.id),s=L.reduce((a,x)=>a+ +x.amount,0);
+  return `<button type="button" class="bl${L.length?"":" e"}" id="bl-${b.id}" data-blb="${b.id}" aria-label="${esc(b.name)} · Blogerler">${L.length?fmt(s)+`<small>${L.length} bloger</small>`:"+ Bloger"}</button>`}
 function render(){
   const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0),budT=Object.values(D.budgets).reduce((a,v)=>a+ +v,0);
   $("#app").innerHTML=`<div class="wrap">
@@ -187,7 +209,7 @@ function render(){
   <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Summanı katakqa jazıp Enter basıń: ol avtomat saqlanadı. Óshiriw ushın katakty bos qaldırıń.</p>
   <div class="tw"><table class="g"><thead><tr><th>Filial</th>${CATS.map(c=>`<th><span class="h"><span class="dot" style="background:${CC[c]}"></span>${c}</span></th>`).join("")}<th>Jámi</th><th>Limit</th></tr></thead>
   <tbody>${D.branches.map((b,i)=>`<tr><td class="bn"><span class="bw"><span class="av" style="background:${BC[i%6]}" aria-hidden="true">${esc(b.name[0])}</span>${esc(b.name)}</span></td>
-    ${CATS.map(c=>`<td data-l="${c}"><input inputmode="numeric" aria-label="${esc(b.name)} · ${c}" data-b="${b.id}" data-c="${c}" value="${M[b.id]&&M[b.id][c]?fmt(M[b.id][c]):""}" placeholder="0"></td>`).join("")}
+    ${CATS.map(c=>c==="Bloger"?`<td data-l="${c}">${blCell(b)}</td>`:`<td data-l="${c}"><input inputmode="numeric" aria-label="${esc(b.name)} · ${c}" data-b="${b.id}" data-c="${c}" value="${M[b.id]&&M[b.id][c]?fmt(M[b.id][c]):""}" placeholder="0"></td>`).join("")}
     <td class="tot" data-l="Jámi" id="rt-${b.id}">${fmt(rowSum(M,b.id))}</td><td class="lc" data-l="Limit" id="lc-${b.id}">${limitCell(b)}</td></tr>`).join("")}</tbody>
   <tfoot><tr><td class="bn">Jámi</td>${CATS.map(c=>`<td data-l="${c}" id="ct-${c}">${fmt(colSum(M,c))}</td>`).join("")}<td data-l="Barlıǵı" id="ct-all">${fmt(T)}</td><td></td></tr></tfoot></table></div>
   <div class="cats"><div class="card" id="cats"></div><div class="card" id="rank"></div></div></div>`;
@@ -200,7 +222,8 @@ function render(){
   });
   bindBud();
 }
-function bindBud(){document.querySelectorAll("[data-bud]").forEach(a=>a.onclick=ev=>{ev.preventDefault();openBud(a.dataset.bud)})}
+function bindBl(){document.querySelectorAll("[data-blb]").forEach(x=>x.onclick=()=>openBl(x.dataset.blb))}
+function bindBud(){bindBl();document.querySelectorAll("[data-bud]").forEach(a=>a.onclick=ev=>{ev.preventDefault();openBud(a.dataset.bud)})}
 function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[c,colSum(M,c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   $("#cats").innerHTML=`<h2>Rasxod túrleri boyınsha</h2>`+(T?`<div class="stack">${cs.map(([c,v])=>`<i style="width:${v/T*100}%;background:${CC[c]}" title="${c}"></i>`).join("")}</div>`+cs.map(([c,v])=>`<div class="cat"><span class="dot" style="background:${CC[c]}"></span><span>${c}</span><b>${fmt(v)}</b><span class="pc">${Math.round(v/T*100)}%</span></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele summa kiritilmegen.</p>');
   const rs=D.branches.map((b,i)=>[b,rowSum(M,b.id),i]).sort((a,b)=>b[1]-a[1]),mx=rs[0][1]||1;
@@ -210,7 +233,7 @@ function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[
    <div><div class="lbl">Limitler</div><div class="s">${budT?fmt(budT):"—"}</div><div class="s2">${budT?"limit qoyılǵan filiallar":"limit qoyılmaǵan"}</div></div>
    <div><div class="lbl">Eń kóp jumsaǵan</div><div class="s">${T2?esc(tb[0].name):"—"}</div><div class="s2">${T2?fmt(tb[1])+" sum":""}</div></div>
    <div><div class="lbl">Eń úlken rasxod</div><div class="s">${top?top[0]:"—"}</div><div class="s2">${top?Math.round(top[1]/T*100)+"% ulıwma summadan":""}</div></div>`}
-function refreshTotals(){D.branches.forEach(b=>{$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
+function refreshTotals(){D.branches.forEach(b=>{$("#bl-"+b.id).outerHTML=blCell(b);$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
   CATS.forEach(c=>$("#ct-"+c).textContent=fmt(colSum(M,c)));const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0);
   $("#ct-all").textContent=fmt(T);drawCats();bindBud()}
 async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
@@ -218,6 +241,24 @@ async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
   try{await rpc("mr_set_cell",{p_code:code,p_branch:b,p_month:month,p_cat:c,p_amount:v});
     M[b]=M[b]||{};if(v)M[b][c]=v;else delete M[b][c];inp.classList.remove("saving");inp.classList.add("saved");setTimeout(()=>inp.classList.remove("saved"),1200);refreshTotals()}
   catch(e){inp.classList.remove("saving");inp.classList.add("fail");toast("Saqlanbadı. Internetti tekseriń.")}}
+let blB=null;
+function drawBl(){const b=D.branches.find(x=>x.id===blB),L=D.bloggers.filter(x=>x.branch===blB),s=L.reduce((a,x)=>a+ +x.amount,0);
+  $("#blT").textContent=b.name+" · "+mname(month);
+  $("#blL").innerHTML=L.length?L.map(x=>`<div class="bi"><span>${esc(x.name)}</span><b>${fmt(x.amount)}</b><button type="button" data-bdel="${x.id}" aria-label="${esc(x.name)} óshiriw">×</button></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele bloger qosılmaǵan.</p>';
+  $("#blS").innerHTML=`<span>Jámi</span><span>${fmt(s)} sum</span>`;
+  document.querySelectorAll("[data-bdel]").forEach(x=>x.onclick=async()=>{const id=+x.dataset.bdel,it=D.bloggers.find(y=>y.id===id);
+    if(!confirm(it.name+" ("+fmt(it.amount)+" sum) óshirilsin be?"))return;
+    try{await rpc("mr_blog_del",{p_code:code,p_id:id});D.bloggers=D.bloggers.filter(y=>y.id!==id);syncBl();drawBl();toast("Óshirildi")}catch(e){toast("Óshirilmedi. Internetti tekseriń.")}})}
+function syncBl(){const s=D.bloggers.filter(x=>x.branch===blB).reduce((a,x)=>a+ +x.amount,0);M[blB]=M[blB]||{};if(s)M[blB].Bloger=s;else delete M[blB].Bloger;refreshTotals()}
+function openBl(id){blB=id;$("#blE").hidden=true;$("#blF").reset();drawBl();$("#bld").showModal();$("#blF").n.focus()}
+$("#blX").onclick=()=>$("#bld").close();
+$("#blF").a.addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"");e.target.value=d?fmt(+d):""});
+$("#blF").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),a=num(f.a.value);
+  if(!n||!a){$("#blE").textContent="Bloger atın hám summanı jazıń.";$("#blE").hidden=false;return}
+  $("#blE").hidden=true;
+  try{const id=await rpc("mr_blog_add",{p_code:code,p_branch:blB,p_month:month,p_name:n,p_amount:a});
+    D.bloggers.push({id,branch:blB,name:n,amount:a});syncBl();drawBl();f.reset();f.n.focus();toast("Bloger qosıldı")}
+  catch(x){$("#blE").textContent="Saqlanbadı. Internetti tekseriń.";$("#blE").hidden=false}};
 let budB=null;
 function openBud(id){budB=id;const b=D.branches.find(x=>x.id===id);$("#bfT").textContent=b.name+" · "+mname(month);$("#bf").amount.value=D.budgets[id]?fmt(D.budgets[id]):"";$("#bdg").showModal()}
 $("#bfX").onclick=()=>$("#bdg").close();
@@ -249,6 +290,10 @@ async function report(tok,m){
    :`<h2>Rasxod túrleri</h2><div class="tblw"><table class="r"><thead><tr><th>Túri</th><th>Summa</th><th>Úlesi</th></tr></thead><tbody>
      ${CATS.map(c=>{const v=(RM[R.scope]||{})[c]||0;return `<tr><td>${c}</td><td>${v?fmt(v):"—"}</td><td>${v&&T?Math.round(v/T*100)+"%":"—"}</td></tr>`}).join("")}
      </tbody><tfoot><tr><td>Jámi</td><td>${fmt(T)} sum</td><td></td></tr></tfoot></table></div>`;
+  const BL=R.bloggers||[];
+  const blS=BL.length?`<h2>Blogerler</h2><div class="tblw"><table class="r"><thead><tr><th>Bloger</th>${all?"<th>Filial</th>":""}<th>Tólengen summa</th></tr></thead><tbody>
+     ${BL.map(x=>`<tr><td>${esc(x.name)}</td>${all?`<td>${esc(bn[x.branch])}</td>`:""}<td>${fmt(x.amount)}</td></tr>`).join("")}
+     </tbody><tfoot><tr><td>Jámi</td>${all?"<td></td>":""}<td>${fmt(BL.reduce((a,x)=>a+ +x.amount,0))} sum</td></tr></tfoot></table></div>`:"";
   $("#app").innerHTML=`<div class="rep"><header><div><h1>Marketing rasxodları · ${all?"Barlıq filiallar":esc(bn[R.scope])}</h1>
    <div class="sub">${mname(m)} esabatı · tayarlanǵan sáne ${new Date().toLocaleDateString("ru-RU")}</div></div>
    <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><div class="month"><button id="rp" aria-label="Aldıńǵı ay">‹</button><b>${mname(m)}</b><button id="rn" aria-label="Keyingi ay">›</button></div>
@@ -256,7 +301,7 @@ async function report(tok,m){
   <div class="kpis"><div><span>Jumsalǵan</span><b>${fmt(T)} sum</b></div>
    <div><span>Limit</span><b>${budT?fmt(budT)+" sum":"—"}</b></div>
    <div><span>${budT?(spB>budT?"Limitten asqanı":"Limitten qaldıq"):"Eń kóp rasxod"}</span><b>${budT?fmt(Math.abs(budT-spB))+" sum":(T?CATS.map(c=>[c,all?colSum(RM,c):((RM[R.scope]||{})[c]||0)]).sort((a,b)=>b[1]-a[1])[0][0]:"—")}</b></div></div>
-  ${body}</div>`;
+  ${body}${blS}</div>`;
   $("#rp").onclick=()=>nav(-1);$("#rn").onclick=()=>nav(1);
 }
 </script>
