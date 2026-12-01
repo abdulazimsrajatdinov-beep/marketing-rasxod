@@ -118,7 +118,7 @@ body.rp .month{background:#fff;border-color:var(--ln);backdrop-filter:none}body.
 .bl.e{color:#B9B1A4;font-weight:500}
 .blist{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
 .bi{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
-.bi span{flex:1;font-weight:600;overflow-wrap:anywhere}.bi b{font-weight:800;white-space:nowrap}
+.bi span{flex:1;font-weight:600;overflow-wrap:anywhere}.bi span em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.bi b{font-weight:800;white-space:nowrap}
 .bi button{border:0;background:var(--badb);color:var(--bad);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
 .brow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.brow label{min-width:0}.brow input{width:100%;min-width:0}.dlg{overflow-x:hidden}
 .bsum{display:flex;justify-content:space-between;font-weight:800;border-top:2px solid var(--ln);padding-top:10px}
@@ -149,11 +149,12 @@ table.r{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 </form></dialog>
 
 <dialog id="bld"><div class="dlg">
-  <h3>Blogerler</h3><p class="mu" id="blT" style="margin:0"></p>
+  <h3 id="blH">Blogerler</h3><p class="mu" id="blT" style="margin:0"></p>
   <div class="blist" id="blL"></div>
   <div class="bsum" id="blS"></div>
-  <form id="blF" class="brow"><label class="f">Bloger atı<input name="n" placeholder="@asad.pegas" required maxlength="80"></label>
-   <label class="f">Tólengen summa<input name="a" inputmode="numeric" placeholder="0" required></label></form>
+  <form id="blF" class="brow"><label class="f"><span id="blNL">Atı</span><input name="n" placeholder="Rasul" required maxlength="80"></label>
+   <label class="f">Summa<input name="a" inputmode="numeric" placeholder="3 000 000" required></label>
+   <label class="f" style="grid-column:1/-1">Túsindirme (ne ushın)<input name="t" placeholder="30 video" maxlength="200"></label></form>
   <p class="err" id="blE" hidden></p>
   <div class="acts"><button type="button" class="btn sec" id="blX">Jabıw</button><button type="submit" form="blF" class="btn">+ Qosıw</button></div>
 </div></dialog>
@@ -199,15 +200,18 @@ function login(err){
   $("#lf").onsubmit=e=>{e.preventDefault();code=e.target.c.value.trim().toUpperCase();try{localStorage.setItem("mr_code",code)}catch(x){}load()};
 }
 async function load(){
-  try{D=await rpc("mr_data",{p_code:code,p_month:month});D.bloggers=D.bloggers||[];M=matrix(D.cells);render()}
+  try{D=await rpc("mr_data",{p_code:code,p_month:month});D.items=D.items||[];M=matrix(D.cells);render()}
   catch(e){if(e.message==="denied"){try{localStorage.removeItem("mr_code")}catch(x){}login(true)}else{$("#app").innerHTML='<div class="wrap"><p class="mu">Internet baylanısın tekseriń hám betti jańalań.</p></div>'}}
 }
 function limitCell(b){const s=rowSum(M,b.id),bu=+(D.budgets[b.id]||0),p=bu?Math.round(s/bu*100):0;
   const k=s>bu?"bad":(p>85?"w":"ok");
   return `<div class="lim">${bu?`<span class="pill ${k}">${s>bu?"Asqan · ":""}${p}%</span><div class="lbar"><i class="${k}" style="width:${Math.min(100,p)}%"></i></div>`:''}
   <span class="mu">${bu?"Limit "+fmt(bu):"Limit joq"}</span><a href="#" data-bud="${b.id}">${bu?"Ózgertiw":"Limit qoyıw"}</a></div>`}
-function blCell(b){const L=D.bloggers.filter(x=>x.branch===b.id),s=L.reduce((a,x)=>a+ +x.amount,0);
-  return `<button type="button" class="bl${L.length?"":" e"}" id="bl-${b.id}" data-blb="${b.id}" aria-label="${esc(b.name)} · Blogerler">${L.length?fmt(s)+`<small>${L.length} bloger</small>`:"+ Bloger"}</button>`}
+const ITW={Bloger:"bloger"},LAB={Mobilograf:"Mobilograf atı",Brendfeys:"Brendfeys atı",Operator:"Operator atı",SMM:"SMM-shi atı",Bloger:"Bloger atı",Target:"Targetolog atı"};
+const PH={Mobilograf:"Rasul",Brendfeys:"Aysánem",Operator:"Dilnoza",SMM:"Azamat",Bloger:"@asad.pegas",Target:"Bekzat"},TPH={Mobilograf:"30 video",Brendfeys:"8 video túsiriw",Operator:"1 ay jumısı",SMM:"Instagram júrgiziw",Bloger:"1 Reels + 3 stories",Target:"Instagram reklama"};
+function itL(b,c){return D.items.filter(x=>x.branch===b&&x.cat===c)}
+function blCell(b,c){const L=itL(b.id,c),s=L.reduce((a,x)=>a+ +x.amount,0),old=!L.length&&M[b.id]&&M[b.id][c];
+  return `<button type="button" class="bl${L.length||old?"":" e"}" id="bl-${b.id}-${c}" data-blb="${b.id}" data-blc="${c}" aria-label="${esc(b.name)} · ${c}">${L.length?fmt(s)+`<small>${L.length} jazıw</small>`:old?fmt(M[b.id][c])+`<small>atı jazılmaǵan</small>`:"+ Qosıw"}</button>`}
 function render(){
   const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0),budT=Object.values(D.budgets).reduce((a,v)=>a+ +v,0);
   $("#app").innerHTML=`<div class="wrap">
@@ -215,10 +219,10 @@ function render(){
    <div class="month"><button aria-label="Aldıńǵı ay" id="mp">‹</button><b>${mname(month)}</b><button aria-label="Keyingi ay" id="mn">›</button></div>
    <button class="btn sec" id="sh">Básshıǵa jiberiw</button></div>
   <div class="card total" id="kp"></div>
-  <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Filialdıń atın basıp, katakların ashıń. Summanı katakqa jazıp Enter basıń: ol avtomat saqlanadı. Óshiriw ushın katakty bos qaldırıń.</p>
+  <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Filialdıń atın basıp, katakların ashıń. Katakqa basıp, atın, túsindirmesin hám summasın jazıń, mısalı: Rasul · 30 video · 3 000 000.</p>
   <div class="tw"><table class="g"><thead><tr><th>Filial</th>${CATS.map(c=>`<th><span class="h"><span class="dot" style="background:${CC[c]}"></span>${c}</span></th>`).join("")}<th>Jámi</th><th>Limit</th></tr></thead>
   <tbody>${D.branches.map((b,i)=>`<tr class="${OPEN.has(b.id)?"":"cl"}" id="tr-${b.id}"><td class="bn"><button type="button" class="bh" data-tg="${b.id}" aria-expanded="${OPEN.has(b.id)}"><span class="av" style="background:${BC[i%6]}" aria-hidden="true">${esc(b.name[0])}</span><span>${esc(b.name)}</span><span class="ov" id="ov-${b.id}"></span><span class="bt" id="bt-${b.id}">${fmt(rowSum(M,b.id))}<small>sum</small></span><span class="ch" aria-hidden="true">▼</span></button></td>
-    ${CATS.map(c=>c==="Bloger"?`<td data-l="${c}">${blCell(b)}</td>`:`<td data-l="${c}"><input inputmode="numeric" aria-label="${esc(b.name)} · ${c}" data-b="${b.id}" data-c="${c}" value="${M[b.id]&&M[b.id][c]?fmt(M[b.id][c]):""}" placeholder="0"></td>`).join("")}
+    ${CATS.map(c=>`<td data-l="${c}">${blCell(b,c)}</td>`).join("")}
     <td class="tot" data-l="Jámi" id="rt-${b.id}">${fmt(rowSum(M,b.id))}</td><td class="lc" data-l="Limit" id="lc-${b.id}">${limitCell(b)}</td></tr>`).join("")}</tbody>
   <tfoot><tr><td class="bn">Jámi</td>${CATS.map(c=>`<td data-l="${c}" id="ct-${c}">${fmt(colSum(M,c))}</td>`).join("")}<td data-l="Barlıǵı" id="ct-all">${fmt(T)}</td><td></td></tr></tfoot></table></div>
   <div class="cats"><div class="card" id="cats"></div><div class="card" id="rank"></div></div></div>`;
@@ -236,7 +240,7 @@ function render(){
 }
 function overDots(){D.branches.forEach(b=>{const s=rowSum(M,b.id),bu=+(D.budgets[b.id]||0),e=$("#ov-"+b.id);if(!e)return;
   e.style.background=bu?(s>bu?"var(--bad)":(s/bu>.85?"var(--warn)":"var(--ok)")):"transparent";e.title=bu?(s>bu?"Limitten asqan":"Limit ishinde"):""})}
-function bindBl(){document.querySelectorAll("[data-blb]").forEach(x=>x.onclick=()=>openBl(x.dataset.blb))}
+function bindBl(){document.querySelectorAll("[data-blb]").forEach(x=>x.onclick=()=>openBl(x.dataset.blb,x.dataset.blc))}
 function bindBud(){bindBl();document.querySelectorAll("[data-bud]").forEach(a=>a.onclick=ev=>{ev.preventDefault();openBud(a.dataset.bud)})}
 function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[c,colSum(M,c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   $("#cats").innerHTML=`<h2>Rasxod túrleri boyınsha</h2>`+(T?`<div class="stack">${cs.map(([c,v])=>`<i style="width:${v/T*100}%;background:${CC[c]}" title="${c}"></i>`).join("")}</div>`+cs.map(([c,v])=>`<div class="cat"><span class="dot" style="background:${CC[c]}"></span><span>${c}</span><b>${fmt(v)}</b><span class="pc">${Math.round(v/T*100)}%</span></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele summa kiritilmegen.</p>');
@@ -247,7 +251,7 @@ function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[
    <div><div class="lbl">Limitler</div><div class="s">${budT?fmt(budT):"—"}</div><div class="s2">${budT?"limit qoyılǵan filiallar":"limit qoyılmaǵan"}</div></div>
    <div><div class="lbl">Eń kóp jumsaǵan</div><div class="s">${T2?esc(tb[0].name):"—"}</div><div class="s2">${T2?fmt(tb[1])+" sum":""}</div></div>
    <div><div class="lbl">Eń úlken rasxod</div><div class="s">${top?top[0]:"—"}</div><div class="s2">${top?Math.round(top[1]/T*100)+"% ulıwma summadan":""}</div></div>`}
-function refreshTotals(){D.branches.forEach(b=>{$("#bt-"+b.id).innerHTML=fmt(rowSum(M,b.id))+"<small>sum</small>";$("#bl-"+b.id).outerHTML=blCell(b);$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
+function refreshTotals(){D.branches.forEach(b=>{$("#bt-"+b.id).innerHTML=fmt(rowSum(M,b.id))+"<small>sum</small>";CATS.forEach(c=>$("#bl-"+b.id+"-"+c).outerHTML=blCell(b,c));$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
   CATS.forEach(c=>$("#ct-"+c).textContent=fmt(colSum(M,c)));const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0);
   $("#ct-all").textContent=fmt(T);drawCats();bindBud();overDots()}
 async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
@@ -255,23 +259,23 @@ async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
   try{await rpc("mr_set_cell",{p_code:code,p_branch:b,p_month:month,p_cat:c,p_amount:v});
     M[b]=M[b]||{};if(v)M[b][c]=v;else delete M[b][c];inp.classList.remove("saving");inp.classList.add("saved");setTimeout(()=>inp.classList.remove("saved"),1200);refreshTotals()}
   catch(e){inp.classList.remove("saving");inp.classList.add("fail");toast("Saqlanbadı. Internetti tekseriń.")}}
-let blB=null;
-function drawBl(){const b=D.branches.find(x=>x.id===blB),L=D.bloggers.filter(x=>x.branch===blB),s=L.reduce((a,x)=>a+ +x.amount,0);
-  $("#blT").textContent=b.name+" · "+mname(month);
-  $("#blL").innerHTML=L.length?L.map(x=>`<div class="bi"><span>${esc(x.name)}</span><b>${fmt(x.amount)}</b><button type="button" data-bdel="${x.id}" aria-label="${esc(x.name)} óshiriw">×</button></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele bloger qosılmaǵan.</p>';
+let blB=null,blC=null;
+function drawBl(){const b=D.branches.find(x=>x.id===blB),L=itL(blB,blC),s=L.reduce((a,x)=>a+ +x.amount,0);
+  $("#blH").textContent=blC;$("#blT").textContent=b.name+" · "+mname(month);
+  $("#blL").innerHTML=L.length?L.map(x=>`<div class="bi"><span>${esc(x.name)}${x.note?`<em>${esc(x.note)}</em>`:""}</span><b>${fmt(x.amount)}</b><button type="button" data-bdel="${x.id}" aria-label="${esc(x.name)} óshiriw">×</button></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele jazıw qosılmaǵan.</p>';
   $("#blS").innerHTML=`<span>Jámi</span><span>${fmt(s)} sum</span>`;
-  document.querySelectorAll("[data-bdel]").forEach(x=>x.onclick=async()=>{const id=+x.dataset.bdel,it=D.bloggers.find(y=>y.id===id);
+  document.querySelectorAll("[data-bdel]").forEach(x=>x.onclick=async()=>{const id=+x.dataset.bdel,it=D.items.find(y=>y.id===id);
     if(!confirm(it.name+" ("+fmt(it.amount)+" sum) óshirilsin be?"))return;
-    try{await rpc("mr_blog_del",{p_code:code,p_id:id});D.bloggers=D.bloggers.filter(y=>y.id!==id);syncBl();drawBl();toast("Óshirildi")}catch(e){toast("Óshirilmedi. Internetti tekseriń.")}})}
-function syncBl(){const s=D.bloggers.filter(x=>x.branch===blB).reduce((a,x)=>a+ +x.amount,0);M[blB]=M[blB]||{};if(s)M[blB].Bloger=s;else delete M[blB].Bloger;refreshTotals()}
-function openBl(id){blB=id;$("#blE").hidden=true;$("#blF").reset();drawBl();$("#bld").showModal();$("#blF").n.focus()}
+    try{await rpc("mr_item_del",{p_code:code,p_id:id});D.items=D.items.filter(y=>y.id!==id);syncBl();drawBl();toast("Óshirildi")}catch(e){toast("Óshirilmedi. Internetti tekseriń.")}})}
+function syncBl(){const s=itL(blB,blC).reduce((a,x)=>a+ +x.amount,0);M[blB]=M[blB]||{};if(s)M[blB][blC]=s;else delete M[blB][blC];refreshTotals()}
+function openBl(id,c){blB=id;blC=c;$("#blE").hidden=true;$("#blF").reset();$("#blNL").textContent=LAB[c];$("#blF").n.placeholder=PH[c];$("#blF").t.placeholder=TPH[c];drawBl();$("#bld").showModal();$("#blF").n.focus()}
 $("#blX").onclick=()=>$("#bld").close();
 $("#blF").a.addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"");e.target.value=d?fmt(+d):""});
-$("#blF").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),a=num(f.a.value);
-  if(!n||!a){$("#blE").textContent="Bloger atın hám summanı jazıń.";$("#blE").hidden=false;return}
+$("#blF").onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),t=f.t.value.trim(),a=num(f.a.value);
+  if(!n||!a){$("#blE").textContent="Atın hám summanı jazıń.";$("#blE").hidden=false;return}
   $("#blE").hidden=true;
-  try{const id=await rpc("mr_blog_add",{p_code:code,p_branch:blB,p_month:month,p_name:n,p_amount:a});
-    D.bloggers.push({id,branch:blB,name:n,amount:a});syncBl();drawBl();f.reset();f.n.focus();toast("Bloger qosıldı")}
+  try{const id=await rpc("mr_item_add",{p_code:code,p_branch:blB,p_month:month,p_cat:blC,p_name:n,p_note:t,p_amount:a});
+    D.items.push({id,branch:blB,cat:blC,name:n,note:t,amount:a});syncBl();drawBl();f.reset();f.n.focus();toast("Qosıldı")}
   catch(x){$("#blE").textContent="Saqlanbadı. Internetti tekseriń.";$("#blE").hidden=false}};
 let budB=null;
 function openBud(id){budB=id;const b=D.branches.find(x=>x.id===id);$("#bfT").textContent=b.name+" · "+mname(month);$("#bf").amount.value=D.budgets[id]?fmt(D.budgets[id]):"";$("#bdg").showModal()}
@@ -304,10 +308,10 @@ async function report(tok,m){
    :`<h2>Rasxod túrleri</h2><div class="tblw"><table class="r"><thead><tr><th>Túri</th><th>Summa</th><th>Úlesi</th></tr></thead><tbody>
      ${CATS.map(c=>{const v=(RM[R.scope]||{})[c]||0;return `<tr><td>${c}</td><td>${v?fmt(v):"—"}</td><td>${v&&T?Math.round(v/T*100)+"%":"—"}</td></tr>`}).join("")}
      </tbody><tfoot><tr><td>Jámi</td><td>${fmt(T)} sum</td><td></td></tr></tfoot></table></div>`;
-  const BL=R.bloggers||[];
-  const blS=BL.length?`<h2>Blogerler</h2><div class="tblw"><table class="r"><thead><tr><th>Bloger</th>${all?"<th>Filial</th>":""}<th>Tólengen summa</th></tr></thead><tbody>
-     ${BL.map(x=>`<tr><td>${esc(x.name)}</td>${all?`<td>${esc(bn[x.branch])}</td>`:""}<td>${fmt(x.amount)}</td></tr>`).join("")}
-     </tbody><tfoot><tr><td>Jámi</td>${all?"<td></td>":""}<td>${fmt(BL.reduce((a,x)=>a+ +x.amount,0))} sum</td></tr></tfoot></table></div>`:"";
+  const IT=R.items||[];
+  const blS=IT.length?`<h2>Tolıq dizim</h2><div class="tblw"><table class="r"><thead><tr><th>Túri</th><th>Atı</th><th>Túsindirme</th>${all?"<th>Filial</th>":""}<th>Summa</th></tr></thead><tbody>
+     ${CATS.flatMap(c=>IT.filter(x=>x.cat===c).map(x=>`<tr><td>${c}</td><td>${esc(x.name)}</td><td style="white-space:normal;text-align:left">${esc(x.note||"—")}</td>${all?`<td>${esc(bn[x.branch])}</td>`:""}<td>${fmt(x.amount)}</td></tr>`)).join("")}
+     </tbody><tfoot><tr><td>Jámi</td><td></td><td></td>${all?"<td></td>":""}<td>${fmt(IT.reduce((a,x)=>a+ +x.amount,0))} sum</td></tr></tfoot></table></div>`:"";
   $("#app").innerHTML=`<div class="rep"><header><div><h1>Marketing rasxodları · ${all?"Barlıq filiallar":esc(bn[R.scope])}</h1>
    <div class="sub">${mname(m)} esabatı · tayarlanǵan sáne ${new Date().toLocaleDateString("ru-RU")}</div></div>
    <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><div class="month"><button id="rp" aria-label="Aldıńǵı ay">‹</button><b>${mname(m)}</b><button id="rn" aria-label="Keyingi ay">›</button></div>
