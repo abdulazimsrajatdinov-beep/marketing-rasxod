@@ -86,17 +86,26 @@ label.f input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px var(--
 .share{display:flex;flex-direction:column;gap:10px}
 .share .s{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;flex-wrap:wrap}.share .s b{flex:1;min-width:140px}
 @media(max-width:860px){.total{grid-template-columns:1fr 1fr}.total>div:first-child{grid-column:1/-1}.total>div+div{border-left:0;border-top:1px solid var(--ln)}.total>div:nth-child(3){border-left:1px solid var(--ln)}.total>div:nth-child(4){grid-column:1/-1}}
+.tw{background:transparent!important;border:0!important;overflow:visible!important;box-shadow:none!important}
+table.g{min-width:0!important;display:block}.g thead{display:none}.g tbody{display:block}
+.g tbody tr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.g tbody tr:hover{background:#fff}
+.g td{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:0!important;padding:0!important;text-align:left!important;position:static!important;background:transparent!important;white-space:normal}
+.g td::before{content:attr(data-l);font-size:12px;color:var(--mu);font-weight:700}
+.g td.bn{grid-column:1/-1;font-size:17px}.g td.bn::before{display:none}
+.g input,.bl{width:100%}
+.g .lim{align-items:flex-start}.lbar{width:100%}
+.g tfoot{display:block}.g tfoot tr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#1E3A34;color:#fff;border-radius:20px;padding:16px}
+.g tfoot td,.g tfoot td:first-child{background:transparent!important}.g tfoot td::before{color:#A9C2B9}.g tfoot td.bn{grid-column:1/-1}
+.g tr.cl{padding:0}.g tr.cl td:not(.bn){display:none}
+.bh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;cursor:pointer;text-align:left;padding:0;font-weight:700;font-size:17px}
+.g tr.cl .bh{padding:14px 16px}
+.bh .bt{margin-left:auto;font-weight:800;white-space:nowrap}.bh .bt small{font-size:12px;color:var(--mu);font-weight:600;margin-left:3px}
+.bh .ch{width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;flex:none;transition:transform .2s;font-size:14px;color:var(--mu)}
+.g tr:not(.cl) .bh .ch{transform:rotate(180deg)}
+.bh .ov{width:8px;height:8px;border-radius:50%;flex:none}
 @media(max-width:760px){
- .tw{background:transparent;border:0;overflow:visible;box-shadow:none}
- table.g{min-width:0}.g thead{display:none}
- .g tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
- .g td{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:0;padding:0;text-align:left;position:static!important;background:transparent}
- .g td::before{content:attr(data-l);font-size:12px;color:var(--mu);font-weight:700}
- .g td.bn{grid-column:1/-1;font-size:17px}.g td.bn::before{display:none}
- .g input{width:100%}
- .g .lim{align-items:flex-start}.lbar{width:100%}
- .g tfoot{display:block}.g tfoot tr{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1E3A34;color:#fff;border-radius:20px;padding:16px}
- .g tfoot td,.g tfoot td:first-child{background:transparent}.g tfoot td::before{color:#A9C2B9}.g tfoot td.bn{grid-column:1/-1}
+ .g tbody tr,.g tfoot tr{grid-template-columns:1fr 1fr}
  .month b{min-width:110px}.top h1{font-size:20px}
 }
 body.rp::before{display:none}
@@ -179,7 +188,7 @@ const rowSum=(M,b)=>Object.values(M[b]||{}).reduce((a,v)=>a+v,0);
 const colSum=(M,c)=>Object.values(M).reduce((a,r)=>a+(r[c]||0),0);
 
 let code=null;try{code=localStorage.getItem("mr_code")}catch(e){}
-let month=ym(new Date()),D=null,M={};
+let month=ym(new Date()),D=null,M={};const OPEN=new Set();
 const P=new URLSearchParams(location.search);
 if(P.get("r"))report(P.get("r"),P.get("m")||month);else if(code)load();else login();
 
@@ -206,9 +215,9 @@ function render(){
    <div class="month"><button aria-label="Aldıńǵı ay" id="mp">‹</button><b>${mname(month)}</b><button aria-label="Keyingi ay" id="mn">›</button></div>
    <button class="btn sec" id="sh">Básshıǵa jiberiw</button></div>
   <div class="card total" id="kp"></div>
-  <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Summanı katakqa jazıp Enter basıń: ol avtomat saqlanadı. Óshiriw ushın katakty bos qaldırıń.</p>
+  <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Filialdıń atın basıp, katakların ashıń. Summanı katakqa jazıp Enter basıń: ol avtomat saqlanadı. Óshiriw ushın katakty bos qaldırıń.</p>
   <div class="tw"><table class="g"><thead><tr><th>Filial</th>${CATS.map(c=>`<th><span class="h"><span class="dot" style="background:${CC[c]}"></span>${c}</span></th>`).join("")}<th>Jámi</th><th>Limit</th></tr></thead>
-  <tbody>${D.branches.map((b,i)=>`<tr><td class="bn"><span class="bw"><span class="av" style="background:${BC[i%6]}" aria-hidden="true">${esc(b.name[0])}</span>${esc(b.name)}</span></td>
+  <tbody>${D.branches.map((b,i)=>`<tr class="${OPEN.has(b.id)?"":"cl"}" id="tr-${b.id}"><td class="bn"><button type="button" class="bh" data-tg="${b.id}" aria-expanded="${OPEN.has(b.id)}"><span class="av" style="background:${BC[i%6]}" aria-hidden="true">${esc(b.name[0])}</span><span>${esc(b.name)}</span><span class="ov" id="ov-${b.id}"></span><span class="bt" id="bt-${b.id}">${fmt(rowSum(M,b.id))}<small>sum</small></span><span class="ch" aria-hidden="true">▼</span></button></td>
     ${CATS.map(c=>c==="Bloger"?`<td data-l="${c}">${blCell(b)}</td>`:`<td data-l="${c}"><input inputmode="numeric" aria-label="${esc(b.name)} · ${c}" data-b="${b.id}" data-c="${c}" value="${M[b.id]&&M[b.id][c]?fmt(M[b.id][c]):""}" placeholder="0"></td>`).join("")}
     <td class="tot" data-l="Jámi" id="rt-${b.id}">${fmt(rowSum(M,b.id))}</td><td class="lc" data-l="Limit" id="lc-${b.id}">${limitCell(b)}</td></tr>`).join("")}</tbody>
   <tfoot><tr><td class="bn">Jámi</td>${CATS.map(c=>`<td data-l="${c}" id="ct-${c}">${fmt(colSum(M,c))}</td>`).join("")}<td data-l="Barlıǵı" id="ct-all">${fmt(T)}</td><td></td></tr></tfoot></table></div>
@@ -221,7 +230,12 @@ function render(){
     inp.addEventListener("change",()=>save(inp));
   });
   bindBud();
+  document.querySelectorAll("[data-tg]").forEach(x=>x.onclick=()=>{const id=x.dataset.tg,tr=$("#tr-"+id),op=tr.classList.toggle("cl")===false;
+    if(op)OPEN.add(id);else OPEN.delete(id);x.setAttribute("aria-expanded",op)});
+  overDots();
 }
+function overDots(){D.branches.forEach(b=>{const s=rowSum(M,b.id),bu=+(D.budgets[b.id]||0),e=$("#ov-"+b.id);if(!e)return;
+  e.style.background=bu?(s>bu?"var(--bad)":(s/bu>.85?"var(--warn)":"var(--ok)")):"transparent";e.title=bu?(s>bu?"Limitten asqan":"Limit ishinde"):""})}
 function bindBl(){document.querySelectorAll("[data-blb]").forEach(x=>x.onclick=()=>openBl(x.dataset.blb))}
 function bindBud(){bindBl();document.querySelectorAll("[data-bud]").forEach(a=>a.onclick=ev=>{ev.preventDefault();openBud(a.dataset.bud)})}
 function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[c,colSum(M,c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
@@ -233,9 +247,9 @@ function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[
    <div><div class="lbl">Limitler</div><div class="s">${budT?fmt(budT):"—"}</div><div class="s2">${budT?"limit qoyılǵan filiallar":"limit qoyılmaǵan"}</div></div>
    <div><div class="lbl">Eń kóp jumsaǵan</div><div class="s">${T2?esc(tb[0].name):"—"}</div><div class="s2">${T2?fmt(tb[1])+" sum":""}</div></div>
    <div><div class="lbl">Eń úlken rasxod</div><div class="s">${top?top[0]:"—"}</div><div class="s2">${top?Math.round(top[1]/T*100)+"% ulıwma summadan":""}</div></div>`}
-function refreshTotals(){D.branches.forEach(b=>{$("#bl-"+b.id).outerHTML=blCell(b);$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
+function refreshTotals(){D.branches.forEach(b=>{$("#bt-"+b.id).innerHTML=fmt(rowSum(M,b.id))+"<small>sum</small>";$("#bl-"+b.id).outerHTML=blCell(b);$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
   CATS.forEach(c=>$("#ct-"+c).textContent=fmt(colSum(M,c)));const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0);
-  $("#ct-all").textContent=fmt(T);drawCats();bindBud()}
+  $("#ct-all").textContent=fmt(T);drawCats();bindBud();overDots()}
 async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
   inp.classList.remove("saved","fail");inp.classList.add("saving");
   try{await rpc("mr_set_cell",{p_code:code,p_branch:b,p_month:month,p_cat:c,p_amount:v});
