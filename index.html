@@ -119,7 +119,8 @@ body.rp .month{background:#fff;border-color:var(--ln);backdrop-filter:none}body.
 .blist{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
 .bi{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
 .bi span{flex:1;font-weight:600;overflow-wrap:anywhere}.bi span em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--mu)}.bi b{font-weight:800;white-space:nowrap}
-.bi button{border:0;background:var(--badb);color:var(--bad);border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
+.bi button{border:1px solid #F2C4BB;background:var(--badb);color:var(--bad);border-radius:10px;height:36px;padding:0 12px;cursor:pointer;font-size:13px;font-weight:700;flex:none;display:inline-flex;align-items:center;gap:6px}
+.bi button:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
 .brow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}.brow label{min-width:0}.brow input{width:100%;min-width:0}.dlg{overflow-x:hidden}
 .bsum{display:flex;justify-content:space-between;font-weight:800;border-top:2px solid var(--ln);padding-top:10px}
 @media(max-width:760px){.bl{width:100%}}
@@ -262,8 +263,14 @@ async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
 let blB=null,blC=null;
 function drawBl(){const b=D.branches.find(x=>x.id===blB),L=itL(blB,blC),s=L.reduce((a,x)=>a+ +x.amount,0);
   $("#blH").textContent=blC;$("#blT").textContent=b.name+" · "+mname(month);
-  $("#blL").innerHTML=L.length?L.map(x=>`<div class="bi"><span>${esc(x.name)}${x.note?`<em>${esc(x.note)}</em>`:""}</span><b>${fmt(x.amount)}</b><button type="button" data-bdel="${x.id}" aria-label="${esc(x.name)} óshiriw">×</button></div>`).join(""):'<p class="mu" style="margin:0">Bul ayda ele jazıw qosılmaǵan.</p>';
-  $("#blS").innerHTML=`<span>Jámi</span><span>${fmt(s)} sum</span>`;
+  const TR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+  const old=!L.length&&M[blB]&&M[blB][blC];
+  $("#blL").innerHTML=L.length?L.map(x=>`<div class="bi"><span>${esc(x.name)}${x.note?`<em>${esc(x.note)}</em>`:""}</span><b>${fmt(x.amount)}</b><button type="button" data-bdel="${x.id}" aria-label="${esc(x.name)} óshiriw">${TR}Óshiriw</button></div>`).join("")
+    :old?`<div class="bi"><span>Atı jazılmaǵan summa</span><b>${fmt(old)}</b><button type="button" id="bOld">${TR}Óshiriw</button></div>`
+    :'<p class="mu" style="margin:0">Bul ayda ele jazıw qosılmaǵan.</p>';
+  $("#blS").innerHTML=`<span>Jámi</span><span>${fmt(L.length?s:(old||0))} sum</span>`;
+  if(old)$("#bOld").onclick=async()=>{if(!confirm("Atı jazılmaǵan "+fmt(old)+" sum óshirilsin be?"))return;
+    try{await rpc("mr_set_cell",{p_code:code,p_branch:blB,p_month:month,p_cat:blC,p_amount:0});delete M[blB][blC];refreshTotals();drawBl();toast("Óshirildi")}catch(e){toast("Óshirilmedi. Internetti tekseriń.")}};
   document.querySelectorAll("[data-bdel]").forEach(x=>x.onclick=async()=>{const id=+x.dataset.bdel,it=D.items.find(y=>y.id===id);
     if(!confirm(it.name+" ("+fmt(it.amount)+" sum) óshirilsin be?"))return;
     try{await rpc("mr_item_del",{p_code:code,p_id:id});D.items=D.items.filter(y=>y.id!==id);syncBl();drawBl();toast("Óshirildi")}catch(e){toast("Óshirilmedi. Internetti tekseriń.")}})}
