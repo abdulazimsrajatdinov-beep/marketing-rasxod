@@ -187,6 +187,7 @@ const HP=[
  ["Bilim alıw ushın da qarjı kerek (oqıw, kitap, internet).","Ámelde qollanılmaǵan bilim payda bermeydi.","Ekewi bir-birin tolıqtıradı, birin ekinshisinen joqarı qoyıw durıs emes."]],
 [["Jámiyet rawajlanadı, eskirgen hám zıyanlı ádetler qalıwı kerek.","Nicshe: qádiriyatlardı qayta bahalaw zárúr.","Dástúr jaslar ushın túsinikli bolsa ǵana saqlanadı."],
  ["Dástúr — xalıqtıń yadı hám milliy ózgesheligi.","Dástúrler ózgerse, milliy qádiriyatlar joǵaladı.","Nawrız sıyaqlı dástúrler ásirler boyı ózgermey saqlanǵanı ushın qádirli."]]];
+const HW=["úy-jay, azıq-awqat, kiyim, aqsha, jer, texnika, tariyxıy estelikler","ar-namıs, adalıq, doslıq, bilim, mehir-shápáát, iman, watandı súyiw","ana tili, milliy kiyim, Nawrız, milliy taǵamlar, dástúrler, dástanlar, milliy oyınlar","adam ómiri, tınıshlıq, erkinlik, ádalat, teńlik, densawlıq, bilim"];
 const WC=[["Máddiy","#B8913F"],["Ruwxıy","#6C5CE7"],["Milliy","#B4366B"],["Ulıwma adamzatlıq","#1F5FA8"]];
 const R4=[["„Men tek bir nárseni bilemen: men hesh nárse bilmeymen“","Sokrat"],["„Adam — barlıq nárselerdiń ólshemi“","Protagor"],["„Platon — dosım, biraq haqıyqat qádirlirek“","Aristotel"],["„Bilim — kúsh“","Frensis Bekon"],["„Eki nárse meni tańlandıradı: ústimdegi juldızlı aspan hám ishimdegi adep nızamı“","Immanuil Kant"],["„Gózzallıq dúnyanı qutqaradı“","Fyodor Dostoevskiy"]];
 const $=s=>document.querySelector(s);
@@ -321,6 +322,7 @@ function vW(s,c){const aw=st.aw[s.id],cat=st.sel[s.id];
   c.innerHTML=head(s,null,!!cat&&!aw)+`<div class="wrapw"><div class="wbox"><div class="ptr"></div>${wheel}</div><div class="wside">
   ${cat==null?`<p class="hint">Dóńgelekti aylandırıń — qaysı kategoriya shıǵadı?</p><button class="tb" style="--c:var(--ink);min-height:60px;padding:0 30px;font-size:22px" id="spin">🎡 Aylandırıw</button>`:
    `<p class="hint">Kategoriya:</p><div class="catn" style="color:${WC[cat][1]}">${esc(WC[cat][0])}</div><p class="hint">${TEAMS[s.t]} toparı 30 sekundta 3 mısal aytadı. Hár durıs mısal — 5 ball.</p>
+   <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p><b>Mısallar:</b> ${esc(HW[cat])}.</p><p class="mu2">Ayırım qádiriyatlar eki kategoriyaǵa da kiredi (mısalı, bilim — ruwxıy hám ulıwma adamzatlıq). Topar nege sol kategoriyaǵa kirgizgenin túsindirse, durıs dep esaplań.</p></details>
    ${aw?resHTML(true,`${TEAMS[s.t]} toparı +${aw[s.t]||0} ball`):`<div class="marks">${[0,5,10,15].map(p=>`<button class="tb" style="--c:${TC[s.t]}" data-wp="${p}">${p}</button>`).join("")}</div>`}`}</div></div>`;
   if(cat==null)$("#spin").onclick=()=>{const k=Math.floor(Math.random()*WC.length),base=(st.opts[s.id]||0);const target=base+360*5+(360-(k+.5)*seg)-((base%360));
     $("#spin").disabled=true;const w=$("#wh");w.style.transition="transform 3.2s cubic-bezier(.17,.67,.2,1)";requestAnimationFrame(()=>w.style.transform=`rotate(${target}deg)`);
