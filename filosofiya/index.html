@@ -70,6 +70,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sit{font-size:clamp(22px,2.8vw,34px);font-weight:700;line-height:1.3;margin:0 0 10px}
 .hint{color:var(--mu);font-size:clamp(16px,1.8vw,20px);margin:0 0 18px}
 .marks{display:flex;gap:10px;flex-wrap:wrap}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:980px;width:100%;margin-top:6px;text-align:left}
+.pk{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:16px}
+.pk input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink)}.pk b{display:block}.pk small{color:var(--mu)}
+.hl{display:flex;flex-direction:column;gap:10px}
+.hi{display:flex;gap:14px;align-items:center;border:2px solid var(--ln);background:#fff;border-radius:16px;padding:12px 16px;font-size:clamp(18px,2.2vw,26px);font-weight:700;text-align:left}
+.hi .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800}
+.hi small{margin-left:auto;font-size:15px;color:var(--mu)}
+.hi.on{border-color:var(--gold);background:#FBF6EA}.hi.on .l{background:var(--gold);color:#fff}
+.hi.ok{border-color:var(--ok);background:var(--okb)}.hi.bad{border-color:var(--bad);background:var(--badb)}
+.acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.clues{display:flex;flex-direction:column;gap:12px}
+.clue{display:flex;gap:14px;align-items:center;border:2px dashed var(--ln);border-radius:16px;padding:14px 16px;font-size:clamp(18px,2.3vw,28px);font-weight:700;color:var(--mu)}
+.clue.on{border-style:solid;border-color:var(--gold);color:var(--ink);background:#FBF6EA}
+.clue .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800}
+.clue small{margin-left:auto;font-size:15px;color:var(--gold);white-space:nowrap}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 10px}
+.w4{border:2px solid var(--ln);border-radius:18px;padding:26px 10px;text-align:center;font-size:clamp(20px,2.8vw,34px);font-weight:800;background:#fff}
+.w4.ok{border-color:var(--bad);background:var(--badb);color:var(--bad);text-decoration:line-through}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.role{border-radius:16px;padding:14px;text-align:center;background:var(--c);color:#fff}.role b{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(18px,2.2vw,26px)}.role span{font-weight:700}
+.wrapw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;flex:1}
+.wbox{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.wh{width:100%;height:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink);z-index:2}
+.catn{font-family:Cinzel,Georgia,serif;font-size:clamp(32px,4.6vw,58px);font-weight:800;line-height:1.05;margin:0 0 12px}
+.riskrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:6px 0 18px}
+.tb.on{outline:4px solid var(--ink);outline-offset:2px}
+@media(max-width:800px){.pick{grid-template-columns:1fr 1fr}.four{grid-template-columns:1fr 1fr}.wrapw{grid-template-columns:1fr}.roles{grid-template-columns:1fr}}
 .crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;background:var(--bg);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:clamp(15px,1.7vw,19px)}
 .crit b{grid-column:1/-1}.crit i{font-style:normal;font-weight:800;color:var(--gold)}
 @media(max-width:700px){.crit{grid-template-columns:1fr}}
@@ -133,6 +161,15 @@ const R1=[
 ["Qaysısı ulıwma adamzatlıq qádiriyat?","Adam ómiri",["Milliy kiyim","Milliy taǵam","Jergilikli dástúr"]],
 ["Nawrız bayramı qádiriyattıń qaysı túrine kiredi?","Milliy-mádeniy qádiriyat",["Máddiy qádiriyat","Jeke qádiriyat","Siyasiy qádiriyat"]]];
 const R2=[["Úy-jay","m",0],["Ar-namıs","r",1],["Aqsha","m",2],["Doslıq","r",0],["Azıq-awqat","m",1],["Haqıyqat","r",2],["Altın","m",0],["Watandı súyiw","r",1],["Mehir-shápáát","r",2]];
+const RH=[["Maslou piramidasın tómennen joqarıǵa qaray dúziń",["Fiziologiyalıq mútájlikler","Qáwipsizlik","Muhabbat hám tiyislilik","Húrmet","Ózin-ózi ámelge asırıw"]],
+["Antik grek filosofların erterek jasaǵanınan baslap dúziń",["Fales","Pifagor","Sokrat","Platon","Aristotel"]],
+["Bul filosoflardı erterek tuwılǵanınan baslap dúziń",["Rene Dekart","Immanuil Kant","Gegel","Fridrix Nicshe","Jan-Pol Sartr"]]];
+const RF=[["Platon",["Antik Greciya, b.e.sh. V–IV ásirler","„Ideyalar dúnyası“ táliymatınıń avtorı","„Mámleket“ shıǵarmasın jazǵan, Sokrattıń shákirti"]],
+["Immanuil Kant",["XVIII ásir, Germaniya","Klassikalıq nemis filosofiyasınıń tiykarın salıwshı","„Sap aqıldı sınaw“ shıǵarmasınıń avtorı"]],
+["Ábu Nasr ál-Farabiy",["IX–X ásirler, Shıǵıs oyshılı","Aristotelden keyin „Ekinshi muǵallim“ dep atalǵan","„Pazıyletli qala adamlarınıń kózqarasları“ shıǵarmasınıń avtorı"]]];
+const RA=[[["Adalıq","Doslıq","Mashina","Ar-namıs"],"Mashina","Qalǵanları — ruwxıy qádiriyatlar, mashina — máddiy."],
+[["Sokrat","Platon","Aristotel","Kant"],"Kant","Qalǵanları — antik grek filosofları, Kant — XVIII ásir nemis filosofı."],
+[["Haqıyqat","Izgilik","Gózzallıq","Baylıq"],"Baylıq","Qalǵanları — Platonnıń joqarǵı qádiriyatlar úshligi."]];
 const R3=[
 ["Jolda aqshası kóp hámiyan taptıń. Ishinde iyesiniń telefon nomeri de bar. Ne isleyseń?","Adalıq yamasa payda?"],
 ["Jaqın dosıń imtixanda kóshirip jazıwǵa járdem bergenińdi soraydı. Ne isleyseń?","Doslıq yamasa adalıq?"],
@@ -141,30 +178,43 @@ const H3=[
 "Kúshli juwap — iyesine qaytarıw: adalıq hám ar-namıs paydadan joqarı. Kant (kategoriyalıq imperativ): hámme tapqanın ózine alsa, jámiyette isenim joǵaladı. Jaqsı dálil: „Men de joǵaltsam, qaytarıwın qáleymen“.",
 "Kúshli juwap — basqasha járdem beriw (birge tayarlanıw). Haqıyqıy doslıq adalıq penen qarama-qarsı emes. Sokrat: „Bilim — izgilik“ — kóshiriw dostıń bilimine járdem bermeydi. Jaqsı dálil: „Haqıyqıy dos jaman isti qollamaydı“.",
 "Eki tárep te durıs bolıwı múmkin. Kúshli juwap ekewin teńlestiredi: shańaraq aldındaǵı minnet hám kásip. Mısal: „Janında qalıp onlayn jumıs izleymen“ yamasa „Barıp, jiyi kelip turaman“. Maslou: ózin ámelge asırıw — piramidanıń eń joqarǵı basqıshı."];
+const RP=["„Aqsha baxıt ákelmeydi“","„Bilim baylıqtan qádirli“","„Dástúrler zamanǵa qaray ózgeriwi kerek“"];
+const WC=[["Máddiy","#B8913F"],["Ruwxıy","#6C5CE7"],["Milliy","#B4366B"],["Ulıwma adamzatlıq","#1F5FA8"]];
 const R4=[["„Men tek bir nárseni bilemen: men hesh nárse bilmeymen“","Sokrat"],["„Adam — barlıq nárselerdiń ólshemi“","Protagor"],["„Platon — dosım, biraq haqıyqat qádirlirek“","Aristotel"],["„Bilim — kúsh“","Frensis Bekon"],["„Eki nárse meni tańlandıradı: ústimdegi juldızlı aspan hám ishimdegi adep nızamı“","Immanuil Kant"],["„Gózzallıq dúnyanı qutqaradı“","Fyodor Dostoevskiy"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-/* Ádimler */
-const S=[{k:"start"},{k:"intro",r:1}];
-R1.forEach((q,i)=>S.push({k:"r1",i,t:i%3}));S.push({k:"intro",r:2});
-R2.forEach((q,i)=>S.push({k:"r2",i,t:q[2]}));S.push({k:"intro",r:3});
-R3.forEach((q,i)=>S.push({k:"r3",i,t:i}));S.push({k:"intro",r:4});
-R4.forEach((q,i)=>S.push({k:"r4",i}));S.push({k:"end"});
-S.forEach((s,i)=>s.id=s.k+(s.i??s.r??"")+"_"+i);
+/* Turlar */
+const ROUNDS=[
+{k:"b",t:"Blic-soraw",d:"Hár toparǵa gezek penen 5 soraw. Durıs juwap — 10 ball. Qáte bolsa, basqa topar juwap berip 5 ball ala aladı.",tm:"30 sekund",n:R1.length,pts:"10 / 5"},
+{k:"m",t:"Máddiy me, ruwxıy ma?",d:"Ekrandaǵı sóz qádiriyattıń qaysı túrine kiredi? Hár toparǵa 3 sóz, hár durıs juwap — 5 ball.",tm:"15 sekund",n:R2.length,pts:"5"},
+{k:"h",t:"Ierarxiya dúziw",d:"Topar 5 elementti durıs tártipke qoyadı. Hár durıs ornı ushın — 2 ball (jámi 10).",tm:"45 sekund",n:RH.length,pts:"0–10"},
+{k:"f",t:"Filosofty tap",d:"Belgiler gezek penen ashıladı. 1-belgiden tapsa — 15, 2-den — 10, 3-ten — 5 ball.",tm:"20 sekund hár belgige",n:RF.length,pts:"15 / 10 / 5"},
+{k:"a",t:"Artıqshasın tap",d:"4 sózdiń qaysısı artıqsha? Durıs tawıp, túsindirse — 10 ball, tek tapsa — 5 ball.",tm:"30 sekund",n:RA.length,pts:"10 / 5"},
+{k:"j",t:"Ómirlik jaǵday",d:"Topar 1 minut aqıldasadı hám qaysı qádiriyattı tańlaytuǵının dálilleydi. Ball: qádiriyattı ataw 0–5 · dálil 0–5 · filosof yamasa túsinik 0–5 · topar birligi 0–5.",tm:"60 sekund · jámi 20 ball",n:R3.length,pts:"0–20"},
+{k:"p",t:"Pikir-taras",d:"Bir topar pikirdi qollaydı, ekinshisi qarsı shıǵadı, úshinshisi tóreshi boladı. Jeńgen topar — 15, ekinshisi — 5 ball. Wazıypalar hár ret almasadı.",tm:"hár tárepke 60 sekund",n:RP.length,pts:"15 / 5"},
+{k:"w",t:"Qádiriyatlar dóńgelegi",d:"Dóńgelek aylanıp, bir kategoriyada toqtaydı. Topar 30 sekundta sol kategoriyaǵa 3 mısal aytadı. Hár durıs mısal — 5 ball.",tm:"30 sekund",n:3,pts:"0–15"},
+{k:"q",t:"Final · Ullı oylar",d:"Pikirdiń avtorın úsh topar da qaǵazǵa jazadı hám birden kórsetedi. Hár durıs juwap — 15 ball. Táwekel ×2: hár topar finalda bir ret ballın eki esege tige aladı (durıs — 30, qáte — −15).",tm:"30 sekund",n:R4.length,pts:"15 / táwekel"}];
 
 let st;
-function fresh(){return {pos:0,adj:[0,0,0],aw:{},sel:{},opts:{}}}
-try{st=JSON.parse(localStorage.getItem("fil_game"))||fresh()}catch(e){st=fresh()}
-const save=()=>{try{localStorage.setItem("fil_game",JSON.stringify(st))}catch(e){}};
+function fresh(on){return {pos:0,adj:[0,0,0],aw:{},sel:{},opts:{},mk:{},risk:{},on:on||ROUNDS.map(r=>r.k)}}
+try{st=JSON.parse(localStorage.getItem("fil_game_v2"))||fresh();if(!st.on)st.on=ROUNDS.map(r=>r.k);st.mk=st.mk||{};st.risk=st.risk||{}}catch(e){st=fresh()}
+const save=()=>{try{localStorage.setItem("fil_game_v2",JSON.stringify(st))}catch(e){}};
+let S=[];
+function build(){S=[{k:"start"}];let rn=0;
+  ROUNDS.forEach(R=>{if(!st.on.includes(R.k))return;rn++;S.push({k:"intro",R,rn});
+    for(let i=0;i<R.n;i++){const t=R.k==="b"?i%3:R.k==="m"?R2[i][2]:R.k==="q"?null:i%3;S.push({k:R.k,i,t,R,rn})}});
+  S.push({k:"end"});S.forEach((s,i)=>s.id=s.k+(s.i??"")+(s.k==="intro"?s.R.k:""));
+  if(st.pos>=S.length)st.pos=S.length-1}
+build();
 const score=t=>st.adj[t]+Object.values(st.aw).reduce((a,w)=>a+(w[t]||0),0);
 let lastSc=[0,1,2].map(score);
 
 function board(turn){
   $("#board").innerHTML=TEAMS.map((n,t)=>`<div class="team${turn===t?" turn":""}" style="--c:${TC[t]}"><span class="nm">${n}</span><span class="sc" id="sc${t}">${score(t)}</span><span class="adj"><button data-a="${t}" data-d="1" aria-label="${n} +1">+</button><button data-a="${t}" data-d="-1" aria-label="${n} −1">−</button></span></div>`).join("");
   document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{st.adj[+b.dataset.a]+=+b.dataset.d;save();refreshScores()});
-  [0,1,2].forEach(t=>{if(score(t)!==lastSc[t]){const e=$("#sc"+t);e.classList.add("bump")}});lastSc=[0,1,2].map(score);
+  lastSc=[0,1,2].map(score);
 }
 function refreshScores(){[0,1,2].forEach(t=>{const e=$("#sc"+t);if(!e)return;e.textContent=score(t);if(score(t)!==lastSc[t]){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}});lastSc=[0,1,2].map(score)}
 function award(id,obj){st.aw[id]=obj;save();refreshScores()}
@@ -178,67 +228,121 @@ function tick(){if(!$("#tm"))return clearInterval(tid);
   $("#tp").textContent=paused?"▶":"❚❚";if(tLeft<=0)clearInterval(tid)}
 function stopT(){clearInterval(tid)}
 const timerHTML=`<span class="timer"><button class="tb ghost" id="tp" aria-label="Toqtatıw yamasa dawam ettiriw">❚❚</button><button class="tb ghost" id="tr" aria-label="Qaytadan">↺</button><b id="tm"></b></span>`;
+const tbar='<div class="tbar"><i id="tbi"></i></div>';
 function bindTimer(sec){$("#tp").onclick=()=>{if(paused){paused=false;tEnd=Date.now()+tLeft*1000;tid=setInterval(tick,250)}else{paused=true;clearInterval(tid);tick()}};$("#tr").onclick=()=>timer(sec);timer(sec)}
-
-const RN={1:["1-tur · Blic-soraw","Hár toparǵa gezek penen 5 soraw. Durıs juwap — 10 ball. Qáte bolsa, basqa topar juwap berip 5 ball ala aladı.","30 sekund"],
-2:["2-tur · Máddiy me, ruwxıy ma?","Ekrandaǵı sóz qádiriyattıń qaysı túrine kiredi? Hár toparǵa 3 sóz, hár durıs juwap — 5 ball.","15 sekund"],
-3:["3-tur · Ómirlik jaǵday","Topar 1 minut aqıldasadı hám qaysı qádiriyattı tańlaytuǵının dálilleydi. Ball: qádiriyattı ataw 0–5 · dálil 0–5 · filosof yamasa túsinik 0–5 · topar birligi 0–5.","60 sekund · jámi 20 ball"],
-4:["Final · Ullı oylar","Pikirdiń avtorın úsh topar da qaǵazǵa jazadı hám birden kórsetedi. Hár durıs juwap — 15 ball.","30 sekund"]};
 const cols=()=>`<div class="cols">${TEAMS.map((n,t)=>`<div class="col" style="--c:${TC[t]};height:${[120,150,120][t]}px"><span>${n}</span></div>`).join("")}</div>`;
+const tagT=t=>t!=null?`<span class="tag t" style="--c:${TC[t]}">${TEAMS[t]} toparı</span>`:`<span class="tag">Úsh topar da</span>`;
+const head=(s,extra,live)=>`<div class="meta"><span class="tag">${s.rn}-tur · ${s.i+1}/${s.R.n}</span>${extra??tagT(s.t)}${live?timerHTML:""}</div>${live?tbar:""}`;
+const resHTML=(ok,txt)=>`<div class="res ${ok?"ok":"bad"}">${txt}</div>`;
 
 function render(){
-  stopT();const s=S[st.pos],c=$("#card");board(s.t);
+  stopT();const s=S[st.pos],c=$("#card");board(s.t??null);
   $("#prog").textContent=(st.pos+1)+" / "+S.length;$("#prev").disabled=st.pos===0;$("#next").textContent=st.pos===S.length-1?"Juwmaq":"Keyingi →";
-  if(s.k==="start"){c.innerHTML=`<div class="intro">${cols()}<div style="height:30px"></div><h1>Qádiriyatlar dóńgelegi</h1><p>Filosofiya · „Qádiriyatlar“ teması boyınsha úsh topar oyını</p>
-    <div class="rule"><b>1-tur</b><span>Blic-soraw · 15 soraw</span><span>10 / 5 ball</span><b>2-tur</b><span>Máddiy me, ruwxıy ma? · 9 sóz</span><span>5 ball</span><b>3-tur</b><span>Ómirlik jaǵday · 3 jaǵday</span><span>0–20 ball</span><b>Final</b><span>Ullı oylar · 6 pikir</span><span>15 ball</span></div></div>`;return}
-  if(s.k==="intro"){const r=RN[s.r];c.innerHTML=`<div class="intro"><h1>${r[0]}</h1><p>${r[1]}</p><p><b>${r[2]}</b></p></div>`;return}
-  if(s.k==="end")return endView(c);
-  const tg=s.t!=null?`<span class="tag t" style="--c:${TC[s.t]}">${TEAMS[s.t]} toparı</span>`:`<span class="tag">Úsh topar da</span>`;
-  if(s.k==="r1"){const q=R1[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix([q[1],...q[2]]);save()}const O=st.opts[s.id],aw=st.aw[s.id],sel=st.sel[s.id];
-    c.innerHTML=`<div class="meta"><span class="tag">1-tur · ${s.i+1}/15</span>${tg}${aw?"":timerHTML}</div>${aw?"":'<div class="tbar"><i id="tbi"></i></div>'}
-    <p class="q">${esc(q[0])}</p><div class="opts">${O.map((o,i)=>`<button class="opt${aw&&o===q[1]?" ok":""}${sel===o&&o!==q[1]?" bad":""}" data-o="${i}" ${aw||sel?"disabled":""}><span class="l">${"ABCD"[i]}</span>${esc(o)}</button>`).join("")}</div><div id="ex"></div>`;
-    const ex=()=>{const w=st.aw[s.id],e=$("#ex");if(!w){if(st.sel[s.id]){e.innerHTML=`<div class="steal"><b>Qáte. Basqa topar juwap beredi:</b>${[0,1,2].filter(t=>t!==s.t).map(t=>`<button class="tb" style="--c:${TC[t]}" data-st="${t}">${TEAMS[t]} durıs (+5)</button>`).join("")}<button class="tb ghost" data-st="-1">Hesh kim / juwaptı kórsetiw</button></div>`;
-          e.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const t=+b.dataset.st;award(s.id,t<0?{}:{[t]:5});render()})}return}
-      const who=Object.keys(w);e.innerHTML=`<div class="res ${who.length?"ok":"bad"}">${who.length?`✓ ${TEAMS[who[0]]} toparı +${w[who[0]]} ball`:"Hesh kim tappadı."} Durıs juwap: ${esc(q[1])}</div>`};
-    if(!aw&&!sel)c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o];stopT();
-      if(o===q[1]){award(s.id,{[s.t]:10});render()}else{st.sel[s.id]=o;save();render()}});
-    if(!aw&&!sel)bindTimer(30);ex();return}
-  if(s.k==="r2"){const q=R2[s.i],aw=st.aw[s.id],sel=st.sel[s.id],L={m:"Máddiy",r:"Ruwxıy"};
-    c.innerHTML=`<div class="meta"><span class="tag">2-tur · ${s.i+1}/9</span>${tg}${aw?"":timerHTML}</div>${aw?"":'<div class="tbar"><i id="tbi"></i></div>'}
-    <p class="hint" style="text-align:center">Bul qádiriyattıń qaysı túrine kiredi?</p><div class="big">${esc(q[0])}</div>
-    <div class="two">${["m","r"].map(k=>`<button class="opt${aw&&k===q[1]?" ok":""}${aw&&sel===k&&k!==q[1]?" bad":""}" data-k="${k}" ${aw?"disabled":""}>${L[k]}</button>`).join("")}</div>
-    ${aw?`<div class="res ${sel===q[1]?"ok":"bad"}">${sel===q[1]?`✓ ${TEAMS[s.t]} +5 ball`:`Qáte. Durıs juwap: ${L[q[1]]}`}</div>`:""}`;
-    if(!aw){c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{stopT();st.sel[s.id]=b.dataset.k;award(s.id,b.dataset.k===q[1]?{[s.t]:5}:{});render()});bindTimer(15)}return}
-  if(s.k==="r3"){const q=R3[s.i],aw=st.aw[s.id],v=aw?(aw[s.t]||0):null;
-    c.innerHTML=`<div class="meta"><span class="tag">3-tur · ${s.i+1}/3</span>${tg}${timerHTML}</div><div class="tbar"><i id="tbi"></i></div>
-    <p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])}</p>
-    <div class="crit"><b>Bahalaw ólshemi (jámi 20 ball):</b><span>Qádiriyattı anıq ataw — <i>0–5</i></span><span>Nege tańlaǵanın dálillew — <i>0–5</i></span><span>Filosof yamasa túsinik penen baylanıstırıw — <i>0–5</i></span><span>Topardıń birligi, anıq hám qısqa sóylew — <i>0–5</i></span></div>
-    <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p>${esc(H3[s.i])}</p><p class="mu2">Jaqsı juwap — 15–20 ball, ortasha — 5–10 ball.</p></details>
-    <div class="marks">${[0,5,10,15,20].map(p=>`<button class="tb${v===p?" on":""}" style="--c:${TC[s.t]}" data-p="${p}">${p}</button>`).join("")}</div>
-    ${aw?`<div class="res ok">${TEAMS[s.t]} toparı +${v} ball</div>`:""}`;
-    c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.p});render()});
-    if(!aw)bindTimer(60);else{$("#tp").closest(".timer").remove();$(".tbar").remove()}return}
-  if(s.k==="r4"){const q=R4[s.i],shown=!!st.sel[s.id],aw=st.aw[s.id]||{};
-    c.innerHTML=`<div class="meta"><span class="tag">Final · ${s.i+1}/6</span>${tg}${shown?"":timerHTML}</div>${shown?"":'<div class="tbar"><i id="tbi"></i></div>'}
-    <p class="q quote" style="text-align:center">${esc(q[0])}</p>
-    ${shown?`<div class="ans">— ${esc(q[1])}</div><p class="hint" style="text-align:center">Qaysı toparlar durıs tapqan? Basıp belgileń (+15).</p>
-      <div class="chk">${TEAMS.map((n,t)=>`<button class="tb" style="--c:${TC[t]}" data-c="${t}" aria-pressed="${!!aw[t]}">${aw[t]?"✓ ":""}${n}</button>`).join("")}</div>`
-      :`<div style="text-align:center;margin-top:auto"><button class="tb" style="--c:var(--ink);min-height:56px;padding:0 28px" id="show">Avtorın kórsetiw</button></div>`}`;
-    if(!shown){bindTimer(30);$("#show").onclick=()=>{stopT();st.sel[s.id]=1;if(!st.aw[s.id])st.aw[s.id]={};save();render()}}
-    else c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=+b.dataset.c,w={...(st.aw[s.id]||{})};if(w[t])delete w[t];else w[t]=15;award(s.id,w);render()});return}
+  ({start:vStart,intro:vIntro,end:vEnd,b:vB,m:vM,h:vH,f:vF,a:vA,j:vJ,p:vP,w:vW,q:vQ})[s.k](s,c);
 }
-function endView(c){
+function vStart(s,c){
+  const started=Object.keys(st.aw).length>0;
+  c.innerHTML=`<div class="intro">${cols()}<div style="height:30px"></div><h1>Qádiriyatlar dóńgelegi</h1><p>Filosofiya · „Qádiriyatlar“ teması boyınsha úsh topar oyını</p>
+  <p class="hint" style="margin-top:10px">Oyınǵa qaysı turlar kirsin? ${started?"<b>(Oyın baslanǵan — ózgertiw ushın „Jańa oyın“ basıń)</b>":"Belgilerdi alıp taslasańız, sol tur ótkizilip jiberiledi."}</p>
+  <div class="pick">${ROUNDS.map(R=>`<label class="pk"><input type="checkbox" data-r="${R.k}" ${st.on.includes(R.k)?"checked":""} ${started?"disabled":""}><span><b>${esc(R.t)}</b><small>${R.n} ádim · ${esc(R.pts)} ball</small></span></label>`).join("")}</div></div>`;
+  c.querySelectorAll("[data-r]").forEach(x=>x.onchange=()=>{const on=ROUNDS.map(R=>R.k).filter(k=>k===x.dataset.r?x.checked:st.on.includes(k));if(!on.length){x.checked=true;return}st.on=on;build();save();$("#prog").textContent=(st.pos+1)+" / "+S.length});
+}
+function vIntro(s,c){const R=s.R;c.innerHTML=`<div class="intro"><h1>${s.rn}-tur · ${esc(R.t)}</h1><p>${esc(R.d)}</p><p><b>${esc(R.tm)}</b></p></div>`}
+
+function vB(s,c){const q=R1[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix([q[1],...q[2]]);save()}const O=st.opts[s.id],aw=st.aw[s.id],sel=st.sel[s.id];
+  c.innerHTML=head(s,null,!aw&&!sel)+`<p class="q">${esc(q[0])}</p><div class="opts">${O.map((o,i)=>`<button class="opt${aw&&o===q[1]?" ok":""}${sel===o&&o!==q[1]?" bad":""}" data-o="${i}" ${aw||sel?"disabled":""}><span class="l">${"ABCD"[i]}</span>${esc(o)}</button>`).join("")}</div><div id="ex"></div>`;
+  const e=$("#ex");
+  if(aw){const who=Object.keys(aw);e.innerHTML=resHTML(who.length,`${who.length?`✓ ${TEAMS[who[0]]} toparı +${aw[who[0]]} ball.`:"Hesh kim tappadı."} Durıs juwap: ${esc(q[1])}`)}
+  else if(sel){e.innerHTML=`<div class="steal"><b>Qáte. Basqa topar juwap beredi:</b>${[0,1,2].filter(t=>t!==s.t).map(t=>`<button class="tb" style="--c:${TC[t]}" data-st="${t}">${TEAMS[t]} durıs (+5)</button>`).join("")}<button class="tb ghost" data-st="-1">Hesh kim / juwaptı kórsetiw</button></div>`;
+    e.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const t=+b.dataset.st;award(s.id,t<0?{}:{[t]:5});render()})}
+  else{c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o];stopT();if(o===q[1])award(s.id,{[s.t]:10});else{st.sel[s.id]=o;save()}render()});bindTimer(30)}
+}
+function vM(s,c){const q=R2[s.i],aw=st.aw[s.id],sel=st.sel[s.id],L={m:"Máddiy",r:"Ruwxıy"};
+  c.innerHTML=head(s,null,!aw)+`<p class="hint" style="text-align:center">Bul qádiriyattıń qaysı túrine kiredi?</p><div class="big">${esc(q[0])}</div>
+  <div class="two">${["m","r"].map(k=>`<button class="opt${aw&&k===q[1]?" ok":""}${aw&&sel===k&&k!==q[1]?" bad":""}" data-k="${k}" ${aw?"disabled":""}>${L[k]}</button>`).join("")}</div>
+  ${aw?resHTML(sel===q[1],sel===q[1]?`✓ ${TEAMS[s.t]} +5 ball`:`Qáte. Durıs juwap: ${L[q[1]]}`):""}`;
+  if(!aw){c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{stopT();st.sel[s.id]=b.dataset.k;award(s.id,b.dataset.k===q[1]?{[s.t]:5}:{});render()});bindTimer(15)}
+}
+function vH(s,c){const q=RH[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix(q[1]);save()}const O=st.opts[s.id],aw=st.aw[s.id],ord=st.sel[s.id]||[];
+  if(aw){c.innerHTML=head(s,null,false)+`<p class="q">${esc(q[0])}</p><div class="hl">${q[1].map((x,i)=>`<div class="hi ${ord[i]===x?"ok":"bad"}"><span class="l">${i+1}</span>${esc(x)}<small>${ord[i]===x?"✓":"Topar: "+esc(ord[i]||"—")}</small></div>`).join("")}</div>`+resHTML(aw[s.t]>0,`${TEAMS[s.t]} toparı +${aw[s.t]||0} ball (${(aw[s.t]||0)/2}/5 durıs orın)`);return}
+  c.innerHTML=head(s,null,true)+`<p class="q">${esc(q[0])}</p><p class="hint">Topar aytqan tártip boyınsha basıń:</p><div class="hl">${O.map((x,i)=>{const n=ord.indexOf(x);return `<button class="hi pick2${n>=0?" on":""}" data-h="${i}" ${n>=0?"disabled":""}><span class="l">${n>=0?n+1:"·"}</span>${esc(x)}</button>`}).join("")}</div>
+  <div class="acts2"><button class="tb ghost" id="hc">Tazalaw</button><button class="tb" style="--c:var(--ink)" id="hk" ${ord.length<5?"disabled":""}>Tekseriw</button></div>`;
+  c.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const o=st.sel[s.id]||[];o.push(O[+b.dataset.h]);st.sel[s.id]=o;save();const tl=tLeft;render();timer(tl||45)});
+  $("#hc").onclick=()=>{st.sel[s.id]=[];save();render()};
+  $("#hk").onclick=()=>{stopT();const p=q[1].reduce((a,x,i)=>a+(ord[i]===x?2:0),0);award(s.id,{[s.t]:p});render()};
+  bindTimer(45);
+}
+function vF(s,c){const q=RF[s.i],aw=st.aw[s.id],n=st.sel[s.id]||1,P=[15,10,5];
+  c.innerHTML=head(s,null,!aw)+`<p class="hint">Bul kim? Belgiler:</p><div class="clues">${q[1].map((x,i)=>`<div class="clue${i<n||aw?" on":""}"><span class="l">${i+1}</span>${i<n||aw?esc(x):"<i>jasırın</i>"}<small>${P[i]} ball</small></div>`).join("")}</div>
+  ${aw?`<div class="ans">— ${esc(q[0])}</div>`+resHTML(aw[s.t]>0,aw[s.t]?`✓ ${TEAMS[s.t]} toparı +${aw[s.t]} ball`:"Tappadı."):
+  `<div class="acts2"><button class="tb" style="--c:var(--ok)" id="fy">Durıs taptı (+${P[n-1]})</button>${n<3?`<button class="tb ghost" id="fn">Keyingi belgi →</button>`:""}<button class="tb ghost" id="fx">Tappadı · juwaptı kórsetiw</button></div>`}`;
+  if(aw)return;
+  $("#fy").onclick=()=>{stopT();award(s.id,{[s.t]:P[n-1]});render()};
+  if($("#fn"))$("#fn").onclick=()=>{st.sel[s.id]=n+1;save();render()};
+  $("#fx").onclick=()=>{stopT();award(s.id,{});render()};bindTimer(20);
+}
+function vA(s,c){const q=RA[s.i],aw=st.aw[s.id];
+  c.innerHTML=head(s,null,!aw)+`<p class="hint" style="text-align:center">Qaysı sóz artıqsha? Nege?</p><div class="four">${q[0].map(x=>`<div class="w4${aw&&x===q[1]?" ok":""}">${esc(x)}</div>`).join("")}</div>
+  ${aw?resHTML(aw[s.t]>0,`${aw[s.t]?`✓ ${TEAMS[s.t]} +${aw[s.t]} ball. `:""}Artıqsha: <b>${esc(q[1])}</b>. ${esc(q[2])}`):
+  `<div class="acts2"><button class="tb" style="--c:var(--ok)" data-v="10">Durıs + túsindirdi (+10)</button><button class="tb" style="--c:var(--gold)" data-v="5">Tek durıs (+5)</button><button class="tb ghost" data-v="0">Qáte</button></div>`}`;
+  if(!aw){c.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{stopT();const v=+b.dataset.v;award(s.id,v?{[s.t]:v}:{});render()});bindTimer(30)}
+}
+function vJ(s,c){const q=R3[s.i],aw=st.aw[s.id],v=aw?(aw[s.t]||0):null;
+  c.innerHTML=head(s,null,!aw)+`<p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])}</p>
+  <div class="crit"><b>Bahalaw ólshemi (jámi 20 ball):</b><span>Qádiriyattı anıq ataw — <i>0–5</i></span><span>Nege tańlaǵanın dálillew — <i>0–5</i></span><span>Filosof yamasa túsinik penen baylanıstırıw — <i>0–5</i></span><span>Topardıń birligi, anıq hám qısqa sóylew — <i>0–5</i></span></div>
+  <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p>${esc(H3[s.i])}</p><p class="mu2">Jaqsı juwap — 15–20 ball, ortasha — 5–10 ball.</p></details>
+  <div class="marks">${[0,5,10,15,20].map(p=>`<button class="tb${v===p?" on":""}" style="--c:${TC[s.t]}" data-p="${p}">${p}</button>`).join("")}</div>
+  ${aw?resHTML(true,`${TEAMS[s.t]} toparı +${v} ball`):""}`;
+  c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.p});render()});
+  if(!aw)bindTimer(60);
+}
+function vP(s,c){const k=s.i,pro=k%3,con=(k+1)%3,jud=(k+2)%3,aw=st.aw[s.id];
+  const chip=(t,r)=>`<div class="role" style="--c:${TC[t]}"><b>${TEAMS[t]}</b><span>${r}</span></div>`;
+  c.innerHTML=head(s,`<span class="tag">Tóreshi: ${TEAMS[jud]}</span>`,!aw)+`<p class="q quote" style="text-align:center">${esc(RP[k])}</p>
+  <div class="roles">${chip(pro,"✔ Qollaydı")}${chip(con,"✖ Qarsı shıǵadı")}${chip(jud,"⚖ Tóreshi")}</div>
+  <p class="hint" style="text-align:center">Hár tárep 60 sekund sóyleydi (taymerdi ↺ menen qayta baslań). Keyin tóreshi topar jeńimpazdı aytadı.</p>
+  ${aw?resHTML(true,Object.entries(aw).map(([t,v])=>`${TEAMS[t]} +${v}`).join(" · ")):
+  `<div class="acts2" style="justify-content:center"><button class="tb" style="--c:${TC[pro]}" data-pw="${pro}">Jeńdi: ${TEAMS[pro]}</button><button class="tb" style="--c:${TC[con]}" data-pw="${con}">Jeńdi: ${TEAMS[con]}</button><button class="tb ghost" data-pw="-1">Teń (+10 ekewine)</button></div>`}`;
+  if(!aw){c.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>{stopT();const w=+b.dataset.pw;award(s.id,w<0?{[pro]:10,[con]:10}:{[w]:15,[w===pro?con:pro]:5});render()});bindTimer(60)}
+  board(null);
+}
+function vW(s,c){const aw=st.aw[s.id],cat=st.sel[s.id];
+  const seg=360/WC.length,wheel=`<svg viewBox="-110 -110 220 220" class="wh" id="wh" style="transform:rotate(${st.opts[s.id]||0}deg)">${WC.map(([n,col],i)=>{const a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180,am=((i+.5)*seg-90)*Math.PI/180;
+    return `<path d="M0 0 L${100*Math.cos(a0)} ${100*Math.sin(a0)} A100 100 0 0 1 ${100*Math.cos(a1)} ${100*Math.sin(a1)} Z" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${62*Math.cos(am)}" y="${62*Math.sin(am)}" transform="rotate(${(i+.5)*seg} ${62*Math.cos(am)} ${62*Math.sin(am)})" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${n.length>10?8.5:12}" font-weight="800">${esc(n)}</text>`}).join("")}<circle r="14" fill="#fff"/></svg>`;
+  c.innerHTML=head(s,null,!!cat&&!aw)+`<div class="wrapw"><div class="wbox"><div class="ptr"></div>${wheel}</div><div class="wside">
+  ${cat==null?`<p class="hint">Dóńgelekti aylandırıń — qaysı kategoriya shıǵadı?</p><button class="tb" style="--c:var(--ink);min-height:60px;padding:0 30px;font-size:22px" id="spin">🎡 Aylandırıw</button>`:
+   `<p class="hint">Kategoriya:</p><div class="catn" style="color:${WC[cat][1]}">${esc(WC[cat][0])}</div><p class="hint">${TEAMS[s.t]} toparı 30 sekundta 3 mısal aytadı. Hár durıs mısal — 5 ball.</p>
+   ${aw?resHTML(true,`${TEAMS[s.t]} toparı +${aw[s.t]||0} ball`):`<div class="marks">${[0,5,10,15].map(p=>`<button class="tb" style="--c:${TC[s.t]}" data-wp="${p}">${p}</button>`).join("")}</div>`}`}</div></div>`;
+  if(cat==null)$("#spin").onclick=()=>{const k=Math.floor(Math.random()*WC.length),base=(st.opts[s.id]||0);const target=base+360*5+(360-(k+.5)*seg)-((base%360));
+    $("#spin").disabled=true;const w=$("#wh");w.style.transition="transform 3.2s cubic-bezier(.17,.67,.2,1)";requestAnimationFrame(()=>w.style.transform=`rotate(${target}deg)`);
+    setTimeout(()=>{st.opts[s.id]=target%360;st.sel[s.id]=k;save();render()},3400)};
+  if(cat!=null&&!aw){c.querySelectorAll("[data-wp]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.wp});render()});bindTimer(30)}
+}
+function riskUsed(t,except){return Object.entries(st.risk).some(([id,ts])=>id!==except&&ts.includes(t))}
+function vQ(s,c){const q=R4[s.i],shown=!!st.sel[s.id],mk=st.mk[s.id]||[],rk=st.risk[s.id]||[];
+  const calc=()=>{const w={};[0,1,2].forEach(t=>{const r=(st.risk[s.id]||[]).includes(t),m=(st.mk[s.id]||[]).includes(t);if(m)w[t]=r?30:15;else if(r)w[t]=-15});award(s.id,w)};
+  c.innerHTML=`<div class="meta"><span class="tag">${s.rn}-tur · ${s.i+1}/${s.R.n}</span><span class="tag">Úsh topar da</span>${shown?"":timerHTML}</div>${shown?"":tbar}
+  <p class="q quote" style="text-align:center">${esc(q[0])}</p>
+  ${shown?`<div class="ans">— ${esc(q[1])}</div><p class="hint" style="text-align:center">Qaysı toparlar durıs tapqan? Basıp belgileń.</p>
+    <div class="chk">${TEAMS.map((n,t)=>{const r=rk.includes(t),m=mk.includes(t);return `<button class="tb" style="--c:${TC[t]}" data-c="${t}" aria-pressed="${m}">${m?"✓ ":""}${n}${r?` · ×2 (${m?"+30":"−15"})`:m?" · +15":""}</button>`}).join("")}</div>`
+   :`<div class="riskrow"><span class="hint" style="margin:0">Táwekel ×2 (finalda bir ret):</span>${TEAMS.map((n,t)=>{const used=riskUsed(t,s.id),on=rk.includes(t);return `<button class="tb${on?"":" ghost"}" style="--c:${TC[t]}" data-rk="${t}" ${used?"disabled":""}>${on?"✓ ":""}${n}${used?" (paydalandı)":""}</button>`}).join("")}</div>
+    <div style="text-align:center;margin-top:auto"><button class="tb" style="--c:var(--ink);min-height:56px;padding:0 28px" id="show">Avtorın kórsetiw</button></div>`}`;
+  if(!shown){bindTimer(30);
+    c.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{const t=+b.dataset.rk,r=st.risk[s.id]||[];st.risk[s.id]=r.includes(t)?r.filter(x=>x!==t):[...r,t];save();const tl=tLeft;render();timer(tl||30)});
+    $("#show").onclick=()=>{stopT();st.sel[s.id]=1;save();calc();render()}}
+  else c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=+b.dataset.c,m=st.mk[s.id]||[];st.mk[s.id]=m.includes(t)?m.filter(x=>x!==t):[...m,t];save();calc();render()});
+}
+function vEnd(s,c){
   const sc=[0,1,2].map(t=>[t,score(t)]).sort((a,b)=>b[1]-a[1]),top=sc[0][1],win=sc.filter(x=>x[1]===top);
   const mx=Math.max(1,top),m=["🥇","🥈","🥉"];
   c.innerHTML=`<div class="intro"><h1>${win.length>1?"Teń nátiyje!":esc(TEAMS[win[0][0]])+" jeńdi!"}</h1>
    <p>${win.length>1?"Qosımsha soraw: „Qádiriyatlardıń ierarxiyasın dúzgen nemis filosofı kim?“ — juwabı: Maks Sheler. Birinshi durıs juwap bergen toparǵa + túymesi menen ball qosıń.":"Qutlıqlaymız! Haqıyqat, izgilik hám gózzallıq — bárshemizge."}</p>
-   <div class="cols" style="margin-top:30px;gap:clamp(56px,9vw,110px)">${[sc[1],sc[0],sc[2]].map(([t,v],i)=>`<div class="col" style="--c:${TC[t]};height:${Math.max(40,v/mx*200)}px"><span>${m[sc.findIndex(x=>x[0]===t)]} ${TEAMS[t]}<br>${v} ball</span></div>`).join("")}</div><div style="height:70px"></div></div>`;
-  board(null);
+   <div class="cols" style="margin-top:30px;gap:clamp(56px,9vw,110px)">${[sc[1],sc[0],sc[2]].map(([t,v])=>`<div class="col" style="--c:${TC[t]};height:${Math.max(40,Math.max(0,v)/mx*200)}px"><span>${m[sc.findIndex(x=>x[0]===t)]} ${TEAMS[t]}<br>${v} ball</span></div>`).join("")}</div><div style="height:70px"></div></div>`;
 }
 $("#next").onclick=()=>{if(st.pos<S.length-1){st.pos++;save();render()}};
 $("#prev").onclick=()=>{if(st.pos>0){st.pos--;save();render()}};
 $("#reset").onclick=()=>$("#rd").showModal();$("#rdx").onclick=()=>$("#rd").close();
-$("#rdy").onclick=()=>{st=fresh();save();lastSc=[0,0,0];$("#rd").close();render()};
+$("#rdy").onclick=()=>{st=fresh(st.on);build();save();lastSc=[0,0,0];$("#rd").close();render()};
 $("#full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||$("#rd").open)return;if(e.key==="ArrowRight"||e.key==="PageDown")$("#next").click();if(e.key==="ArrowLeft"||e.key==="PageUp")$("#prev").click()});
 render();
