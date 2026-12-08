@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latın tiliniń tariyxı</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#14110E;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;overflow:hidden;visibility:hidden}
+#deck>section.on{visibility:visible}
+#deck *{box-sizing:border-box}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;z-index:5;pointer-events:none}
+.nav button{pointer-events:auto;border:0;background:rgba(243,237,226,.92);color:#1F1A16;font:700 18px Inter,sans-serif;border-radius:12px;min-width:56px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nav span{pointer-events:auto;background:rgba(243,237,226,.92);color:#1F1A16;font:600 15px Inter,sans-serif;border-radius:99px;padding:6px 12px}
+.hint{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(243,237,226,.92);color:#1F1A16;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:99px;z-index:5;transition:opacity .6s}
+:root{--ink:#1F1A16;--paper:#F3EDE2;--paper2:#E8DFCF;--red:#9B2C2C;--gold:#B08A3E;--body:#4A4038;--soft:#D9CBB4}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:28px;line-height:1.45}
+section h1,section h2,section h3{font-family:'EB Garamond',Georgia,serif;margin:0;color:var(--ink)}
+section h2{font-size:72px;font-weight:600;line-height:1.05}
+section h3{font-size:40px;font-weight:600;line-height:1.15}
+section p{margin:0}
+.dark{background:var(--ink);color:var(--paper)}
+.dark h1,.dark h2,.dark h3{color:var(--paper)}
+.alt{background:var(--paper2)}
+.redbg{background:var(--red);color:var(--paper)}
+.redbg h2,.redbg h3{color:var(--paper)}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
+.dark .eyebrow{color:var(--gold)}
+.lead{font-size:32px;color:var(--body);margin-top:28px;max-width:1300px}
+.dark .lead{color:var(--soft)}
+.rule{height:6px;width:120px;background:var(--red);margin:36px 0 0}
+.dark .rule{background:var(--gold)}
+.row{display:flex;gap:32px;margin-top:56px}
+.card{flex:1;background:#FBF8F2;border:2px solid var(--soft);border-radius:18px;padding:36px 36px 40px}
+.alt .card{background:var(--paper)}
+.card h3{margin:0 0 14px}
+.card .when{font-size:24px;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.card .txt{font-size:26px;color:var(--body);line-height:1.45}
+.card .ins{font-family:'EB Garamond',Georgia,serif;font-size:34px;letter-spacing:.08em;color:var(--ink);background:var(--paper2);border-radius:10px;padding:14px 18px;margin-top:18px}
+.big{font-family:'EB Garamond',Georgia,serif;font-size:120px;font-weight:700;line-height:1;color:var(--red)}
+.dark .big{color:var(--gold)}
+.note{font-size:24px;color:var(--body)}
+.dark .note{color:var(--soft)}
+/* cover */
+.cover{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:120px;font-weight:700;line-height:1.02;color:var(--paper)}
+.cover .latin{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:44px;color:var(--gold);margin-top:28px}
+.cover .sub{font-size:28px;color:var(--soft);margin-top:40px}
+.band{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-family:'EB Garamond',Georgia,serif;font-size:44px;letter-spacing:.6em;color:#5A4E42}
+.frame{position:absolute;left:64px;top:64px;width:1792px;height:952px;border:2px solid #4A3F35;border-radius:6px}
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.r1{animation:rise .6s ease both}.r2{animation:rise .6s ease .15s both}.r3{animation:rise .6s ease .3s both}.r4{animation:rise .6s ease .45s both}
+/* chain */
+.chain{display:flex;align-items:center;gap:20px;margin-top:56px}
+.link{background:#FBF8F2;border:2px solid var(--soft);border-radius:16px;padding:24px 30px;text-align:center;min-width:260px}
+.link b{display:block;font-family:'EB Garamond',Georgia,serif;font-size:40px;color:var(--ink)}
+.link span{font-size:24px;color:var(--body)}
+.link.hot{background:var(--red);border-color:var(--red)}
+.link.hot b,.link.hot span{color:var(--paper)}
+.arrow{font-size:44px;color:var(--gold)}
+/* letters */
+.letters{display:grid;grid-template-columns:repeat(13,1fr);gap:12px;margin-top:48px}
+.lt{font-family:'EB Garamond',Georgia,serif;font-size:60px;font-weight:600;text-align:center;background:#FBF8F2;border:2px solid var(--soft);border-radius:12px;padding:6px 0;color:var(--ink)}
+.lt.new{background:var(--paper2);color:var(--red);border-style:dashed}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:64px}
+.tl .st{border-top:8px solid var(--gold);padding-top:22px}
+.tl .st.key{border-top-color:var(--red)}
+.tl .yr{font-size:24px;font-weight:700;color:var(--red);margin-bottom:8px}
+.tl h3{font-size:36px;margin-bottom:10px}
+.tl .who{font-size:24px;color:var(--body);line-height:1.4}
+/* table */
+table.t{border-collapse:collapse;width:100%;margin-top:44px;font-size:28px}
+.t th{text-align:left;font-size:24px;color:var(--red);letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-bottom:3px solid var(--ink)}
+.t td{padding:16px 20px;border-bottom:1px solid var(--soft);color:var(--body)}
+.t td.l{font-family:'EB Garamond',Georgia,serif;font-size:36px;font-weight:600;color:var(--ink)}
+/* words */
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+.w{background:#FBF8F2;border:2px solid var(--soft);border-radius:16px;padding:24px 26px}
+.w b{display:block;font-size:34px;color:var(--ink)}
+.w i{display:block;font-family:'EB Garamond',Georgia,serif;font-size:32px;color:var(--red);margin-top:6px}
+.w span{display:block;font-size:24px;color:var(--body);margin-top:4px}
+/* quote */
+.q{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:72px;line-height:1.12;color:var(--paper)}
+.qt{font-size:32px;color:var(--soft);margin-top:20px}
+
+</style></head><body>
+<div id="stage"><div id="deck">
+<section id="cover" class="cover" data-transition="fade">
+<div class="frame"></div>
+<p class="eyebrow r1">Prezentaciya</p>
+<h1 class="r2">Latın tiliniń tariyxı</h1>
+<p class="latin r3">Historia linguae Latinae</p>
+<p class="sub r4">Laciy jerinen dúnya ilimine shekem: 2700 jıllıq jol</p>
+<p class="band">LINGVA · LATINA</p>
+
+</section>
+
+<section id="reje" class="alt" data-transition="fade">
+<p class="eyebrow">Reje</p>
+<h2 class="r1">Prezentaciyanıń rejesi</h2>
+<div class="r2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;margin-top:56px">
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">1.</b> Latın tiliniń kelip shıǵıwı</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">6.</b> Roman tilleri</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">2.</b> Eń áyyemgi jazıwlar</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">7.</b> Orta ásirler hám ilim tili</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">3.</b> Latın álipbesi</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">8.</b> Medicina hám latın</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">4.</b> Rawajlanıw dáwirleri</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">9.</b> Latın tili búgingi kúnde</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">5.</b> Rim imperiyası</p>
+<p style="font-size:32px;border-bottom:2px solid #D9CBB4;padding-bottom:14px"><b style="font-family:'EB Garamond',Georgia,serif;color:#9B2C2C;font-size:36px">10.</b> Latın tilinen kirgen sózler</p>
+</div>
+
+</section>
+
+<section id="kelip" data-transition="fade">
+<p class="eyebrow">Kelip shıǵıwı</p>
+<h2 class="r1">Latın tili Laciy jerinde, Rim átirapında payda bolǵan</h2>
+<p class="lead r2">Tildiń atı Italiyadaǵı <b>Laciy</b> (Latium) wálayatınan alınǵan. Ol Tibr dáryasınıń boyında jaylasqan, sol jerde Rim qalası payda boldı. Dástúr boyınsha Rim b.e.sh. 753-jılı tiykarlanǵan.</p>
+<div class="chain r3">
+<div class="link"><b>Hind-Evropa</b><span>til shańaraǵı</span></div>
+<p class="arrow">→</p>
+<div class="link"><b>Italik</b><span>tiller toparı</span></div>
+<p class="arrow">→</p>
+<div class="link hot"><b>Latın tili</b><span>Laciy, Rim</span></div>
+</div>
+<p class="note r4" style="margin-top:40px">Italik toparına latınnan basqa oskı hám umbr tilleri de kirgen. Waqıt óte kele latın olardı qısıp shıǵardı.</p>
+<x-shape kind="rect" id="d9a8e637" style="position:absolute; top:50%; left:50%; width:300px; height:300px; background:#9aa0a6; transform:translate(-50%, -50%)"></x-shape>
+
+</section>
+
+<section id="jazba" class="alt" data-transition="fade">
+<p class="eyebrow">Eń áyyemgi estelikler</p>
+<h2 class="r1">Latın tilindegi eń dáslepki jazıwlar</h2>
+<div class="row">
+<div class="card r2"><p class="when">b.e.sh. VII ásir</p><h3>Prenest fibulası</h3><p class="txt">Altınnan islengen kiyim túymeli. Ústinde arxaikalıq latınsha jazıw bar. Onıń haqıyqıylıǵı haqqında ilimpazlar arasında dawlar bar.</p><p class="ins">MANIOS MED FHEFHAKED NUMASIOI</p><p class="note" style="margin-top:10px">„Manius meni Numerius ushın jasadı“</p></div>
+<div class="card r3"><p class="when">b.e.sh. VI ásir</p><h3>Lapis Niger</h3><p class="txt">Rim forumındaǵı „Qara tas“ astınan tabılǵan tas baǵana. Jazıwı „bustrofedon“ usılında: qatarlar gezek penen ońnan solǵa hám solǵa ońǵa jazılǵan.</p></div>
+<div class="card r4"><p class="when">b.e.sh. VI ásir</p><h3>Duenos jazıwı</h3><p class="txt">Úsh kishkene ıdıstıń ústine jazılǵan tekst. Arxaikalıq latınnıń eń jaqsı saqlanǵan úlgileriniń biri.</p></div>
+</div>
+
+</section>
+
+<section id="alipbe" data-transition="fade">
+<p class="eyebrow">Álipbe</p>
+<h2 class="r1">Latın álipbesi grek hám etrusk álipbelerinen kelip shıqqan</h2>
+<div class="letters r2">
+<p class="lt">A</p><p class="lt">B</p><p class="lt">C</p><p class="lt">D</p><p class="lt">E</p><p class="lt">F</p><p class="lt">G</p><p class="lt">H</p><p class="lt">I</p><p class="lt new">J</p><p class="lt">K</p><p class="lt">L</p><p class="lt">M</p>
+<p class="lt">N</p><p class="lt">O</p><p class="lt">P</p><p class="lt">Q</p><p class="lt">R</p><p class="lt">S</p><p class="lt">T</p><p class="lt new">U</p><p class="lt">V</p><p class="lt new">W</p><p class="lt">X</p><p class="lt">Y</p><p class="lt">Z</p>
+</div>
+<div class="row r3" style="margin-top:44px">
+<p class="lead" style="margin:0;flex:1.4">Klassikalıq dáwirde álipbede <b>23 hárip</b> bolǵan. Y hám Z grek sózlerin jazıw ushın keyinirek qosılǵan.</p>
+<p class="lead" style="margin:0;flex:1"><span style="color:#9B2C2C;font-weight:700">J, U, W</span> háripleri (punktir menen belgilengen) orta ásirlerde hám Qayta órleniw dáwirinde payda bolǵan.</p>
+</div>
+
+</section>
+
+<section id="dawir" class="alt" data-transition="fade">
+<p class="eyebrow">Rawajlanıw dáwirleri</p>
+<h2 class="r1">Latın tili bes dáwirdi basınan keshirgen</h2>
+<div class="tl r2">
+<div class="st"><p class="yr">b.e.sh. VI – I ásir</p><h3>Arxaikalıq latın</h3><p class="who">Eń áyyemgi jazıwlar, nızamlar. Plavttıń komediyaları.</p></div>
+<div class="st key"><p class="yr">b.e.sh. 75 – b.e. 14</p><h3>„Altın ásir“</h3><p class="who">Klassikalıq latın. Ciceron, Yuliy Cezar, Vergiliy, Goraciy, Ovidiy.</p></div>
+<div class="st"><p class="yr">14 – 200 jıllar</p><h3>„Gúmis ásir“</h3><p class="who">Seneka, Úlken Pliniy, Tacit.</p></div>
+<div class="st"><p class="yr">III – VI ásirler</p><h3>Keyingi latın</h3><p class="who">Xalıq latını rawajlanadı. Avgustin.</p></div>
+<div class="st"><p class="yr">VII ásirden</p><h3>Orta ásir hám jańa latın</h3><p class="who">Shirkew, universitet hám ilim tili.</p></div>
+</div>
+<p class="lead r3" style="margin-top:56px">Búgin oqılatuǵın „klassikalıq latın“ — bul „altın ásir“ jazıwshılarınıń tili.</p>
+
+</section>
+
+<section id="imperiya" class="dark" data-transition="fade">
+<p class="eyebrow">Rim imperiyası</p>
+<h2 class="r1">Imperiya menen birge latın da Evropaǵa tarqaldı</h2>
+<div class="row r2" style="align-items:flex-end;gap:64px">
+<div style="flex:0 0 auto"><p class="big">117</p><p class="note" style="margin-top:12px">Imperator Trayan dáwirinde<br>Rim imperiyası eń úlken kólemine jetti</p></div>
+<div style="flex:1;display:flex;gap:28px">
+<div style="flex:1;border-left:6px solid #B08A3E;padding-left:28px"><h3>Batısta — latın</h3><p class="lead" style="margin-top:12px;font-size:28px">Mámleket, armiya, nızam hám sawda tili. Ispaniyadan Rumıniyaǵa shekem.</p></div>
+<div style="flex:1;border-left:6px solid #5A4E42;padding-left:28px"><h3>Shıǵısta — grek</h3><p class="lead" style="margin-top:12px;font-size:28px">Imperiyanıń shıǵıs bóleginde mádeniyat hám ilim tili grek tili bolıp qaldı.</p></div>
+</div>
+</div>
+<p class="lead r3" style="margin-top:64px">476-jılı Batıs Rim imperiyası qulaǵannan keyin de latın tili Evropada jasawın dawam etti.</p>
+
+</section>
+
+<section id="roman" data-transition="fade">
+<p class="eyebrow">Roman tilleri</p>
+<h2 class="r1">Xalıq latınınan jańa tiller payda boldı</h2>
+<table class="t r2">
+<tr><th>Latın</th><th>Italyan</th><th>Francuz</th><th>Ispan</th><th>Portugal</th><th>Rumın</th></tr>
+<tr><td class="l">aqua <span class="note">(suw)</span></td><td>acqua</td><td>eau</td><td>agua</td><td>água</td><td>apă</td></tr>
+<tr><td class="l">manus <span class="note">(qol)</span></td><td>mano</td><td>main</td><td>mano</td><td>mão</td><td>mână</td></tr>
+<tr><td class="l">lingua <span class="note">(til)</span></td><td>lingua</td><td>langue</td><td>lengua</td><td>língua</td><td>limbă</td></tr>
+</table>
+<p class="lead r3" style="margin-top:48px">Bul tiller „roman tilleri“ dep ataladı, sebebi olardıń hámmesi Rimniń (Roma) tilinen kelip shıqqan. Olarǵa katalan, provansal hám basqa tiller de kiredi.</p>
+
+</section>
+
+<section id="ortaasir" class="alt" data-transition="fade">
+<p class="eyebrow">Orta ásirler hám Qayta órleniw</p>
+<h2 class="r1">Mıń jıl dawamında latın Evropanıń ilim tili boldı</h2>
+<div class="row">
+<div class="card r2"><p class="when">IV ásir aqırı</p><h3>Shirkew tili</h3><p class="txt">Ieronim Bibliyanı latın tiline awdardı („Vulgata“). Latın Katolik shirkewiniń tiline aylandı.</p></div>
+<div class="card r3"><p class="when">1088-jıl</p><h3>Universitetler</h3><p class="txt">Bolonyada Evropanıń eń áyyemgi universiteti ashıldı. Sabaqlar hám kitaplar latın tilinde bolǵan.</p></div>
+<div class="card r4"><p class="when">1543 · 1687</p><h3>Ullı ilimiy kitaplar</h3><p class="txt">Kopernik „De revolutionibus“ hám Nyuton „Principia“ shıǵarmaların latın tilinde jazǵan.</p></div>
+</div>
+<p class="lead" style="margin-top:48px">Hár túrli eldiń ilimpazları bir-biri menen latınsha sóylesip, xat jazısqan.</p>
+
+</section>
+
+<section id="medicina" data-transition="fade">
+<p class="eyebrow">Medicina hám latın</p>
+<h2 class="r1">Shıpakerler búgin de latın tilinde sóyleydi</h2>
+<div class="row">
+<div class="card r2"><p class="when">1543-jıl</p><h3>Vesaliy</h3><p class="txt">„De humani corporis fabrica“ — „Adam deneniń dúzilisi haqqında“. Zamanagóy anatomiyanıń tiykarı, latınsha jazılǵan.</p></div>
+<div class="card r3"><p class="when">1895 · 1998</p><h3>Anatomiyalıq terminler</h3><p class="txt">Bazel nomenklaturası, keyin „Terminologia Anatomica“. Dúnya júzindegi shıpakerler birdey latınsha atlardı qollanadı.</p><p class="ins">os · cor · vena · musculus</p></div>
+<div class="card r4"><p class="when">Búgin</p><h3>Recept hám diagnoz</h3><p class="txt">Recept „Rp.“ (Recipe — „al“) degen sóz benen baslanadı. Dári hám kesellik atları da latınsha jazıladı.</p></div>
+</div>
+<p class="lead r4" style="margin-top:40px;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:36px;color:#9B2C2C">Invia est in medicina via sine lingua Latina — Latın tilisiz medicinaǵa jol joq.</p>
+
+</section>
+
+<section id="bugin" class="alt" data-transition="fade">
+<p class="eyebrow">Búgingi kúnde</p>
+<h2 class="r1">Latın tili búgin de qollanıladı</h2>
+<div class="row">
+<div class="card r2"><h3>Vatikan</h3><p class="txt">Muqaddes Taxttıń rásmiy tili. Rásmiy hújjetler búgin de latınsha jazıladı.</p></div>
+<div class="card r3"><h3>Biologiya</h3><p class="txt">Karl Linney 1753-jılı hár túrge eki sózli latınsha at beriwdi usındı.</p><p class="ins">Homo sapiens</p></div>
+<div class="card r4"><h3>Huqıq</h3><p class="txt">Nızamshılıqta latınsha sózler keń qollanıladı.</p><p class="ins">de facto · de jure · alibi</p></div>
+<div class="card r4"><h3>Sport</h3><p class="txt">Olimpiada oyınlarınıń uranı latınsha.</p><p class="ins">Citius, Altius, Fortius</p></div>
+</div>
+
+</section>
+
+<section id="sozler" data-transition="fade">
+<p class="eyebrow">Bizdiń tilde</p>
+<h2 class="r1">Latın tilinen kirgen tanıs sózler</h2>
+<div class="words r2">
+<div class="w"><b>universitet</b><i>universitas</i><span>pútinlik, birlespe</span></div>
+<div class="w"><b>student</b><i>studere</i><span>talpınıw, oqıw</span></div>
+<div class="w"><b>doktor</b><i>doctor</i><span>úyretiwshi</span></div>
+<div class="w"><b>fakultet</b><i>facultas</i><span>qábilet</span></div>
+<div class="w"><b>auditoriya</b><i>audire</i><span>tıńlaw</span></div>
+<div class="w"><b>kompyuter</b><i>computare</i><span>esaplaw</span></div>
+<div class="w"><b>vitamin</b><i>vita</i><span>ómir</span></div>
+<div class="w"><b>akvarium</b><i>aqua</i><span>suw</span></div>
+<div class="w"><b>recept</b><i>recipe</i><span>al</span></div>
+<div class="w"><b>kalendar</b><i>calendae</i><span>aydıń birinshi kúni</span></div>
+<div class="w"><b>respublika</b><i>res publica</i><span>xalıq isi</span></div>
+<div class="w"><b>medicina</b><i>medicina</i><span>emlew óneri</span></div>
+</div>
+
+</section>
+
+<section id="juwmaq" class="redbg" style="display:flex;flex-direction:column;justify-content:center">
+<p class="eyebrow r1" style="color:#F3EDE2">Juwmaq</p>
+<p class="q r2">Repetitio est mater studiorum</p>
+<p class="qt r3" style="color:#F3EDE2">Tákirarlaw — bilimniń anası</p>
+<div class="rule r3" style="background:#F3EDE2;margin-top:56px"></div>
+<p class="lead r4" style="color:#F3EDE2;margin-top:36px;max-width:1400px">Laciydiń kishkene tilinen imperiya tiline, ilim, medicina hám huqıq tiline aylanǵan latın tili búgin de jasawın dawam etip atır.</p>
+<p class="note r4" style="color:#E8D9C8;margin-top:28px">Itibarıńız ushın raxmet! · Gratias vobis ago!</p>
+
+</section>
+
+<section id="adebiyat" class="alt" data-transition="fade">
+<p class="eyebrow">Ádebiyatlar</p>
+<h2 class="r1">Paydalanılǵan ádebiyatlar</h2>
+<ol class="r2" style="margin:48px 0 0;padding-left:44px;font-size:28px;line-height:1.45;color:#4A4038">
+<li style="margin-bottom:22px">Xo‘jayeva L.U., Zohidova X.A., Rahmatullayeva Z.Z. <i>Lotin tili.</i> Tibbiyot oliy o‘quv yurtlari uchun o‘quv qo‘llanma. — Toshkent: „O‘zbekiston milliy ensiklopediyasi“ Davlat ilmiy nashriyoti, 2005.</li>
+<li style="margin-bottom:22px">Federative Committee on Anatomical Terminology. <i>Terminologia Anatomica: International Anatomical Terminology.</i> — Stuttgart: Thieme, 1998.</li>
+<li style="margin-bottom:22px">Encyclopaedia Britannica. <i>Latin language.</i> — britannica.com/topic/Latin-language</li>
+<li style="margin-bottom:22px">Wikipedia. <i>History of Latin.</i> — en.wikipedia.org/wiki/History_of_Latin</li>
+</ol>
+
+</section>
+
+</div></div>
+<div class="nav"><button id="pv" aria-label="Aldıńǵı slayd">‹</button><span id="pg"></span><button id="nx" aria-label="Keyingi slayd">›</button></div>
+<div class="hint" id="hint">Telefondı gorizontal burıń · jıljıtıp ótiń</div>
+<script>
+{
+const S=[...document.querySelectorAll('#deck>section')],D=document.getElementById('deck');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);D.style.transform='scale('+k+')'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i)});const s=S[i];s.querySelectorAll('[class*="r"]').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});document.getElementById('pg').textContent=(i+1)+' / '+S.length;location.hash='s'+(i+1)}
+addEventListener('resize',fit);fit();
+const h=parseInt((location.hash||'').replace('#s',''))||1;show(h-1);
+document.getElementById('pv').onclick=()=>show(i-1);document.getElementById('nx').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.clientX>innerWidth*0.6)show(i+1);else if(e.clientX<innerWidth*0.4)show(i-1)});
+setTimeout(()=>document.getElementById('hint').style.opacity=0,4000);
+}
+</script></body></html>
