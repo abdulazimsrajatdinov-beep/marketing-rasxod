@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Qádiriyatlar dóńgelegi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: saltanatlı, biraq oyınshıl — klasta proektorda kórsetiledi
+   IDEA: antik grek ibadatxanası — úsh baǵana = úsh topar (Haqıyqat, Izgilik, Gózzallıq)
+   PICTURE: úlken soraw kartochkası ortada, joqarıda úsh topardıń ball taxtası
+   COLOUR and TYPE: mramor aq, qoyıw sıya, hár topardıń óz reńi; Cinzel + Figtree
+   LAYOUT: joqarıda ball taxtası, ortada sahna, tómende basqarıw túymeleri */
+:root{--bg:#F4F1EA;--card:#fff;--ink:#1D1A16;--mu:#6D655B;--ln:#E2DCD1;--gold:#B8913F;--ok:#23784A;--okb:#E1F2E8;--bad:#B4321F;--badb:#FBE7E3;
+--t0:#1F5FA8;--t1:#23784A;--t2:#B4366B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.lat{font-family:Cinzel,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px clamp(12px,3vw,32px) 0}
+.team{background:var(--card);border-radius:18px;padding:12px 14px;border:2px solid var(--ln);display:flex;align-items:center;gap:12px;position:relative;transition:border-color .2s,box-shadow .2s}
+.team::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:16px 16px 0 0;background:var(--c)}
+.team.turn{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.team .nm{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(16px,2vw,24px);color:var(--c);flex:1;line-height:1.1}
+.team .sc{font-weight:800;font-size:clamp(28px,4vw,48px);line-height:1;min-width:2ch;text-align:right}
+.team .adj{display:flex;flex-direction:column;gap:4px}
+.team .adj button{width:30px;height:24px;border:1px solid var(--ln);background:var(--bg);border-radius:7px;font-size:14px;line-height:1;padding:0}
+.team .bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.3)}}
+@media(max-width:700px){.board{grid-template-columns:1fr}.team .sc{font-size:30px}}
+</style>
+<div class="board" id="board"></div>
+
+<style>
+.stage{flex:1;display:flex;flex-direction:column;padding:16px clamp(12px,3vw,32px)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:clamp(20px,4vw,44px);box-shadow:0 30px 60px -40px rgba(40,30,10,.45);flex:1;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;background:var(--bg);color:var(--mu)}
+.tag.t{background:var(--c);color:#fff}
+.timer{margin-left:auto;display:flex;align-items:center;gap:10px}
+.timer b{font-size:clamp(26px,3.4vw,42px);font-weight:800;min-width:2.2ch;text-align:right}
+.timer b.low{color:var(--bad)}
+.tbar{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin:-4px 0 18px}.tbar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.q{font-size:clamp(26px,3.6vw,46px);font-weight:800;line-height:1.18;margin:0 0 22px;text-wrap:balance}
+.q.quote{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(24px,3.3vw,42px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--ln);background:var(--card);border-radius:18px;padding:16px 18px;font-size:clamp(18px,2.2vw,26px);font-weight:700;min-height:76px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.steal{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);border-radius:16px;padding:12px 14px}
+.steal b{margin-right:6px}
+.tb{border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:800;background:var(--c,#333);color:#fff}
+.tb.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+.tb:disabled{opacity:.35;cursor:default}
+.res{margin-top:16px;font-size:clamp(18px,2vw,24px);font-weight:700;padding:12px 16px;border-radius:14px}
+.res.ok{background:var(--okb);color:var(--ok)}.res.bad{background:var(--badb);color:var(--bad)}
+.big{font-size:clamp(44px,8vw,96px);font-weight:800;text-align:center;margin:10px 0 24px;line-height:1.05}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .opt{justify-content:center;font-size:clamp(22px,3vw,34px);min-height:96px}
+.sit{font-size:clamp(22px,2.8vw,34px);font-weight:700;line-height:1.3;margin:0 0 10px}
+.hint{color:var(--mu);font-size:clamp(16px,1.8vw,20px);margin:0 0 18px}
+.marks{display:flex;gap:10px;flex-wrap:wrap}
+.marks button{min-width:76px}
+.marks button.on{outline:4px solid var(--ink);outline-offset:2px}
+.ans{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,4vw,52px);font-weight:800;color:var(--gold);text-align:center;margin:6px 0 18px}
+.chk{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chk button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink) inset}
+.chk button[aria-pressed=false]{background:#fff;color:var(--c);border:2px solid var(--c)}
+.intro{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.intro h1{font-family:Cinzel,Georgia,serif;font-size:clamp(36px,6.5vw,80px);line-height:1.04;margin:0;text-wrap:balance}
+.intro p{color:var(--mu);font-size:clamp(18px,2.2vw,26px);margin:0;max-width:34ch}
+.cols{display:flex;gap:clamp(16px,4vw,48px);align-items:flex-end;margin:10px 0 6px}
+.col{width:clamp(50px,7vw,90px);border-radius:8px 8px 4px 4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 14px),var(--c);position:relative}
+.col::before{content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:14px;border-radius:4px;background:var(--c)}
+.col span{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--c);white-space:nowrap;font-size:15px}
+.rule{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;text-align:left;margin-top:16px;font-size:clamp(16px,1.9vw,22px);max-width:900px}
+.rule b{color:var(--gold)}
+@media(max-width:700px){.opts,.two{grid-template-columns:1fr}.rule{grid-template-columns:1fr}}
+</style>
+<main class="stage"><div class="card" id="card"></div></main>
+
+<style>
+.nav{display:flex;gap:10px;align-items:center;padding:0 clamp(12px,3vw,32px) 16px;flex-wrap:wrap}
+.nb{border:1.5px solid var(--ln);background:#fff;border-radius:14px;min-height:50px;padding:0 20px;font-weight:800}
+.nb.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nb.sm{min-height:40px;font-size:15px;color:var(--mu)}
+.prog{flex:1;text-align:center;color:var(--mu);font-weight:700;font-size:15px}
+dialog{border:0;border-radius:20px;padding:22px;max-width:420px;width:92vw}dialog::backdrop{background:rgba(20,15,5,.55)}
+.da{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+</style>
+<nav class="nav">
+  <button class="nb" id="prev">← Aldıńǵı</button>
+  <button class="nb sm" id="reset">Jańa oyın</button>
+  <span class="prog" id="prog"></span>
+  <button class="nb sm" id="full">⛶ Tolıq ekran</button>
+  <button class="nb pri" id="next">Keyingi →</button>
+</nav>
+<dialog id="rd"><b>Jańa oyın baslansın ba?</b><p style="color:var(--mu);margin:6px 0 0">Barlıq ballar nolge túsedi.</p><div class="da"><button class="nb" id="rdx">Biykar etiw</button><button class="nb pri" id="rdy">Awa, baslaw</button></div></dialog>
+
+<script>
+{
+const TEAMS=["Haqıyqat","Izgilik","Gózzallıq"],TC=["var(--t0)","var(--t1)","var(--t2)"];
+const R1=[
+["Aksiologiya neni úyrenedi?","Qádiriyatlardı",["Bolmıstı","Bilimdi","Oylaw formaların"]],
+["„Aksiologiya“ sózi qaysı tilden alınǵan?","Grek tilinen",["Latın tilinen","Arab tilinen","Nemis tilinen"]],
+["„Aksiologiya“ terminin ilimge kim kirgizgen (1902)?","Pol Lapi",["Immanuil Kant","Gegel","Platon"]],
+["„Qádiriyat“ túsinigin filosofiyalıq kategoriya retinde keń qollanǵan nemis filosofı kim?","Rudolf German Lotse",["Fridrix Nicshe","Karl Marks","Rene Dekart"]],
+["Platon boyınsha joqarǵı qádiriyatlardıń úshligi qaysı?","Haqıyqat, Izgilik, Gózzallıq",["Bilim, Kúsh, Baylıq","Watan, Shańaraq, Doslıq","Erkinlik, Teńlik, Tınıshlıq"]],
+["Maslou piramidasında neshe basqısh bar?","5",["3","4","7"]],
+["Maslou piramidasınıń eń joqarǵı basqıshı qaysı?","Ózin-ózi ámelge asırıw",["Qáwipsizlik","Húrmet","Fiziologiyalıq mútájlikler"]],
+["Maslou piramidasınıń eń tómengi basqıshı qaysı?","Fiziologiyalıq mútájlikler",["Húrmet","Muhabbat","Ózin-ózi ámelge asırıw"]],
+["„Barlıq qádiriyatlardı qayta bahalaw“ ideyasın kim usınǵan?","Fridrix Nicshe",["Immanuil Kant","Sokrat","Aristotel"]],
+["„Kategoriyalıq imperativ“ kimniń etikalıq táliymatı?","Immanuil Kant",["Platon","Gegel","Fridrix Nicshe"]],
+["Aristotel boyınsha izgilik degenimiz ne?","Eki shektiń ortası („altın orta“)",["Eń úlken lázzet","Qudaydıń buyrıǵı","Baylıqqa erisiw"]],
+["„Bilim — izgilik“ degen pikir kimge tiyisli?","Sokrat",["Protagor","Fridrix Nicshe","Frensis Bekon"]],
+["Qaysısı ruwxıy qádiriyat?","Ar-namıs",["Úy-jay","Aqsha","Mashina"]],
+["Qaysısı ulıwma adamzatlıq qádiriyat?","Adam ómiri",["Milliy kiyim","Milliy taǵam","Jergilikli dástúr"]],
+["Nawrız bayramı qádiriyattıń qaysı túrine kiredi?","Milliy-mádeniy qádiriyat",["Máddiy qádiriyat","Jeke qádiriyat","Siyasiy qádiriyat"]]];
+const R2=[["Úy-jay","m",0],["Ar-namıs","r",1],["Aqsha","m",2],["Doslıq","r",0],["Azıq-awqat","m",1],["Haqıyqat","r",2],["Altın","m",0],["Watandı súyiw","r",1],["Mehir-shápáát","r",2]];
+const R3=[
+["Jolda aqshası kóp hámiyan taptıń. Ishinde iyesiniń telefon nomeri de bar. Ne isleyseń?","Adalıq yamasa payda?"],
+["Jaqın dosıń imtixanda kóshirip jazıwǵa járdem bergenińdi soraydı. Ne isleyseń?","Doslıq yamasa adalıq?"],
+["Basqa qalada aylıǵı joqarı jumıs usınıldı, biraq ata-anań nawqas. Qaysısın tańlaysań?","Shańaraq aldındaǵı minnet yamasa kásip?"]];
+const R4=[["„Men tek bir nárseni bilemen: men hesh nárse bilmeymen“","Sokrat"],["„Adam — barlıq nárselerdiń ólshemi“","Protagor"],["„Platon — dosım, biraq haqıyqat qádirlirek“","Aristotel"],["„Bilim — kúsh“","Frensis Bekon"],["„Eki nárse meni tańlandıradı: ústimdegi juldızlı aspan hám ishimdegi adep nızamı“","Immanuil Kant"],["„Gózzallıq dúnyanı qutqaradı“","Fyodor Dostoevskiy"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Ádimler */
+const S=[{k:"start"},{k:"intro",r:1}];
+R1.forEach((q,i)=>S.push({k:"r1",i,t:i%3}));S.push({k:"intro",r:2});
+R2.forEach((q,i)=>S.push({k:"r2",i,t:q[2]}));S.push({k:"intro",r:3});
+R3.forEach((q,i)=>S.push({k:"r3",i,t:i}));S.push({k:"intro",r:4});
+R4.forEach((q,i)=>S.push({k:"r4",i}));S.push({k:"end"});
+S.forEach((s,i)=>s.id=s.k+(s.i??s.r??"")+"_"+i);
+
+let st;
+function fresh(){return {pos:0,adj:[0,0,0],aw:{},sel:{},opts:{}}}
+try{st=JSON.parse(localStorage.getItem("fil_game"))||fresh()}catch(e){st=fresh()}
+const save=()=>{try{localStorage.setItem("fil_game",JSON.stringify(st))}catch(e){}};
+const score=t=>st.adj[t]+Object.values(st.aw).reduce((a,w)=>a+(w[t]||0),0);
+let lastSc=[0,1,2].map(score);
+
+function board(turn){
+  $("#board").innerHTML=TEAMS.map((n,t)=>`<div class="team${turn===t?" turn":""}" style="--c:${TC[t]}"><span class="nm">${n}</span><span class="sc" id="sc${t}">${score(t)}</span><span class="adj"><button data-a="${t}" data-d="1" aria-label="${n} +1">+</button><button data-a="${t}" data-d="-1" aria-label="${n} −1">−</button></span></div>`).join("");
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{st.adj[+b.dataset.a]+=+b.dataset.d;save();refreshScores()});
+  [0,1,2].forEach(t=>{if(score(t)!==lastSc[t]){const e=$("#sc"+t);e.classList.add("bump")}});lastSc=[0,1,2].map(score);
+}
+function refreshScores(){[0,1,2].forEach(t=>{const e=$("#sc"+t);if(!e)return;e.textContent=score(t);if(score(t)!==lastSc[t]){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}});lastSc=[0,1,2].map(score)}
+function award(id,obj){st.aw[id]=obj;save();refreshScores()}
+
+/* Taymer */
+let tid=null,tEnd=0,tLen=0,tLeft=0,paused=false;
+function timer(sec){clearInterval(tid);tLen=sec;tLeft=sec;paused=false;tEnd=Date.now()+sec*1000;tid=setInterval(tick,250);tick()}
+function tick(){if(!$("#tm"))return clearInterval(tid);
+  if(!paused)tLeft=Math.max(0,(tEnd-Date.now())/1000);
+  const s=Math.ceil(tLeft);$("#tm").textContent=s;$("#tm").classList.toggle("low",s<=5);$("#tbi").style.width=(tLeft/tLen*100)+"%";
+  $("#tp").textContent=paused?"▶":"❚❚";if(tLeft<=0)clearInterval(tid)}
+function stopT(){clearInterval(tid)}
+const timerHTML=`<span class="timer"><button class="tb ghost" id="tp" aria-label="Toqtatıw yamasa dawam ettiriw">❚❚</button><button class="tb ghost" id="tr" aria-label="Qaytadan">↺</button><b id="tm"></b></span>`;
+function bindTimer(sec){$("#tp").onclick=()=>{if(paused){paused=false;tEnd=Date.now()+tLeft*1000;tid=setInterval(tick,250)}else{paused=true;clearInterval(tid);tick()}};$("#tr").onclick=()=>timer(sec);timer(sec)}
+
+const RN={1:["1-tur · Blic-soraw","Hár toparǵa gezek penen 5 soraw. Durıs juwap — 10 ball. Qáte bolsa, basqa topar juwap berip 5 ball ala aladı.","30 sekund"],
+2:["2-tur · Máddiy me, ruwxıy ma?","Ekrandaǵı sóz qádiriyattıń qaysı túrine kiredi? Hár toparǵa 3 sóz, hár durıs juwap — 5 ball.","15 sekund"],
+3:["3-tur · Ómirlik jaǵday","Topar 1 minut aqıldasadı hám qaysı qádiriyattı tańlaytuǵının dálilleydi. Múǵallim 0–20 ball qoyadı.","60 sekund"],
+4:["Final · Ullı oylar","Pikirdiń avtorın úsh topar da qaǵazǵa jazadı hám birden kórsetedi. Hár durıs juwap — 15 ball.","30 sekund"]};
+const cols=()=>`<div class="cols">${TEAMS.map((n,t)=>`<div class="col" style="--c:${TC[t]};height:${[120,150,120][t]}px"><span>${n}</span></div>`).join("")}</div>`;
+
+function render(){
+  stopT();const s=S[st.pos],c=$("#card");board(s.t);
+  $("#prog").textContent=(st.pos+1)+" / "+S.length;$("#prev").disabled=st.pos===0;$("#next").textContent=st.pos===S.length-1?"Juwmaq":"Keyingi →";
+  if(s.k==="start"){c.innerHTML=`<div class="intro">${cols()}<div style="height:30px"></div><h1>Qádiriyatlar dóńgelegi</h1><p>Filosofiya · „Qádiriyatlar“ teması boyınsha úsh topar oyını</p>
+    <div class="rule"><b>1-tur</b><span>Blic-soraw · 15 soraw</span><span>10 / 5 ball</span><b>2-tur</b><span>Máddiy me, ruwxıy ma? · 9 sóz</span><span>5 ball</span><b>3-tur</b><span>Ómirlik jaǵday · 3 jaǵday</span><span>0–20 ball</span><b>Final</b><span>Ullı oylar · 6 pikir</span><span>15 ball</span></div></div>`;return}
+  if(s.k==="intro"){const r=RN[s.r];c.innerHTML=`<div class="intro"><h1>${r[0]}</h1><p>${r[1]}</p><p><b>${r[2]}</b></p></div>`;return}
+  if(s.k==="end")return endView(c);
+  const tg=s.t!=null?`<span class="tag t" style="--c:${TC[s.t]}">${TEAMS[s.t]} toparı</span>`:`<span class="tag">Úsh topar da</span>`;
+  if(s.k==="r1"){const q=R1[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix([q[1],...q[2]]);save()}const O=st.opts[s.id],aw=st.aw[s.id],sel=st.sel[s.id];
+    c.innerHTML=`<div class="meta"><span class="tag">1-tur · ${s.i+1}/15</span>${tg}${aw?"":timerHTML}</div>${aw?"":'<div class="tbar"><i id="tbi"></i></div>'}
+    <p class="q">${esc(q[0])}</p><div class="opts">${O.map((o,i)=>`<button class="opt${aw&&o===q[1]?" ok":""}${sel===o&&o!==q[1]?" bad":""}" data-o="${i}" ${aw||sel?"disabled":""}><span class="l">${"ABCD"[i]}</span>${esc(o)}</button>`).join("")}</div><div id="ex"></div>`;
+    const ex=()=>{const w=st.aw[s.id],e=$("#ex");if(!w){if(st.sel[s.id]){e.innerHTML=`<div class="steal"><b>Qáte. Basqa topar juwap beredi:</b>${[0,1,2].filter(t=>t!==s.t).map(t=>`<button class="tb" style="--c:${TC[t]}" data-st="${t}">${TEAMS[t]} durıs (+5)</button>`).join("")}<button class="tb ghost" data-st="-1">Hesh kim / juwaptı kórsetiw</button></div>`;
+          e.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const t=+b.dataset.st;award(s.id,t<0?{}:{[t]:5});render()})}return}
+      const who=Object.keys(w);e.innerHTML=`<div class="res ${who.length?"ok":"bad"}">${who.length?`✓ ${TEAMS[who[0]]} toparı +${w[who[0]]} ball`:"Hesh kim tappadı."} Durıs juwap: ${esc(q[1])}</div>`};
+    if(!aw&&!sel)c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o];stopT();
+      if(o===q[1]){award(s.id,{[s.t]:10});render()}else{st.sel[s.id]=o;save();render()}});
+    if(!aw&&!sel)bindTimer(30);ex();return}
+  if(s.k==="r2"){const q=R2[s.i],aw=st.aw[s.id],sel=st.sel[s.id],L={m:"Máddiy",r:"Ruwxıy"};
+    c.innerHTML=`<div class="meta"><span class="tag">2-tur · ${s.i+1}/9</span>${tg}${aw?"":timerHTML}</div>${aw?"":'<div class="tbar"><i id="tbi"></i></div>'}
+    <p class="hint" style="text-align:center">Bul qádiriyattıń qaysı túrine kiredi?</p><div class="big">${esc(q[0])}</div>
+    <div class="two">${["m","r"].map(k=>`<button class="opt${aw&&k===q[1]?" ok":""}${aw&&sel===k&&k!==q[1]?" bad":""}" data-k="${k}" ${aw?"disabled":""}>${L[k]}</button>`).join("")}</div>
+    ${aw?`<div class="res ${sel===q[1]?"ok":"bad"}">${sel===q[1]?`✓ ${TEAMS[s.t]} +5 ball`:`Qáte. Durıs juwap: ${L[q[1]]}`}</div>`:""}`;
+    if(!aw){c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{stopT();st.sel[s.id]=b.dataset.k;award(s.id,b.dataset.k===q[1]?{[s.t]:5}:{});render()});bindTimer(15)}return}
+  if(s.k==="r3"){const q=R3[s.i],aw=st.aw[s.id],v=aw?(aw[s.t]||0):null;
+    c.innerHTML=`<div class="meta"><span class="tag">3-tur · ${s.i+1}/3</span>${tg}${timerHTML}</div><div class="tbar"><i id="tbi"></i></div>
+    <p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])} · Bahalaw: qádiriyattı durıs ataw, dálil, topardıń birligi.</p>
+    <div class="marks">${[0,5,10,15,20].map(p=>`<button class="tb${v===p?" on":""}" style="--c:${TC[s.t]}" data-p="${p}">${p}</button>`).join("")}</div>
+    ${aw?`<div class="res ok">${TEAMS[s.t]} toparı +${v} ball</div>`:""}`;
+    c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.p});render()});
+    if(!aw)bindTimer(60);else{$("#tp").closest(".timer").remove();$(".tbar").remove()}return}
+  if(s.k==="r4"){const q=R4[s.i],shown=!!st.sel[s.id],aw=st.aw[s.id]||{};
+    c.innerHTML=`<div class="meta"><span class="tag">Final · ${s.i+1}/6</span>${tg}${shown?"":timerHTML}</div>${shown?"":'<div class="tbar"><i id="tbi"></i></div>'}
+    <p class="q quote" style="text-align:center">${esc(q[0])}</p>
+    ${shown?`<div class="ans">— ${esc(q[1])}</div><p class="hint" style="text-align:center">Qaysı toparlar durıs tapqan? Basıp belgileń (+15).</p>
+      <div class="chk">${TEAMS.map((n,t)=>`<button class="tb" style="--c:${TC[t]}" data-c="${t}" aria-pressed="${!!aw[t]}">${aw[t]?"✓ ":""}${n}</button>`).join("")}</div>`
+      :`<div style="text-align:center;margin-top:auto"><button class="tb" style="--c:var(--ink);min-height:56px;padding:0 28px" id="show">Avtorın kórsetiw</button></div>`}`;
+    if(!shown){bindTimer(30);$("#show").onclick=()=>{stopT();st.sel[s.id]=1;if(!st.aw[s.id])st.aw[s.id]={};save();render()}}
+    else c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=+b.dataset.c,w={...(st.aw[s.id]||{})};if(w[t])delete w[t];else w[t]=15;award(s.id,w);render()});return}
+}
+function endView(c){
+  const sc=[0,1,2].map(t=>[t,score(t)]).sort((a,b)=>b[1]-a[1]),top=sc[0][1],win=sc.filter(x=>x[1]===top);
+  const mx=Math.max(1,top),m=["🥇","🥈","🥉"];
+  c.innerHTML=`<div class="intro"><h1>${win.length>1?"Teń nátiyje!":esc(TEAMS[win[0][0]])+" jeńdi!"}</h1>
+   <p>${win.length>1?"Qosımsha soraw: „Qádiriyatlardıń ierarxiyasın dúzgen nemis filosofı kim?“ — juwabı: Maks Sheler. Birinshi durıs juwap bergen toparǵa + túymesi menen ball qosıń.":"Qutlıqlaymız! Haqıyqat, izgilik hám gózzallıq — bárshemizge."}</p>
+   <div class="cols" style="margin-top:30px">${[sc[1],sc[0],sc[2]].map(([t,v],i)=>`<div class="col" style="--c:${TC[t]};height:${Math.max(40,v/mx*200)}px"><span>${m[sc.findIndex(x=>x[0]===t)]} ${TEAMS[t]} · ${v}</span></div>`).join("")}</div><div style="height:40px"></div></div>`;
+  board(null);
+}
+$("#next").onclick=()=>{if(st.pos<S.length-1){st.pos++;save();render()}};
+$("#prev").onclick=()=>{if(st.pos>0){st.pos--;save();render()}};
+$("#reset").onclick=()=>$("#rd").showModal();$("#rdx").onclick=()=>$("#rd").close();
+$("#rdy").onclick=()=>{st=fresh();save();lastSc=[0,0,0];$("#rd").close();render()};
+$("#full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||$("#rd").open)return;if(e.key==="ArrowRight"||e.key==="PageDown")$("#next").click();if(e.key==="ArrowLeft"||e.key==="PageUp")$("#prev").click()});
+render();
+}
+</script>
+</body>
+</html>
