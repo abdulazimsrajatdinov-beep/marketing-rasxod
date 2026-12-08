@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cols{display:flex;gap:clamp(16px,4vw,48px);align-items:flex-end;margin:10px 0 6px}
 .col{width:clamp(50px,7vw,90px);border-radius:8px 8px 4px 4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 14px),var(--c);position:relative}
 .col::before{content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:14px;border-radius:4px;background:var(--c)}
-.col span{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--c);white-space:nowrap;font-size:15px}
+.col span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-weight:800;color:var(--c);width:max(130px,100%);text-align:center;line-height:1.25;font-size:15px}
 .rule{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;text-align:left;margin-top:16px;font-size:clamp(16px,1.9vw,22px);max-width:900px}
 .rule b{color:var(--gold)}
 @media(max-width:700px){.opts,.two{grid-template-columns:1fr}.rule{grid-template-columns:1fr}}
@@ -228,7 +228,7 @@ function endView(c){
   const mx=Math.max(1,top),m=["🥇","🥈","🥉"];
   c.innerHTML=`<div class="intro"><h1>${win.length>1?"Teń nátiyje!":esc(TEAMS[win[0][0]])+" jeńdi!"}</h1>
    <p>${win.length>1?"Qosımsha soraw: „Qádiriyatlardıń ierarxiyasın dúzgen nemis filosofı kim?“ — juwabı: Maks Sheler. Birinshi durıs juwap bergen toparǵa + túymesi menen ball qosıń.":"Qutlıqlaymız! Haqıyqat, izgilik hám gózzallıq — bárshemizge."}</p>
-   <div class="cols" style="margin-top:30px">${[sc[1],sc[0],sc[2]].map(([t,v],i)=>`<div class="col" style="--c:${TC[t]};height:${Math.max(40,v/mx*200)}px"><span>${m[sc.findIndex(x=>x[0]===t)]} ${TEAMS[t]} · ${v}</span></div>`).join("")}</div><div style="height:40px"></div></div>`;
+   <div class="cols" style="margin-top:30px;gap:clamp(56px,9vw,110px)">${[sc[1],sc[0],sc[2]].map(([t,v],i)=>`<div class="col" style="--c:${TC[t]};height:${Math.max(40,v/mx*200)}px"><span>${m[sc.findIndex(x=>x[0]===t)]} ${TEAMS[t]}<br>${v} ball</span></div>`).join("")}</div><div style="height:70px"></div></div>`;
   board(null);
 }
 $("#next").onclick=()=>{if(st.pos<S.length-1){st.pos++;save();render()}};
