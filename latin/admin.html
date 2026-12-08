@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Latın oyını — basqarıw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F3EF;--card:#fff;--ink:#1B1715;--mu:#6E655E;--ln:#E4DED6;--red:#A3142E;--red2:#F8E4E7;--gold:#C8A15A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px;box-shadow:0 20px 40px -28px rgba(60,20,20,.35);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--red)}
+h1{font-family:Cinzel,Georgia,serif;font-size:clamp(24px,5vw,36px);margin:0;line-height:1.1}
+.mu{color:var(--mu);font-size:14px}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:800;background:var(--red);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+.btn.bad{background:#fff;color:var(--red);border:1.5px solid #F2C4BB}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.sp{flex:1}
+.login{max-width:380px;margin:12vh auto}.login form{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.login input{border:1.5px solid var(--ln);border-radius:12px;padding:13px;font-size:17px;text-transform:uppercase}
+.err{color:var(--red);font-weight:700;margin:0}
+.tabs{display:flex;gap:6px;background:#EFEBE3;border-radius:14px;padding:4px;margin:0 0 16px}
+.tab{flex:1;border:0;background:transparent;border-radius:11px;min-height:44px;font-weight:800;color:var(--mu)}
+.tab[aria-selected=true]{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:18px}
+.pd{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px 10px;text-align:center}
+.pd .m{font-size:40px;line-height:1}.pd .n{font-weight:800;font-size:18px;margin-top:6px;overflow-wrap:anywhere}.pd .s{font-family:Cinzel,Georgia,serif;font-size:26px;font-weight:800;color:var(--red)}
+.pd.p1{order:2;padding-block:26px;border-color:var(--gold);box-shadow:0 10px 30px -14px rgba(200,161,90,.8)}.pd.p2{order:1}.pd.p3{order:3}
+.pd.hide .n,.pd.hide .s{filter:blur(9px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-weight:700}td.s{font-weight:800}
+.scroll{overflow-x:auto}
+.empty{color:var(--mu);text-align:center;padding:24px 0}
+dialog{border:0;border-radius:20px;padding:22px;max-width:420px;width:92vw}dialog::backdrop{background:rgba(20,10,10,.6)}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.podium{grid-template-columns:1fr}.pd.p1,.pd.p2,.pd.p3{order:0}th:nth-child(6),td:nth-child(6),th:nth-child(7),td:nth-child(7){display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="cd"><h3 style="margin:0 0 6px">Nátiyjelerdi óshiriw</h3><p class="mu" id="cdT" style="margin:0"></p>
+<div class="acts"><button class="btn sec" id="cdX">Biykar etiw</button><button class="btn" id="cdY">Awa, óshiriw</button></div></dialog>
+<script>
+{
+const RPC="https://rgqruifzceraivheepdv.supabase.co/rest/v1/rpc/",KEY="sb_publishable_gBRWWzLrDY4KDpgPtlk2sg_sTFOxECS";
+const GAME_URL="https://abdulazimsrajatdinov-beep.github.io/marketing-rasxod/latin/";
+const T={sozlik:"Sózlik",naqil:"Naqıllar"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function rpc(fn,a){const r=await fetch(RPC+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(a)});
+  if(!r.ok){const t=await r.text();throw new Error(t.includes("denied")?"denied":"net")}const t=await r.text();return t?JSON.parse(t):null}
+let code=null;try{code=localStorage.getItem("lat_admin")}catch(e){}
+let tab="sozlik",rows=[],hide=false,timer=null;
+if(code)open_();else login();
+function login(err){
+  $("#app").innerHTML=`<div class="wrap"><div class="card login"><h1>Basqarıw paneli</h1><p class="mu">Latın tili oyını · tek oyın basqarıwshısı ushın</p>
+  <form id="lf"><input name="c" placeholder="XXXX-XXXX" autocomplete="off" required>${err?'<p class="err">Kod nadurıs.</p>':''}<button class="btn">Kiriw</button></form></div></div>`;
+  $("#lf").onsubmit=e=>{e.preventDefault();code=e.target.c.value.trim().toUpperCase();try{localStorage.setItem("lat_admin",code)}catch(x){}open_()};
+}
+function open_(){
+  $("#app").innerHTML=`<div class="wrap">
+  <div class="top"><div><h1>Latın tili oyını</h1><div class="mu">Nátiyjeler · tek siz kóresiz · <span id="up"></span></div></div><span class="sp"></span>
+   <button class="btn sec" id="hd">Jeńimpazlardı jasırıw</button><button class="btn sec" id="rf">Jańalaw</button></div>
+  <div class="tabs"><button class="tab" data-t="sozlik" aria-selected="true">Sózlik</button><button class="tab" data-t="naqil" aria-selected="false">Naqıllar</button></div>
+  <div class="podium" id="pod"></div>
+  <div class="card"><div class="scroll"><table><thead><tr><th>#</th><th>Atı</th><th>Ball</th><th>Durıs</th><th>%</th><th>Neshe ret</th><th>Waqtı</th></tr></thead><tbody id="tb"></tbody></table></div>
+   <p class="empty" id="em" hidden>Ele hesh kim oynamadı.</p>
+   <div class="acts" style="justify-content:space-between"><span class="mu">Oyın siltemesi: <a href="${GAME_URL}" target="_blank" rel="noopener">${GAME_URL.replace("https://","")}</a></span><button class="btn bad" id="clr">Bul oyınnıń nátiyjelerin óshiriw</button></div></div></div>`;
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));rows=[];draw();load()});
+  $("#rf").onclick=load;
+  $("#hd").onclick=()=>{hide=!hide;$("#hd").textContent=hide?"Jeńimpazlardı kórsetiw":"Jeńimpazlardı jasırıw";draw()};
+  $("#clr").onclick=()=>{$("#cdT").textContent=T[tab]+" oyınınıń barlıq nátiyjeleri óshiriledi. Bunı qaytarıp bolmaydı.";$("#cd").showModal()};
+  load();clearInterval(timer);timer=setInterval(load,10000);
+}
+$("#cdX").onclick=()=>$("#cd").close();
+$("#cdY").onclick=async()=>{try{await rpc("lat_admin_clear",{p_code:code,p_game:tab});$("#cd").close();load()}catch(e){$("#cdT").textContent="Óshirilmedi. Internetti tekseriń."}};
+async function load(){
+  try{rows=await rpc("lat_admin",{p_code:code,p_game:tab})||[];draw();$("#up").textContent="jańalandı "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+  catch(e){if(e.message==="denied"){try{localStorage.removeItem("lat_admin")}catch(x){}clearInterval(timer);login(true)}else $("#up").textContent="internet joq"}
+}
+function draw(){
+  const m=["🥇","🥈","🥉"];
+  $("#pod").innerHTML=rows.length?[0,1,2].map(i=>rows[i]?`<div class="pd p${i+1}${hide?" hide":""}"><div class="m">${m[i]}</div><div class="n">${esc(rows[i].name)}</div><div class="s">${esc(rows[i].score)}</div><div class="mu">${esc(rows[i].right_cnt)}/${esc(rows[i].total)} durıs</div></div>`:"").join(""):"";
+  $("#tb").innerHTML=rows.map((d,i)=>`<tr><td>${i+1}</td><td class="n">${esc(d.name)}</td><td class="s">${esc(d.score)}</td><td>${esc(d.right_cnt)}/${esc(d.total)}</td><td>${Math.round(d.right_cnt/d.total*100)}%</td><td>${esc(d.plays)}</td><td>${new Date(d.created_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</td></tr>`).join("");
+  $("#em").hidden=!!rows.length;
+}
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latın tili oyını</title>
-<meta name="claude:search" content="Latın tilin úyreniwge arnalǵan eki viktorina oyını: sózlik hám naqıllar. Oynawshı atın jazıp, latınsha sózlerdiń hám naqıllardıń mánisin tórt variantınıń ishinen tańlaydı. Aqırında barlıq oynawshılardıń balları kestede kórinedi. Rim tas jazıwları stilinde, qızıl hám aq reńlerde.">
+<meta name="claude:search" content="Latın tilin úyreniwge arnalǵan eki viktorina oyını: sózlik hám naqıllar. Oynawshı atın jazıp, latınsha sózlerdiń hám naqıllardıń mánisin tórt variantınıń ishinen tańlaydı. Nátiyjeler oyın basqarıwshısına jiberiledi. Rim tas jazıwları stilinde, qızıl hám aq reńlerde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <button class="btn sec qrb" id="qrBtn">▦ QR kod — telefon menen skanerlep oynaw</button>
     <ul class="rules">
       <li>Hár sorawǵa 20 sekund. Durıs juwap — 10 ball, 7 sekundtan tez bolsa +5 ball.</li>
-      <li>Barlıq sorawlarǵa juwap beresiz, aqırında nátiyjeńiz ulıwma kestege túsedi. Kestede hár attıń eń jaqsı nátiyjesi kórinedi.</li>
+      <li>Barlıq sorawlarǵa juwap beresiz. Nátiyjeńiz oyın basqarıwshısına jiberiledi.</li>
     </ul>
   </div>
 </section>
@@ -122,35 +122,14 @@ details.miss summary{cursor:pointer;font-weight:800}
     <div class="medal" id="md"></div>
     <h2 id="rk"></h2>
     <p class="sub" style="margin:0" id="rt"></p>
-    <div class="stats"><div><b id="s1"></b><span>ball</span></div><div><b id="s2"></b><span>durıs juwap</span></div><div><b id="s3"></b><span>orın</span></div></div>
+    <div class="stats"><div><b id="s1"></b><span>ball</span></div><div><b id="s2"></b><span>durıs juwap</span></div><div><b id="s3"></b><span>procent</span></div></div>
     <p class="save" id="sv"></p>
     <div class="acts"><button class="btn" id="again">Qaytadan oynaw</button><button class="btn sec" id="home">Bas betke</button></div>
     <details class="miss" id="ms" hidden><summary>Qáte juwaplarıńız — qaytalap shıǵıń</summary><div id="msl"></div></details>
   </div>
 </section>
 
-<style>
-.board{margin-top:18px}
-.board h3{font-family:Cinzel,Georgia,serif;font-size:24px;margin:0 0 12px}
-.tabs{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:12px}
-.tab{flex:1;border:0;background:transparent;border-radius:11px;min-height:44px;font-weight:800;color:var(--mu)}
-.tab[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.rows{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--ln)}
-.row .p{font-weight:800;color:var(--mu);text-align:center}
-.row .p.t1{color:#B8860B}.row .p.t2{color:#8A8F98}.row .p.t3{color:#A0522D}
-.row .n{font-weight:700;overflow-wrap:anywhere}.row .r{color:var(--mu);font-size:13px;white-space:nowrap}
-.row .s{font-weight:800;font-size:18px;white-space:nowrap;text-align:right;min-width:56px}
-.row.me{background:var(--red2);border-radius:12px}
-.empty{color:var(--mu);margin:6px 0}
-</style>
-<section class="wrap" style="padding-top:0" id="bw">
-  <div class="stone board">
-    <h3>Nátiyjeler kestesi</h3>
-    <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="sozlik" aria-selected="true">Sózlik</button><button class="tab" role="tab" data-t="naqil" aria-selected="false">Naqıllar</button></div>
-    <div class="rows" id="rows"><p class="empty">Júklenip atır…</p></div>
-  </div>
-</section>
+
 
 <style>
 .qrb{width:100%;margin:0 0 16px}
@@ -216,7 +195,7 @@ function buildQs(g){
 }
 
 let game,Q,qi,score,right,missed,t0,tid,locked,player="";
-function show(id){["start","game","end"].forEach(x=>$("#"+x).hidden=x!==id);$("#bw").hidden=id==="game";window.scrollTo(0,0)}
+function show(id){["start","game","end"].forEach(x=>$("#"+x).hidden=x!==id);window.scrollTo(0,0)}
 function begin(g){
   player=$("#nm").value.trim().replace(/\s+/g," ");
   if(!player){$("#ne").hidden=false;$("#nm").focus();return}
@@ -253,39 +232,20 @@ async function finish(){
   const pc=right/Q.length,r=pc>=.8?["🥇","Latınist"]:pc>=.5?["🥈","Talaba"]:["🥉","Baslawshı"];
   $("#md").textContent=r[0];$("#rk").textContent=r[1];
   $("#rt").textContent=player+" · "+G[game].t;
-  $("#s1").textContent=score;$("#s2").textContent=right+"/"+Q.length;$("#s3").textContent="—";
+  $("#s1").textContent=score;$("#s2").textContent=right+"/"+Q.length;$("#s3").textContent=Math.round(pc*100)+"%";
   $("#ms").hidden=!missed.length;$("#msl").innerHTML=missed.map(m=>`<div class="mi"><span>${esc(m[0])}</span><span>${esc(m[1])}</span></div>`).join("");
-  setTab(game);await saveScore();
+  await saveScore();
 }
 
-/* ---- Ulıwma keste (Supabase) ---- */
+/* ---- Nátiyjeni jiberiw (tek basqarıwshı kóredi) ---- */
 const SB="https://rgqruifzceraivheepdv.supabase.co/rest/v1/lat_scores",KEY="sb_publishable_gBRWWzLrDY4KDpgPtlk2sg_sTFOxECS";
-const H={apikey:KEY,"Content-Type":"application/json"};
-let tab="sozlik",lastRows={sozlik:[],naqil:[]},loaded={},me="";
 async function saveScore(){
-  me=player;$("#sv").textContent="Nátiyje saqlanıp atır…";
-  try{const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({game,name:player.slice(0,40),score,right_cnt:right,total:Q.length})});
-    if(!r.ok)throw 0;$("#sv").textContent="Nátiyje ulıwma kestege saqlandı.";await load(game)}
-  catch(e){$("#sv").textContent="Nátiyje saqlanbadı. Internetti tekseriń."}
+  $("#sv").textContent="Nátiyje jiberilip atır…";
+  try{const r=await fetch(SB,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({game,name:player.slice(0,40),score,right_cnt:right,total:Q.length})});
+    if(!r.ok)throw 0;$("#sv").textContent="✓ Nátiyjeńiz oyın basqarıwshısına jiberildi."}
+  catch(e){$("#sv").textContent="Nátiyje jiberilmedi. Internetti tekseriń."}
 }
-async function load(t){
-  try{const r=await fetch(SB+"?game=eq."+t+"&select=name,score,right_cnt,total&order=score.desc&limit=1000",{headers:H});if(!r.ok)throw 0;
-    const all=await r.json(),best=new Map();
-    for(const d of all){const k=String(d.name).trim().toLowerCase();if(!best.has(k))best.set(k,d)}
-    lastRows[t]=[...best.values()];loaded[t]=true;if(tab===t)draw()}
-  catch(e){if(tab===t)$("#rows").innerHTML='<p class="empty">Kesteni júklew múmkin bolmadı. Internetti tekseriń.</p>'}
-}
-function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));draw();load(t)}
-function draw(){
-  const rows=lastRows[tab];
-  if(!loaded[tab]){$("#rows").innerHTML='<p class="empty">Júklenip atır…</p>';return}
-  if(!rows.length){$("#rows").innerHTML='<p class="empty">Ele hesh kim oynamadı. Birinshi bolıń!</p>';return}
-  const mk=me.trim().toLowerCase();
-  $("#rows").innerHTML=rows.map((d,i)=>`<div class="row${mk&&String(d.name).trim().toLowerCase()===mk?" me":""}"><span class="p t${i+1}">${i+1}</span><span class="n">${esc(d.name)}</span><span class="r">${esc(d.right_cnt)}/${esc(d.total)}</span><span class="s">${esc(d.score)}</span></div>`).join("");
-  if(!$("#end").hidden&&game===tab){const k=rows.findIndex(d=>String(d.name).trim().toLowerCase()===mk);if(k>=0)$("#s3").textContent=(k+1)+"/"+rows.length}
-}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
-setTab("sozlik");setInterval(()=>{if(!$("#game").hidden)return;load(tab)},20000);
+function setTab(){}
 
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>begin(b.dataset.g));
 $("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")begin("sozlik")});
