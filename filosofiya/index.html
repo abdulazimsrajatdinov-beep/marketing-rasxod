@@ -70,6 +70,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sit{font-size:clamp(22px,2.8vw,34px);font-weight:700;line-height:1.3;margin:0 0 10px}
 .hint{color:var(--mu);font-size:clamp(16px,1.8vw,20px);margin:0 0 18px}
 .marks{display:flex;gap:10px;flex-wrap:wrap}
+.tip{margin:0 0 16px;border:1.5px dashed var(--ln);border-radius:14px;padding:10px 14px;background:#FBFAF6}
+.tip summary{cursor:pointer;font-weight:800;color:var(--mu);font-size:16px}
+.tip p{margin:10px 0 0;font-size:clamp(16px,1.7vw,19px)}.tip .mu2{color:var(--mu);font-size:15px}
 .marks button{min-width:76px}
 .marks button.on{outline:4px solid var(--ink);outline-offset:2px}
 .ans{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,4vw,52px);font-weight:800;color:var(--gold);text-align:center;margin:6px 0 18px}
@@ -131,6 +134,10 @@ const R3=[
 ["Jolda aqshası kóp hámiyan taptıń. Ishinde iyesiniń telefon nomeri de bar. Ne isleyseń?","Adalıq yamasa payda?"],
 ["Jaqın dosıń imtixanda kóshirip jazıwǵa járdem bergenińdi soraydı. Ne isleyseń?","Doslıq yamasa adalıq?"],
 ["Basqa qalada aylıǵı joqarı jumıs usınıldı, biraq ata-anań nawqas. Qaysısın tańlaysań?","Shańaraq aldındaǵı minnet yamasa kásip?"]];
+const H3=[
+"Kúshli juwap — iyesine qaytarıw: adalıq hám ar-namıs paydadan joqarı. Kant (kategoriyalıq imperativ): hámme tapqanın ózine alsa, jámiyette isenim joǵaladı. Jaqsı dálil: „Men de joǵaltsam, qaytarıwın qáleymen“.",
+"Kúshli juwap — basqasha járdem beriw (birge tayarlanıw). Haqıyqıy doslıq adalıq penen qarama-qarsı emes. Sokrat: „Bilim — izgilik“ — kóshiriw dostıń bilimine járdem bermeydi. Jaqsı dálil: „Haqıyqıy dos jaman isti qollamaydı“.",
+"Eki tárep te durıs bolıwı múmkin. Kúshli juwap ekewin teńlestiredi: shańaraq aldındaǵı minnet hám kásip. Mısal: „Janında qalıp onlayn jumıs izleymen“ yamasa „Barıp, jiyi kelip turaman“. Maslou: ózin ámelge asırıw — piramidanıń eń joqarǵı basqıshı."];
 const R4=[["„Men tek bir nárseni bilemen: men hesh nárse bilmeymen“","Sokrat"],["„Adam — barlıq nárselerdiń ólshemi“","Protagor"],["„Platon — dosım, biraq haqıyqat qádirlirek“","Aristotel"],["„Bilim — kúsh“","Frensis Bekon"],["„Eki nárse meni tańlandıradı: ústimdegi juldızlı aspan hám ishimdegi adep nızamı“","Immanuil Kant"],["„Gózzallıq dúnyanı qutqaradı“","Fyodor Dostoevskiy"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -202,6 +209,7 @@ function render(){
   if(s.k==="r3"){const q=R3[s.i],aw=st.aw[s.id],v=aw?(aw[s.t]||0):null;
     c.innerHTML=`<div class="meta"><span class="tag">3-tur · ${s.i+1}/3</span>${tg}${timerHTML}</div><div class="tbar"><i id="tbi"></i></div>
     <p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])} · Bahalaw: qádiriyattı durıs ataw, dálil, topardıń birligi.</p>
+    <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p>${esc(H3[s.i])}</p><p class="mu2">Ball: qádiriyattı ataw 0–5 · dálil 0–5 · filosof/túsinik 0–5 · topar birligi 0–5. Jaqsı — 15–20, ortasha — 5–10.</p></details>
     <div class="marks">${[0,5,10,15,20].map(p=>`<button class="tb${v===p?" on":""}" style="--c:${TC[s.t]}" data-p="${p}">${p}</button>`).join("")}</div>
     ${aw?`<div class="res ok">${TEAMS[s.t]} toparı +${v} ball</div>`:""}`;
     c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.p});render()});
