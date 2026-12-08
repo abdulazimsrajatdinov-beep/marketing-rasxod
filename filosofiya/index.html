@@ -165,6 +165,7 @@ const R2=[["Úy-jay","m",0],["Ar-namıs","r",1],["Aqsha","m",2],["Doslıq","r",0
 const RH=[["Maslou piramidasın tómennen joqarıǵa qaray dúziń",["Fiziologiyalıq mútájlikler","Qáwipsizlik","Muhabbat hám tiyislilik","Húrmet","Ózin-ózi ámelge asırıw"]],
 ["Antik grek filosofların erterek jasaǵanınan baslap dúziń",["Fales","Pifagor","Sokrat","Platon","Aristotel"]],
 ["Bul filosoflardı erterek tuwılǵanınan baslap dúziń",["Rene Dekart","Immanuil Kant","Gegel","Fridrix Nicshe","Jan-Pol Sartr"]]];
+const HH=["","","Dekart — 1596, Kant — 1724, Gegel — 1770, Nicshe — 1844, Sartr — 1905 (tuwılǵan jılları)."];
 const RF=[["Platon",["Antik Greciya, b.e.sh. V–IV ásirler","„Ideyalar dúnyası“ táliymatınıń avtorı","„Mámleket“ shıǵarmasın jazǵan, Sokrattıń shákirti"]],
 ["Immanuil Kant",["XVIII ásir, Germaniya","Klassikalıq nemis filosofiyasınıń tiykarın salıwshı","„Sap aqıldı sınaw“ shıǵarmasınıń avtorı"]],
 ["Ábu Nasr ál-Farabiy",["IX–X ásirler, Shıǵıs oyshılı","Aristotelden keyin „Ekinshi muǵallim“ dep atalǵan","„Pazıyletli qala adamlarınıń kózqarasları“ shıǵarmasınıń avtorı"]]];
@@ -275,6 +276,7 @@ function vM(s,c){const q=R2[s.i],aw=st.aw[s.id],sel=st.sel[s.id],L={m:"Máddiy",
 function vH(s,c){const q=RH[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix(q[1]);save()}const O=st.opts[s.id],aw=st.aw[s.id],ord=st.sel[s.id]||[];
   if(aw){c.innerHTML=head(s,null,false)+`<p class="q">${esc(q[0])}</p><div class="hl">${q[1].map((x,i)=>`<div class="hi ${ord[i]===x?"ok":"bad"}"><span class="l">${i+1}</span>${esc(x)}<small>${ord[i]===x?"✓":"Topar: "+esc(ord[i]||"—")}</small></div>`).join("")}</div>`+resHTML(aw[s.t]>0,`${TEAMS[s.t]} toparı +${aw[s.t]||0} ball (${(aw[s.t]||0)/2}/5 durıs orın)`);return}
   c.innerHTML=head(s,null,true)+`<p class="q">${esc(q[0])}</p><p class="hint">Topar aytqan tártip boyınsha basıń:</p><div class="hl">${O.map((x,i)=>{const n=ord.indexOf(x);return `<button class="hi pick2${n>=0?" on":""}" data-h="${i}" ${n>=0?"disabled":""}><span class="l">${n>=0?n+1:"·"}</span>${esc(x)}</button>`}).join("")}</div>
+  <details class="tip" style="margin-top:14px"><summary>👁 Múǵallim ushın kórsetpe — durıs tártip</summary><p>${q[1].map((x,i)=>`<b>${i+1}.</b> ${esc(x)}`).join(" → ")}</p>${HH[s.i]?`<p class="mu2">${esc(HH[s.i])}</p>`:""}<p class="mu2">Hár durıs turǵan orın — 2 ball.</p></details>
   <div class="acts2"><button class="tb ghost" id="hc">Tazalaw</button><button class="tb" style="--c:var(--ink)" id="hk" ${ord.length<5?"disabled":""}>Tekseriw</button></div>`;
   c.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const o=st.sel[s.id]||[];o.push(O[+b.dataset.h]);st.sel[s.id]=o;save();const tl=tLeft;render();timer(tl||45)});
   $("#hc").onclick=()=>{st.sel[s.id]=[];save();render()};
