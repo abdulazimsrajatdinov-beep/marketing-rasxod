@@ -167,6 +167,41 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});
 document.getElementById("qrCopy").onclick=async e=>{try{await navigator.clipboard.writeText(URL_);e.target.textContent="Kóshirildi ✓"}catch(x){e.target.textContent="Kóshirilmedi"}};
 }
 </script>
+<style>
+.mbtn{position:fixed;right:14px;bottom:14px;z-index:15;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:99px;min-height:46px;padding:0 16px;font-weight:800;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.mbtn[aria-pressed=false]{color:var(--mu)}
+</style>
+<button class="mbtn" id="mb" aria-pressed="true">♪ Muzıka: qosıq</button>
+<script>
+{
+/* Muzıka hám dawıs effektleri — brauzerdiń ózinde sintezlenedi (fayl joq) */
+let ctx=null,master=null,on=true,playing=false,step=0,nextT=0,loop=null;
+try{on=localStorage.getItem("lat_music")!=="off"}catch(e){}
+const btn=document.getElementById("mb");
+function paint(){btn.setAttribute("aria-pressed",on);btn.textContent=on?"♪ Muzıka: qosıq":"♪ Muzıka: óshik"}paint();
+function init(){if(ctx)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=on?0.5:0;master.connect(ctx.destination)}
+const f=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,d,type,vol,dest){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+  o.type=type;o.frequency.value=f(m);lp.type="lowpass";lp.frequency.value=1800;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(lp);lp.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+0.05)}
+/* Am – F – C – G, jumsaq arpedjio */
+const CH=[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]],BEAT=0.28;
+function sched(){while(nextT<ctx.currentTime+0.6){const c=CH[Math.floor(step/8)%4],i=step%8,pat=[0,1,2,3,2,1,2,3];
+  note(c[pat[i]]+12,nextT,0.5,"triangle",0.05);
+  if(i===0){note(c[0]-12,nextT,BEAT*7.5,"sine",0.09);note(c[2],nextT,BEAT*7.5,"sine",0.025)}
+  nextT+=BEAT;step++}}
+function start(){init();if(!ctx)return;ctx.resume();if(playing)return;playing=true;step=0;nextT=ctx.currentTime+0.1;loop=setInterval(sched,150)}
+function stop(){playing=false;clearInterval(loop)}
+function sfx(kind){if(!ctx||!on)return;const t=ctx.currentTime+0.01;
+  if(kind==="ok"){note(76,t,0.18,"sine",0.25);note(83,t+0.1,0.3,"sine",0.25)}
+  else if(kind==="bad"){note(52,t,0.25,"square",0.08);note(47,t+0.15,0.35,"square",0.08)}
+  else if(kind==="tick"){note(88,t,0.06,"sine",0.12)}
+  else if(kind==="win"){[72,76,79,84].forEach((m,i)=>note(m,t+i*0.13,0.5,"triangle",0.2));note(60,t,1.2,"sine",0.15)}}
+btn.onclick=()=>{on=!on;try{localStorage.setItem("lat_music",on?"on":"off")}catch(e){}paint();init();if(ctx){ctx.resume();master.gain.setTargetAtTime(on?0.5:0,ctx.currentTime,0.05)}};
+window.LatMusic={start,stop,sfx,init};
+}
+</script>
 <script>
 {
 const W=[["encephalon","bas miy"],["cerebrum","úlken bas miy"],["substantia","zat"],["truncus","gewde"],["lamina","plastinka"],["cavum","boslıq"],["sulcus","jılǵa"],["meatus","jol"],["nucha","jelke"],["squama","qabırshıq"],["tonsilla","badamsha bez"],["vestibulum","dáliz"],["cervix","moyınsha"],["meninx","miy perdesi"],["pelvis","jambas"],["symphysis","birigiw"],["tuberositas","kedir-budırlıq"],["impressio","oyıqlıq"],["iris","kózdiń kempirqosaq perdesi"],["phalanx","barmaq súyegi"],["margo","shet"],["tendo","pay"],["pancreas","asqazan astı bezi"],["bilis","ót"],["ligamentum","baylam"],["sternum","tós súyegi"],["calcaneus","ókshe súyegi"],["fibula","kishi baltır súyegi"],["orbita","kóz shuqırı"],["palatum","tańlay"],["caput","bas"],["collum","moyın"],["cranium","bas súyegi"],["os, ossis","súyek"],["os, oris","awız"],["vertebra","omırtqa"],["costa","qabırǵa"],["scapula","jawırın"],["clavicula","buǵana"],["mandibula","tómengi jaq"],["maxilla","joqarı jaq"],["lingua","til"],["dens","tis"],["nasus","murın"],["auris","qulaq"],["cutis","teri"],["frons","mańlay"],["sanguis","qan"],["digitus","barmaq"],["genu","dize"],["patella","dize qaqpaǵı"],["radius","bilek súyegi"],["ulna","shıntaq súyegi"],["humerus","iyin súyegi"],["tibia","úlken baltır súyegi"],["thorax","kókirek qápesi"],["dorsum","arqa"],["abdomen","qarın"],["musculus","bulshıq et"],["articulatio","buwın"],["palpebra","qabaq"],["glandula","bez"],["cellula","kletka"],["foramen","tesik"],["folium","japıraq"],["fructus","miywe"],["radix","tamır"],["semen","tuqım"],["cortex","qabıq"],["profundus","tereń"]];
@@ -200,7 +235,7 @@ function begin(g){
   player=$("#nm").value.trim().replace(/\s+/g," ");
   if(!player){$("#ne").hidden=false;$("#nm").focus();return}
   $("#ne").hidden=true;try{localStorage.setItem("lat_name",player)}catch(e){}
-  game=g;Q=buildQs(g);qi=0;score=0;right=0;missed=[];show("game");ask();
+  window.LatMusic&&LatMusic.start();game=g;Q=buildQs(g);qi=0;score=0;right=0;missed=[];show("game");ask();
 }
 function ask(){
   const q=Q[qi];locked=false;
@@ -211,13 +246,14 @@ function ask(){
   if(q.html)w.innerHTML=q.html;else w.textContent=q.w;
   $("#op").innerHTML=q.o.map((o,i)=>`<button class="opt${q.ol?" latin":""}" data-i="${i}">${esc(o)}</button>`).join("");
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(q.o[+b.dataset.i],b));
-  $("#fb").className="fb";t0=Date.now();clearInterval(tid);tick();tid=setInterval(tick,250);
+  $("#fb").className="fb";tick.last=null;t0=Date.now();clearInterval(tid);tick();tid=setInterval(tick,250);
 }
-function tick(){const left=Math.max(0,20-(Date.now()-t0)/1000),i=$("#tm");i.style.width=(left/20*100)+"%";i.classList.toggle("low",left<6);if(left<=0&&!locked)answer(null,null)}
+function tick(){const left=Math.max(0,20-(Date.now()-t0)/1000),i=$("#tm");i.style.width=(left/20*100)+"%";i.classList.toggle("low",left<6);{const sl=Math.ceil(left);if(left>0&&sl<=5&&sl!==tick.last&&!locked){tick.last=sl;window.LatMusic&&LatMusic.sfx("tick")}}if(left<=0&&!locked)answer(null,null)}
 function answer(v,btn){
   if(locked)return;locked=true;clearInterval(tid);
   const q=Q[qi],ok=v===q.a,sec=(Date.now()-t0)/1000;
   document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(q.o[+b.dataset.i]===q.a)b.classList.add("ok")});
+  window.LatMusic&&LatMusic.sfx(ok?"ok":"bad");
   let msg;
   if(ok){const pts=10+(sec<7?5:0);score+=pts;right++;msg=`<b>Durıs! +${pts} ball${sec<7?" (tez juwap)":""}</b>`}
   else{if(btn)btn.classList.add("bad");missed.push(q.miss);msg=`<b>${v===null?"Waqıt tawsıldı.":"Qáte."} Durıs juwap: ${esc(q.a)}</b>`}
@@ -228,7 +264,7 @@ function answer(v,btn){
 }
 function next(){if(qi===Q.length-1)return finish();qi++;ask()}
 async function finish(){
-  show("end");
+  show("end");window.LatMusic&&(LatMusic.stop(),LatMusic.sfx("win"));
   const pc=right/Q.length,r=pc>=.8?["🥇","Latınist"]:pc>=.5?["🥈","Talaba"]:["🥉","Baslawshı"];
   $("#md").textContent=r[0];$("#rk").textContent=r[1];
   $("#rt").textContent=player+" · "+G[game].t;
@@ -250,7 +286,7 @@ function setTab(){}
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>begin(b.dataset.g));
 $("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")begin("sozlik")});
 $("#again").onclick=()=>begin(game);$("#home").onclick=()=>show("start");$("#nx").onclick=next;
-$("#quit").onclick=()=>{clearInterval(tid);show("start")};
+$("#quit").onclick=()=>{clearInterval(tid);window.LatMusic&&LatMusic.stop();show("start")};
 document.addEventListener("keydown",e=>{if($("#game").hidden||locked||e.target.tagName==="INPUT")return;const n=+e.key;if(n>=1&&n<=4){const b=document.querySelectorAll(".opt")[n-1];if(b)b.click()}});
 }
 </script>
