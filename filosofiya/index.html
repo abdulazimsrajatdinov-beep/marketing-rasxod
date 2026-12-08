@@ -142,6 +142,51 @@ dialog{border:0;border-radius:20px;padding:22px;max-width:420px;width:92vw}dialo
 </nav>
 <dialog id="rd"><b>Jańa oyın baslansın ba?</b><p style="color:var(--mu);margin:6px 0 0">Barlıq ballar nolge túsedi.</p><div class="da"><button class="nb" id="rdx">Biykar etiw</button><button class="nb pri" id="rdy">Awa, baslaw</button></div></dialog>
 
+<style>
+.mbtn{position:fixed;right:14px;bottom:84px;z-index:15;border:1.5px solid var(--ln);background:#fff;color:var(--ink);border-radius:99px;min-height:44px;padding:0 16px;font-weight:800;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.mbtn[aria-pressed=false]{color:var(--mu)}
+</style>
+<button class="mbtn" id="mb" aria-pressed="true">♪ Muzıka: qosıq</button>
+<script>
+{
+/* Muzıka hám dawıs effektleri — brauzerde sintezlenedi (fayl joq) */
+let ctx=null,master=null,bgm=null,on=true,playing=false,step=0,nextT=0,loop=null;
+try{on=localStorage.getItem("fil_music")!=="off"}catch(e){}
+const btn=document.getElementById("mb");
+function paint(){btn.setAttribute("aria-pressed",on);btn.textContent=on?"♪ Muzıka: qosıq":"♪ Muzıka: óshik"}paint();
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  try{const a=new Audio(silentWav());a.setAttribute("playsinline","");a.loop=true;a.volume=0.01;a.play().catch(()=>{})}catch(e){}}
+function init(){unlock();if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();master=ctx.createGain();master.gain.value=on?0.9:0;master.connect(ctx.destination);bgm=ctx.createGain();bgm.gain.value=1;bgm.connect(master)}
+  if(ctx.state!=="running"){try{ctx.resume()}catch(e){}}}
+const f=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,d,type,vol,dest){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+  o.type=type;o.frequency.value=f(m);lp.type="lowpass";lp.frequency.value=2200;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(lp);lp.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+0.05)}
+/* Antik lira úni: D dorian, áste arpedjio */
+const CH=[[50,57,62,65,69],[48,55,60,64,67],[46,53,58,62,65],[48,55,60,64,67]],BEAT=0.36;
+function sched(){while(nextT<ctx.currentTime+0.8){const c=CH[Math.floor(step/8)%4],i=step%8,pat=[1,2,3,4,3,2,3,4];
+  note(c[pat[i]]+12,nextT,0.9,"triangle",0.11,bgm);
+  if(i===0){note(c[0],nextT,BEAT*7.6,"triangle",0.08,bgm);note(c[1]+12,nextT,BEAT*7.6,"sine",0.04,bgm)}
+  nextT+=BEAT;step++}}
+function start(){init();if(!ctx||playing)return;playing=true;step=0;nextT=ctx.currentTime+0.1;loop=setInterval(sched,150)}
+function duck(x){if(bgm)bgm.gain.setTargetAtTime(x,ctx.currentTime,0.3)}
+function sfx(kind){init();if(!ctx||!on)return;const t=ctx.currentTime+0.01;
+  if(kind==="ok"){note(76,t,0.2,"triangle",0.35);note(81,t+0.1,0.25,"triangle",0.35);note(88,t+0.2,0.45,"triangle",0.3)}
+  else if(kind==="bad"){note(50,t,0.3,"square",0.08);note(45,t+0.18,0.45,"square",0.08)}
+  else if(kind==="tick"){note(91,t,0.05,"triangle",0.22)}
+  else if(kind==="click"){note(84,t,0.03,"square",0.05)}
+  else if(kind==="win"){duck(0.15);[62,66,69,74,78,81].forEach((m,i)=>note(m,t+i*0.14,0.7,"triangle",0.25));note(50,t,1.6,"triangle",0.2);setTimeout(()=>duck(1),2500)}}
+btn.onclick=e=>{e.stopPropagation();on=!on;try{localStorage.setItem("fil_music",on?"on":"off")}catch(x){}paint();init();if(ctx){master.gain.setTargetAtTime(on?0.9:0,ctx.currentTime,0.05);if(on)start()}};
+document.addEventListener("pointerdown",()=>{if(on)start()},{once:true});
+document.addEventListener("keydown",()=>{if(on)start()},{once:true});
+window.FilMusic={sfx,start,duck};
+}
+</script>
 <script>
 {
 const TEAMS=["Haqıyqat","Izgilik","Gózzallıq"],TC=["var(--t0)","var(--t1)","var(--t2)"];
@@ -227,14 +272,14 @@ function board(turn){
   lastSc=[0,1,2].map(score);
 }
 function refreshScores(){[0,1,2].forEach(t=>{const e=$("#sc"+t);if(!e)return;e.textContent=score(t);if(score(t)!==lastSc[t]){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}});lastSc=[0,1,2].map(score)}
-function award(id,obj){st.aw[id]=obj;save();refreshScores()}
+function award(id,obj,silent){const prev=st.aw[id]||{},gain=Object.keys(obj).some(k=>(obj[k]||0)>(prev[k]||0)),loss=!Object.values(obj).some(v=>v>0);st.aw[id]=obj;save();refreshScores();if(!silent&&window.FilMusic)FilMusic.sfx(gain?"ok":loss?"bad":"click")}
 
 /* Taymer */
 let tid=null,tEnd=0,tLen=0,tLeft=0,paused=false;
-function timer(sec){clearInterval(tid);tLen=sec;tLeft=sec;paused=false;tEnd=Date.now()+sec*1000;tid=setInterval(tick,250);tick()}
+function timer(sec){tick.l=null;clearInterval(tid);tLen=sec;tLeft=sec;paused=false;tEnd=Date.now()+sec*1000;tid=setInterval(tick,250);tick()}
 function tick(){if(!$("#tm"))return clearInterval(tid);
   if(!paused)tLeft=Math.max(0,(tEnd-Date.now())/1000);
-  const s=Math.ceil(tLeft);$("#tm").textContent=s;$("#tm").classList.toggle("low",s<=5);$("#tbi").style.width=(tLeft/tLen*100)+"%";
+  const s=Math.ceil(tLeft);if(!paused&&s<=5&&s>0&&s!==tick.l){tick.l=s;window.FilMusic&&FilMusic.sfx("tick")}$("#tm").textContent=s;$("#tm").classList.toggle("low",s<=5);$("#tbi").style.width=(tLeft/tLen*100)+"%";
   $("#tp").textContent=paused?"▶":"❚❚";if(tLeft<=0)clearInterval(tid)}
 function stopT(){clearInterval(tid)}
 const timerHTML=`<span class="timer"><button class="tb ghost" id="tp" aria-label="Toqtatıw yamasa dawam ettiriw">❚❚</button><button class="tb ghost" id="tr" aria-label="Qaytadan">↺</button><b id="tm"></b></span>`;
@@ -265,7 +310,7 @@ function vB(s,c){const q=R1[s.i];if(!st.opts[s.id]){st.opts[s.id]=mix([q[1],...q
   if(aw){const who=Object.keys(aw);e.innerHTML=resHTML(who.length,`${who.length?`✓ ${TEAMS[who[0]]} toparı +${aw[who[0]]} ball.`:"Hesh kim tappadı."} Durıs juwap: ${esc(q[1])}`)}
   else if(sel){e.innerHTML=`<div class="steal"><b>Qáte. Basqa topar juwap beredi:</b>${[0,1,2].filter(t=>t!==s.t).map(t=>`<button class="tb" style="--c:${TC[t]}" data-st="${t}">${TEAMS[t]} durıs (+5)</button>`).join("")}<button class="tb ghost" data-st="-1">Hesh kim / juwaptı kórsetiw</button></div>`;
     e.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const t=+b.dataset.st;award(s.id,t<0?{}:{[t]:5});render()})}
-  else{c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o];stopT();if(o===q[1])award(s.id,{[s.t]:10});else{st.sel[s.id]=o;save()}render()});bindTimer(30)}
+  else{c.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o];stopT();if(o===q[1])award(s.id,{[s.t]:10});else{st.sel[s.id]=o;save();window.FilMusic&&FilMusic.sfx("bad")}render()});bindTimer(30)}
 }
 function vM(s,c){const q=R2[s.i],aw=st.aw[s.id],sel=st.sel[s.id],L={m:"Máddiy",r:"Ruwxıy"};
   c.innerHTML=head(s,null,!aw)+`<p class="hint" style="text-align:center">Bul qádiriyattıń qaysı túrine kiredi?</p><div class="big">${esc(q[0])}</div>
@@ -327,13 +372,13 @@ function vW(s,c){const aw=st.aw[s.id],cat=st.sel[s.id];
    <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p><b>Mısallar:</b> ${esc(HW[cat])}.</p><p class="mu2">Ayırım qádiriyatlar eki kategoriyaǵa da kiredi (mısalı, bilim — ruwxıy hám ulıwma adamzatlıq). Topar nege sol kategoriyaǵa kirgizgenin túsindirse, durıs dep esaplań.</p></details>
    ${aw?resHTML(true,`${TEAMS[s.t]} toparı +${aw[s.t]||0} ball`):`<div class="marks">${[0,5,10,15].map(p=>`<button class="tb" style="--c:${TC[s.t]}" data-wp="${p}">${p}</button>`).join("")}</div>`}`}</div></div>`;
   if(cat==null)$("#spin").onclick=()=>{const k=Math.floor(Math.random()*WC.length),base=(st.opts[s.id]||0);const target=base+360*5+(360-(k+.5)*seg)-((base%360));
-    $("#spin").disabled=true;const w=$("#wh");w.style.transition="transform 3.2s cubic-bezier(.17,.67,.2,1)";requestAnimationFrame(()=>w.style.transform=`rotate(${target}deg)`);
+    $("#spin").disabled=true;{let n=0;const iv=setInterval(()=>{window.FilMusic&&FilMusic.sfx("click");if(++n>28)clearInterval(iv)},40+0);setTimeout(()=>clearInterval(iv),3200)}const w=$("#wh");w.style.transition="transform 3.2s cubic-bezier(.17,.67,.2,1)";requestAnimationFrame(()=>w.style.transform=`rotate(${target}deg)`);
     setTimeout(()=>{st.opts[s.id]=target%360;st.sel[s.id]=k;save();render()},3400)};
   if(cat!=null&&!aw){c.querySelectorAll("[data-wp]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.wp});render()});bindTimer(30)}
 }
 function riskUsed(t,except){return Object.entries(st.risk).some(([id,ts])=>id!==except&&ts.includes(t))}
 function vQ(s,c){const q=R4[s.i],shown=!!st.sel[s.id],mk=st.mk[s.id]||[],rk=st.risk[s.id]||[];
-  const calc=()=>{const w={};[0,1,2].forEach(t=>{const r=(st.risk[s.id]||[]).includes(t),m=(st.mk[s.id]||[]).includes(t);if(m)w[t]=r?30:15;else if(r)w[t]=-15});award(s.id,w)};
+  const calc=silent=>{const w={};[0,1,2].forEach(t=>{const r=(st.risk[s.id]||[]).includes(t),m=(st.mk[s.id]||[]).includes(t);if(m)w[t]=r?30:15;else if(r)w[t]=-15});award(s.id,w,silent)};
   c.innerHTML=`<div class="meta"><span class="tag">${s.rn}-tur · ${s.i+1}/${s.R.n}</span><span class="tag">Úsh topar da</span>${shown?"":timerHTML}</div>${shown?"":tbar}
   <p class="q quote" style="text-align:center">${esc(q[0])}</p>
   ${shown?`<div class="ans">— ${esc(q[1])}</div><p class="hint" style="text-align:center">Qaysı toparlar durıs tapqan? Basıp belgileń.</p>
@@ -342,10 +387,10 @@ function vQ(s,c){const q=R4[s.i],shown=!!st.sel[s.id],mk=st.mk[s.id]||[],rk=st.r
     <div style="text-align:center;margin-top:auto"><button class="tb" style="--c:var(--ink);min-height:56px;padding:0 28px" id="show">Avtorın kórsetiw</button></div>`}`;
   if(!shown){bindTimer(30);
     c.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{const t=+b.dataset.rk,r=st.risk[s.id]||[];st.risk[s.id]=r.includes(t)?r.filter(x=>x!==t):[...r,t];save();const tl=tLeft;render();timer(tl||30)});
-    $("#show").onclick=()=>{stopT();st.sel[s.id]=1;save();calc();render()}}
+    $("#show").onclick=()=>{stopT();st.sel[s.id]=1;save();calc(true);render()}}
   else c.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=+b.dataset.c,m=st.mk[s.id]||[];st.mk[s.id]=m.includes(t)?m.filter(x=>x!==t):[...m,t];save();calc();render()});
 }
-function vEnd(s,c){
+function vEnd(s,c){window.FilMusic&&FilMusic.sfx("win");
   const sc=[0,1,2].map(t=>[t,score(t)]).sort((a,b)=>b[1]-a[1]),top=sc[0][1],win=sc.filter(x=>x[1]===top);
   const mx=Math.max(1,top),m=["🥇","🥈","🥉"];
   c.innerHTML=`<div class="intro"><h1>${win.length>1?"Teń nátiyje!":esc(TEAMS[win[0][0]])+" jeńdi!"}</h1>
