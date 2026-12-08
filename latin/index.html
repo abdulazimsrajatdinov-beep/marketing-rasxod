@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latın tili oyını</title>
+<meta name="claude:search" content="Latın tilin úyreniwge arnalǵan eki viktorina oyını: sózlik hám naqıllar. Oynawshı atın jazıp, latınsha sózlerdiń hám naqıllardıń mánisin tórt variantınıń ishinen tańlaydı. Aqırında barlıq oynawshılardıń balları kestede kórinedi. Rim tas jazıwları stilinde, qızıl hám aq reńlerde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shadlı, oqıwshıǵa jaqın, biraq taza hám anıq
+   IDEA: Rim tas jazıwı — hár soraw tasqa oyılǵan latınsha jazıw
+   PICTURE: úlken soraw kartochkası, onıń ústinde latınsha sóz Cinzel shriftinde
+   COLOUR and TYPE: aq mramor fon, Rim qızılı, qara sıya, jasıl (durıs) — Cinzel + Figtree
+   LAYOUT: bir oraylıq baǵana; bas bet — at, eki oyın, reyting; oyın — soraw hám 4 variant */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EF,#14100F);--card:light-dark(#fff,#1F1917);--ink:light-dark(#1B1715,#F2ECE6);--mu:light-dark(#6E655E,#A99E95);--ln:light-dark(#E4DED6,#3A302C);--red:#A3142E;--red2:light-dark(#F8E4E7,#3A1A20);--ok:#23784A;--okb:light-dark(#E1F2E8,#173325);--bad:#B4321F;--badb:light-dark(#FBE7E3,#3A1F1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px}
+.stone{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:clamp(24px,5vw,44px) clamp(16px,4vw,30px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 48px -28px rgba(60,20,20,.35);overflow:hidden}
+.stone::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--red)}
+.lat{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+.btn{border:0;border-radius:14px;min-height:52px;padding:0 24px;font-weight:800;font-size:17px;background:var(--red);color:#fff;box-shadow:0 10px 24px -12px rgba(163,20,46,.9)}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ln);box-shadow:none}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{text-align:center}
+.hero h1{font-family:Cinzel,Georgia,serif;font-size:clamp(32px,7vw,50px);line-height:1.05;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--mu);margin:0 0 20px}
+.name{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:700;font-size:14px;color:var(--mu);margin:0 0 18px}
+.name input{border:1.5px solid var(--ln);border-radius:14px;padding:14px;font-size:17px;font-weight:600;background:var(--bg);color:var(--ink)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.game{border:1.5px solid var(--ln);background:var(--bg);border-radius:18px;padding:18px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
+.game:hover{border-color:var(--red);transform:translateY(-2px)}
+.game .t{font-family:Cinzel,Georgia,serif;font-size:22px;font-weight:800;color:var(--red)}
+.game .d{color:var(--mu);font-size:14px}.game .go{margin-top:8px;font-weight:800}
+.err{color:var(--bad);font-weight:700;margin:-8px 0 12px;text-align:left}
+.rules{text-align:left;color:var(--mu);font-size:14px;margin:6px 0 0;padding-left:18px}
+@media(max-width:520px){.games{grid-template-columns:1fr}}
+</style>
+<section id="start" class="wrap hero">
+  <div class="stone">
+    <div class="lat" style="color:var(--mu);font-size:14px">Lingua Latina</div>
+    <h1>Latın tili oyını</h1>
+    <p class="sub">Medicinalıq latın tili kitabınan alınǵan sózler hám naqıllar</p>
+    <label class="name">Atıńız hám familiyańız<input id="nm" maxlength="40" placeholder="Mısalı: Aygúl Tóreniyazova" autocomplete="name"></label>
+    <p class="err" id="ne" hidden>Aldı menen atıńızdı jazıń.</p>
+    <div class="games">
+      <button class="game" data-g="sozlik"><span class="t">Sózlik</span><span class="d">70 latınsha sóz: dene músheleri, súyekler, ósimlikler</span><span class="go">Baslaw →</span></button>
+      <button class="game" data-g="naqil"><span class="t">Naqıllar</span><span class="d">15 latınsha naqıl hám olardıń mánisi</span><span class="go">Baslaw →</span></button>
+    </div>
+    <button class="btn sec qrb" id="qrBtn">▦ QR kod — telefon menen skanerlep oynaw</button>
+    <ul class="rules">
+      <li>Hár sorawǵa 20 sekund. Durıs juwap — 10 ball, 7 sekundtan tez bolsa +5 ball.</li>
+      <li>Barlıq sorawlarǵa juwap beresiz, aqırında nátiyjeńiz ulıwma kestege túsedi. Kestede hár attıń eń jaqsı nátiyjesi kórinedi.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-weight:800;white-space:nowrap}
+.chip small{color:var(--mu);font-weight:600;margin-right:4px}
+.part{margin-left:auto;color:var(--mu);font-size:14px;font-weight:600}
+.timer{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;background:var(--red);width:100%;transition:width .25s linear}
+.timer i.low{background:var(--bad)}
+.q{text-align:center}
+.q .k{color:var(--mu);font-size:14px;font-weight:600;margin:0 0 10px}
+.q .w{font-size:clamp(30px,7vw,48px);line-height:1.12;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.q .w.long{font-size:clamp(21px,4.4vw,30px)}
+.q .w.kaa{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{min-height:64px;border:1.5px solid var(--ln);background:var(--card);border-radius:16px;padding:12px 14px;font-weight:700;font-size:16px;text-align:left;transition:border-color .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--red);transform:translateY(-1px)}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}.opt.latin{font-family:Cinzel,Georgia,serif}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none;gap:12px;align-items:center;flex-wrap:wrap}
+.fb.on{display:flex}.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.fb p{margin:0;flex:1 1 260px}.fb b{display:block}
+.quit{margin-top:18px;background:none;border:0;color:var(--mu);text-decoration:underline;font-size:14px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}.part{width:100%;margin-left:0}}
+</style>
+<section id="game" class="wrap" hidden>
+  <div class="bar">
+    <span class="chip"><small>Ball</small><span id="sc">0</span></span>
+    <span class="chip"><small>Durıs</small><span id="rc">0</span></span>
+    <span class="chip"><small>Soraw</small><span id="qn">1/50</span></span>
+    <span class="part" id="pt"></span>
+  </div>
+  <div class="timer" aria-hidden="true"><i id="tm"></i></div>
+  <div class="stone q"><p class="k" id="qk"></p><p class="w lat" id="qw"></p></div>
+  <div class="opts" id="op"></div>
+  <div class="fb" id="fb" role="status"><p id="fbt"></p><button class="btn" id="nx">Keyingi</button></div>
+  <button class="quit" id="quit">Oyınnan shıǵıw</button>
+</section>
+
+<style>
+.res{text-align:center}
+.medal{font-size:60px;line-height:1;margin:4px 0}
+.res h2{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,6vw,42px);margin:6px 0 2px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 6px}
+.stats div{background:var(--bg);border-radius:14px;padding:14px 8px}
+.stats b{display:block;font-size:clamp(22px,5vw,30px)}.stats span{color:var(--mu);font-size:13px}
+.save{color:var(--mu);font-size:14px;min-height:22px;margin:8px 0 0}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+details.miss{text-align:left;margin-top:18px;border-top:1px solid var(--ln);padding-top:12px}
+details.miss summary{cursor:pointer;font-weight:800}
+.mi{border-bottom:1px solid var(--ln);padding:9px 0;display:flex;gap:10px;flex-wrap:wrap}
+.mi span:first-child{font-family:Cinzel,Georgia,serif;font-weight:600;flex:1 1 220px}.mi span:last-child{color:var(--mu)}
+</style>
+<section id="end" class="wrap" hidden>
+  <div class="stone res">
+    <div class="medal" id="md"></div>
+    <h2 id="rk"></h2>
+    <p class="sub" style="margin:0" id="rt"></p>
+    <div class="stats"><div><b id="s1"></b><span>ball</span></div><div><b id="s2"></b><span>durıs juwap</span></div><div><b id="s3"></b><span>orın</span></div></div>
+    <p class="save" id="sv"></p>
+    <div class="acts"><button class="btn" id="again">Qaytadan oynaw</button><button class="btn sec" id="home">Bas betke</button></div>
+    <details class="miss" id="ms" hidden><summary>Qáte juwaplarıńız — qaytalap shıǵıń</summary><div id="msl"></div></details>
+  </div>
+</section>
+
+<style>
+.board{margin-top:18px}
+.board h3{font-family:Cinzel,Georgia,serif;font-size:24px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:12px}
+.tab{flex:1;border:0;background:transparent;border-radius:11px;min-height:44px;font-weight:800;color:var(--mu)}
+.tab[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--ln)}
+.row .p{font-weight:800;color:var(--mu);text-align:center}
+.row .p.t1{color:#B8860B}.row .p.t2{color:#8A8F98}.row .p.t3{color:#A0522D}
+.row .n{font-weight:700;overflow-wrap:anywhere}.row .r{color:var(--mu);font-size:13px;white-space:nowrap}
+.row .s{font-weight:800;font-size:18px;white-space:nowrap;text-align:right;min-width:56px}
+.row.me{background:var(--red2);border-radius:12px}
+.empty{color:var(--mu);margin:6px 0}
+</style>
+<section class="wrap" style="padding-top:0" id="bw">
+  <div class="stone board">
+    <h3>Nátiyjeler kestesi</h3>
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="sozlik" aria-selected="true">Sózlik</button><button class="tab" role="tab" data-t="naqil" aria-selected="false">Naqıllar</button></div>
+    <div class="rows" id="rows"><p class="empty">Júklenip atır…</p></div>
+  </div>
+</section>
+
+<style>
+.qrb{width:100%;margin:0 0 16px}
+.qro{position:fixed;inset:0;background:rgba(20,10,10,.72);display:grid;place-items:center;padding:16px;z-index:20}
+.qro[hidden]{display:none}
+.qrc{background:#fff;color:#1B1715;border-radius:26px;padding:clamp(20px,4vw,36px);text-align:center;max-width:520px;width:100%;border-top:10px solid var(--red)}
+.qrc h2{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.1}
+.qrc p{margin:0 0 14px;color:#6E655E}
+#qrBox{display:grid;place-items:center;margin:0 auto 14px;width:min(360px,78vw);aspect-ratio:1}
+#qrBox img,#qrBox canvas{width:100%!important;height:auto!important;image-rendering:pixelated}
+.qru{font-size:13px;word-break:break-all;color:#6E655E;margin-bottom:16px}
+</style>
+<div class="qro" id="qro" hidden role="dialog" aria-modal="true" aria-label="QR kod">
+  <div class="qrc">
+    <h2>Latın tili oyını</h2>
+    <p>Telefon kamerası menen skanerleń hám oynań</p>
+    <div id="qrBox"></div>
+    <div class="qru" id="qrU"></div>
+    <div class="acts" style="margin-top:0"><button class="btn sec" id="qrCopy" style="color:#1B1715">Siltemeni kóshiriw</button><button class="btn" id="qrX">Jabıw</button></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const URL_="https://abdulazimsrajatdinov-beep.github.io/marketing-rasxod/latin/";let made=false;
+const o=document.getElementById("qro");
+document.getElementById("qrU").textContent=URL_;
+document.getElementById("qrBtn").onclick=()=>{o.hidden=false;
+  if(!made){try{new QRCode(document.getElementById("qrBox"),{text:URL_,width:720,height:720,colorDark:"#1B1715",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});made=true}
+  catch(e){document.getElementById("qrBox").textContent="QR kodtı júklew múmkin bolmadı. Betti jańalań."}}
+  document.getElementById("qrX").focus()};
+document.getElementById("qrX").onclick=()=>o.hidden=true;
+o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")o.hidden=true});
+document.getElementById("qrCopy").onclick=async e=>{try{await navigator.clipboard.writeText(URL_);e.target.textContent="Kóshirildi ✓"}catch(x){e.target.textContent="Kóshirilmedi"}};
+}
+</script>
+<script>
+{
+const W=[["encephalon","bas miy"],["cerebrum","úlken bas miy"],["substantia","zat"],["truncus","gewde"],["lamina","plastinka"],["cavum","boslıq"],["sulcus","jılǵa"],["meatus","jol"],["nucha","jelke"],["squama","qabırshıq"],["tonsilla","badamsha bez"],["vestibulum","dáliz"],["cervix","moyınsha"],["meninx","miy perdesi"],["pelvis","jambas"],["symphysis","birigiw"],["tuberositas","kedir-budırlıq"],["impressio","oyıqlıq"],["iris","kózdiń kempirqosaq perdesi"],["phalanx","barmaq súyegi"],["margo","shet"],["tendo","pay"],["pancreas","asqazan astı bezi"],["bilis","ót"],["ligamentum","baylam"],["sternum","tós súyegi"],["calcaneus","ókshe súyegi"],["fibula","kishi baltır súyegi"],["orbita","kóz shuqırı"],["palatum","tańlay"],["caput","bas"],["collum","moyın"],["cranium","bas súyegi"],["os, ossis","súyek"],["os, oris","awız"],["vertebra","omırtqa"],["costa","qabırǵa"],["scapula","jawırın"],["clavicula","buǵana"],["mandibula","tómengi jaq"],["maxilla","joqarı jaq"],["lingua","til"],["dens","tis"],["nasus","murın"],["auris","qulaq"],["cutis","teri"],["frons","mańlay"],["sanguis","qan"],["digitus","barmaq"],["genu","dize"],["patella","dize qaqpaǵı"],["radius","bilek súyegi"],["ulna","shıntaq súyegi"],["humerus","iyin súyegi"],["tibia","úlken baltır súyegi"],["thorax","kókirek qápesi"],["dorsum","arqa"],["abdomen","qarın"],["musculus","bulshıq et"],["articulatio","buwın"],["palpebra","qabaq"],["glandula","bez"],["cellula","kletka"],["foramen","tesik"],["folium","japıraq"],["fructus","miywe"],["radix","tamır"],["semen","tuqım"],["cortex","qabıq"],["profundus","tereń"]];
+const N=[["Tempora mutantur et nos mutamur in illis","Zaman ózgeredi, biz de onıń menen birge ózgeremiz"],["Una hirundo non facit ver","Bir qarlıǵash bahar keltirmeydi"],["Mala herba cito crescit","Jat shóp orın tańlamaydı"],["Optima est legum interpres consuetudo","Ádet-dástúr — nızamnıń eń jaqsı túsindiriwshisi"],["Hygiena amica valetudinis","Tazalıq — densawlıqtıń kepili"],["Barba non facit philosophum","Saqal qoyǵannıń bári dana bolmaydı"],["Finis coronat opus","Balapandı gúzde sana"],["Semper avarus eget","Sarańnıń qarnı toysa da, kózi toymaydı"],["Medicus amicus et servus aegrotorum","Shıpaker nawqastıń hám dosı, hám xızmetkeri"],["Primum non nocere","Eń aldı menen ziyan keltirme!"],["De lingua stulta incommoda multa","Aldın oyla, keyin sóyle"],["Cave, ne laedas","Ziyan jetkizbe, abaylı bol"],["Diagnosis bona — curatio bona","Durıs diagnoz — durıs dawa"],["Consuetudo est altera natura","Úyrengen ádet qalmaydı"],["Exercitatio est optimus magister","Tájiriybe — eń jaqsı ustaz"]];
+const G={sozlik:{t:"Sózlik",n:W.length},naqil:{t:"Naqıllar",n:N.length}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(arr,n,not)=>mix([...new Set(arr)].filter(x=>x!==not)).slice(0,n);
+const STOP=new Set(["est","non","sed","in","ad","et","ibi","re","sine","aut","cum","si","ex","de"]);
+const clean=w=>w.replace(/[,.!]/g,"");
+
+try{$("#nm").value=localStorage.getItem("lat_name")||""}catch(e){}
+
+function buildQs(g){
+  if(g==="sozlik")return mix(W).map((w,i)=>i%3!==2
+    ?{k:"Bul sózdiń mánisi qanday?",w:w[0],lat:true,a:w[1],o:mix([w[1],...pick(W.map(x=>x[1]),3,w[1])]),ol:false,miss:w}
+    :{k:"Bul sóz latınsha qalay boladı?",w:w[1],lat:false,a:w[0],o:mix([w[0],...pick(W.map(x=>x[0]),3,w[0])]),ol:true,miss:w});
+  const allW=[...new Set(N.flatMap(n=>n[0].split(" ").map(clean)).filter(x=>x.length>3&&!STOP.has(x.toLowerCase())))];
+  return mix(N).map((n,i)=>{
+    const ws=n[0].split(" "),cand=ws.map((x,j)=>[clean(x),j]).filter(([x])=>x.length>3&&!STOP.has(x.toLowerCase()));
+    if(i%3!==1||!cand.length)return {k:"Bul naqıldıń mánisi qanday?",w:n[0],lat:true,a:n[1],o:mix([n[1],...pick(N.map(x=>x[1]),3,n[1])]),ol:false,miss:n,note:n[1]};
+    const [ans,j]=cand[Math.floor(Math.random()*cand.length)];
+    const html=ws.map((x,k)=>k===j?'<span class="gap">?</span>'+esc(x.slice(clean(x).length)):esc(x)).join(" ");
+    return {k:"Jasırılǵan sózdi tabıń",html,w:n[0],lat:true,a:ans,o:mix([ans,...pick(allW.filter(x=>!ws.map(clean).includes(x)),3,ans)]),ol:true,miss:n,note:n[1]}});
+}
+
+let game,Q,qi,score,right,missed,t0,tid,locked,player="";
+function show(id){["start","game","end"].forEach(x=>$("#"+x).hidden=x!==id);$("#bw").hidden=id==="game";window.scrollTo(0,0)}
+function begin(g){
+  player=$("#nm").value.trim().replace(/\s+/g," ");
+  if(!player){$("#ne").hidden=false;$("#nm").focus();return}
+  $("#ne").hidden=true;try{localStorage.setItem("lat_name",player)}catch(e){}
+  game=g;Q=buildQs(g);qi=0;score=0;right=0;missed=[];show("game");ask();
+}
+function ask(){
+  const q=Q[qi];locked=false;
+  $("#sc").textContent=score;$("#rc").textContent=right;
+  $("#qn").textContent=(qi+1)+"/"+Q.length;$("#pt").textContent=G[game].t;
+  $("#qk").textContent=q.k;const w=$("#qw");
+  w.className="w"+(q.lat?" lat":" kaa")+(q.w.length>22?" long":"");
+  if(q.html)w.innerHTML=q.html;else w.textContent=q.w;
+  $("#op").innerHTML=q.o.map((o,i)=>`<button class="opt${q.ol?" latin":""}" data-i="${i}">${esc(o)}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(q.o[+b.dataset.i],b));
+  $("#fb").className="fb";t0=Date.now();clearInterval(tid);tick();tid=setInterval(tick,250);
+}
+function tick(){const left=Math.max(0,20-(Date.now()-t0)/1000),i=$("#tm");i.style.width=(left/20*100)+"%";i.classList.toggle("low",left<6);if(left<=0&&!locked)answer(null,null)}
+function answer(v,btn){
+  if(locked)return;locked=true;clearInterval(tid);
+  const q=Q[qi],ok=v===q.a,sec=(Date.now()-t0)/1000;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(q.o[+b.dataset.i]===q.a)b.classList.add("ok")});
+  let msg;
+  if(ok){const pts=10+(sec<7?5:0);score+=pts;right++;msg=`<b>Durıs! +${pts} ball${sec<7?" (tez juwap)":""}</b>`}
+  else{if(btn)btn.classList.add("bad");missed.push(q.miss);msg=`<b>${v===null?"Waqıt tawsıldı.":"Qáte."} Durıs juwap: ${esc(q.a)}</b>`}
+  if(q.note)msg+=`Mánisi: ${esc(q.note)}`;
+  $("#sc").textContent=score;$("#rc").textContent=right;
+  $("#fbt").innerHTML=msg;$("#fb").className="fb on "+(ok?"ok":"bad");
+  $("#nx").textContent=qi===Q.length-1?"Nátiyjeni kóriw":"Keyingi";$("#nx").focus();
+}
+function next(){if(qi===Q.length-1)return finish();qi++;ask()}
+async function finish(){
+  show("end");
+  const pc=right/Q.length,r=pc>=.8?["🥇","Latınist"]:pc>=.5?["🥈","Talaba"]:["🥉","Baslawshı"];
+  $("#md").textContent=r[0];$("#rk").textContent=r[1];
+  $("#rt").textContent=player+" · "+G[game].t;
+  $("#s1").textContent=score;$("#s2").textContent=right+"/"+Q.length;$("#s3").textContent="—";
+  $("#ms").hidden=!missed.length;$("#msl").innerHTML=missed.map(m=>`<div class="mi"><span>${esc(m[0])}</span><span>${esc(m[1])}</span></div>`).join("");
+  setTab(game);await saveScore();
+}
+
+/* ---- Ulıwma keste (Supabase) ---- */
+const SB="https://rgqruifzceraivheepdv.supabase.co/rest/v1/lat_scores",KEY="sb_publishable_gBRWWzLrDY4KDpgPtlk2sg_sTFOxECS";
+const H={apikey:KEY,"Content-Type":"application/json"};
+let tab="sozlik",lastRows={sozlik:[],naqil:[]},loaded={},me="";
+async function saveScore(){
+  me=player;$("#sv").textContent="Nátiyje saqlanıp atır…";
+  try{const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({game,name:player.slice(0,40),score,right_cnt:right,total:Q.length})});
+    if(!r.ok)throw 0;$("#sv").textContent="Nátiyje ulıwma kestege saqlandı.";await load(game)}
+  catch(e){$("#sv").textContent="Nátiyje saqlanbadı. Internetti tekseriń."}
+}
+async function load(t){
+  try{const r=await fetch(SB+"?game=eq."+t+"&select=name,score,right_cnt,total&order=score.desc&limit=1000",{headers:H});if(!r.ok)throw 0;
+    const all=await r.json(),best=new Map();
+    for(const d of all){const k=String(d.name).trim().toLowerCase();if(!best.has(k))best.set(k,d)}
+    lastRows[t]=[...best.values()];loaded[t]=true;if(tab===t)draw()}
+  catch(e){if(tab===t)$("#rows").innerHTML='<p class="empty">Kesteni júklew múmkin bolmadı. Internetti tekseriń.</p>'}
+}
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));draw();load(t)}
+function draw(){
+  const rows=lastRows[tab];
+  if(!loaded[tab]){$("#rows").innerHTML='<p class="empty">Júklenip atır…</p>';return}
+  if(!rows.length){$("#rows").innerHTML='<p class="empty">Ele hesh kim oynamadı. Birinshi bolıń!</p>';return}
+  const mk=me.trim().toLowerCase();
+  $("#rows").innerHTML=rows.map((d,i)=>`<div class="row${mk&&String(d.name).trim().toLowerCase()===mk?" me":""}"><span class="p t${i+1}">${i+1}</span><span class="n">${esc(d.name)}</span><span class="r">${esc(d.right_cnt)}/${esc(d.total)}</span><span class="s">${esc(d.score)}</span></div>`).join("");
+  if(!$("#end").hidden&&game===tab){const k=rows.findIndex(d=>String(d.name).trim().toLowerCase()===mk);if(k>=0)$("#s3").textContent=(k+1)+"/"+rows.length}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+setTab("sozlik");setInterval(()=>{if(!$("#game").hidden)return;load(tab)},20000);
+
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>begin(b.dataset.g));
+$("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")begin("sozlik")});
+$("#again").onclick=()=>begin(game);$("#home").onclick=()=>show("start");$("#nx").onclick=next;
+$("#quit").onclick=()=>{clearInterval(tid);show("start")};
+document.addEventListener("keydown",e=>{if($("#game").hidden||locked||e.target.tagName==="INPUT")return;const n=+e.key;if(n>=1&&n<=4){const b=document.querySelectorAll(".opt")[n-1];if(b)b.click()}});
+}
+</script>
+</body>
+</html>
