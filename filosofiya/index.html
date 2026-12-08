@@ -102,6 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .crit b{grid-column:1/-1}.crit i{font-style:normal;font-weight:800;color:var(--gold)}
 @media(max-width:700px){.crit{grid-template-columns:1fr}}
 .tip{margin:0 0 16px;border:1.5px dashed var(--ln);border-radius:14px;padding:10px 14px;background:#FBFAF6}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}.pc ul{margin:6px 0 0;padding-left:20px;font-size:clamp(15px,1.6vw,18px)}.pc li{margin-bottom:4px}@media(max-width:700px){.pc{grid-template-columns:1fr}}
 .tip summary{cursor:pointer;font-weight:800;color:var(--mu);font-size:16px}
 .tip p{margin:10px 0 0;font-size:clamp(16px,1.7vw,19px)}.tip .mu2{color:var(--mu);font-size:15px}
 .marks button{min-width:76px}
@@ -179,6 +180,13 @@ const H3=[
 "Kúshli juwap — basqasha járdem beriw (birge tayarlanıw). Haqıyqıy doslıq adalıq penen qarama-qarsı emes. Sokrat: „Bilim — izgilik“ — kóshiriw dostıń bilimine járdem bermeydi. Jaqsı dálil: „Haqıyqıy dos jaman isti qollamaydı“.",
 "Eki tárep te durıs bolıwı múmkin. Kúshli juwap ekewin teńlestiredi: shańaraq aldındaǵı minnet hám kásip. Mısal: „Janında qalıp onlayn jumıs izleymen“ yamasa „Barıp, jiyi kelip turaman“. Maslou: ózin ámelge asırıw — piramidanıń eń joqarǵı basqıshı."];
 const RP=["„Aqsha baxıt ákelmeydi“","„Bilim baylıqtan qádirli“","„Dástúrler zamanǵa qaray ózgeriwi kerek“"];
+const HP=[
+[["Doslıq, muhabbat, densawlıqtı satıp alıp bolmaydı.","Bay adamlar da baxıtsız bolıwı múmkin.","Maslou: húrmet hám ózin-ózi ámelge asırıw aqsha menen qanaatlanbaydı.","Sokrat, Epikur: baxıt — ishki tınıshlıqta."],
+ ["Aqsha azıq, úy, emleniw sıyaqlı tómengi mútájliklerdi qanaatlandıradı, bularsız joqarıǵa kóterilip bolmaydı (Maslou).","Aqsha bilim alıw, sayaxat, járdem beriw múmkinshiligin beredi.","Aristotel: baxıt ushın sırtqı ıǵbal (máddiy jaǵday) da kerek."]],
+[["Bekon: „Bilim — kúsh“.","Bilimdi urlap alıp bolmaydı, baylıq joǵalıwı múmkin.","Bilim arqalı baylıq tabıladı, kerisinshe hámme waqıt emes.","Sokrat: „Bilim — izgilik“."],
+ ["Bilim alıw ushın da qarjı kerek (oqıw, kitap, internet).","Ámelde qollanılmaǵan bilim payda bermeydi.","Ekewi bir-birin tolıqtıradı, birin ekinshisinen joqarı qoyıw durıs emes."]],
+[["Jámiyet rawajlanadı, eskirgen hám zıyanlı ádetler qalıwı kerek.","Nicshe: qádiriyatlardı qayta bahalaw zárúr.","Dástúr jaslar ushın túsinikli bolsa ǵana saqlanadı."],
+ ["Dástúr — xalıqtıń yadı hám milliy ózgesheligi.","Dástúrler ózgerse, milliy qádiriyatlar joǵaladı.","Nawrız sıyaqlı dástúrler ásirler boyı ózgermey saqlanǵanı ushın qádirli."]]];
 const WC=[["Máddiy","#B8913F"],["Ruwxıy","#6C5CE7"],["Milliy","#B4366B"],["Ulıwma adamzatlıq","#1F5FA8"]];
 const R4=[["„Men tek bir nárseni bilemen: men hesh nárse bilmeymen“","Sokrat"],["„Adam — barlıq nárselerdiń ólshemi“","Protagor"],["„Platon — dosım, biraq haqıyqat qádirlirek“","Aristotel"],["„Bilim — kúsh“","Frensis Bekon"],["„Eki nárse meni tańlandıradı: ústimdegi juldızlı aspan hám ishimdegi adep nızamı“","Immanuil Kant"],["„Gózzallıq dúnyanı qutqaradı“","Fyodor Dostoevskiy"]];
 const $=s=>document.querySelector(s);
@@ -301,6 +309,7 @@ function vP(s,c){const k=s.i,pro=k%3,con=(k+1)%3,jud=(k+2)%3,aw=st.aw[s.id];
   c.innerHTML=head(s,`<span class="tag">Tóreshi: ${TEAMS[jud]}</span>`,!aw)+`<p class="q quote" style="text-align:center">${esc(RP[k])}</p>
   <div class="roles">${chip(pro,"✔ Qollaydı")}${chip(con,"✖ Qarsı shıǵadı")}${chip(jud,"⚖ Tóreshi")}</div>
   <p class="hint" style="text-align:center">Hár tárep 60 sekund sóyleydi (taymerdi ↺ menen qayta baslań). Keyin tóreshi topar jeńimpazdı aytadı.</p>
+  <details class="tip"><summary>👁 Múǵallim ushın kórsetpe — múmkin bolǵan dálillar</summary><div class="pc"><div><b style="color:${TC[pro]}">✔ Qollaw ushın:</b><ul>${HP[k][0].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b style="color:${TC[con]}">✖ Qarsı shıǵıw ushın:</b><ul>${HP[k][1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div><p class="mu2">Jeńimpazdı dálildiń kúshine, mısallarǵa hám filosoflarǵa silteme jasawǵa qarap anıqlań.</p></details>
   ${aw?resHTML(true,Object.entries(aw).map(([t,v])=>`${TEAMS[t]} +${v}`).join(" · ")):
   `<div class="acts2" style="justify-content:center"><button class="tb" style="--c:${TC[pro]}" data-pw="${pro}">Jeńdi: ${TEAMS[pro]}</button><button class="tb" style="--c:${TC[con]}" data-pw="${con}">Jeńdi: ${TEAMS[con]}</button><button class="tb ghost" data-pw="-1">Teń (+10 ekewine)</button></div>`}`;
   if(!aw){c.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>{stopT();const w=+b.dataset.pw;award(s.id,w<0?{[pro]:10,[con]:10}:{[w]:15,[w===pro?con:pro]:5});render()});bindTimer(60)}
