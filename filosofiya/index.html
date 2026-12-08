@@ -70,6 +70,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sit{font-size:clamp(22px,2.8vw,34px);font-weight:700;line-height:1.3;margin:0 0 10px}
 .hint{color:var(--mu);font-size:clamp(16px,1.8vw,20px);margin:0 0 18px}
 .marks{display:flex;gap:10px;flex-wrap:wrap}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;background:var(--bg);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:clamp(15px,1.7vw,19px)}
+.crit b{grid-column:1/-1}.crit i{font-style:normal;font-weight:800;color:var(--gold)}
+@media(max-width:700px){.crit{grid-template-columns:1fr}}
 .tip{margin:0 0 16px;border:1.5px dashed var(--ln);border-radius:14px;padding:10px 14px;background:#FBFAF6}
 .tip summary{cursor:pointer;font-weight:800;color:var(--mu);font-size:16px}
 .tip p{margin:10px 0 0;font-size:clamp(16px,1.7vw,19px)}.tip .mu2{color:var(--mu);font-size:15px}
@@ -179,7 +182,7 @@ function bindTimer(sec){$("#tp").onclick=()=>{if(paused){paused=false;tEnd=Date.
 
 const RN={1:["1-tur · Blic-soraw","Hár toparǵa gezek penen 5 soraw. Durıs juwap — 10 ball. Qáte bolsa, basqa topar juwap berip 5 ball ala aladı.","30 sekund"],
 2:["2-tur · Máddiy me, ruwxıy ma?","Ekrandaǵı sóz qádiriyattıń qaysı túrine kiredi? Hár toparǵa 3 sóz, hár durıs juwap — 5 ball.","15 sekund"],
-3:["3-tur · Ómirlik jaǵday","Topar 1 minut aqıldasadı hám qaysı qádiriyattı tańlaytuǵının dálilleydi. Múǵallim 0–20 ball qoyadı.","60 sekund"],
+3:["3-tur · Ómirlik jaǵday","Topar 1 minut aqıldasadı hám qaysı qádiriyattı tańlaytuǵının dálilleydi. Ball: qádiriyattı ataw 0–5 · dálil 0–5 · filosof yamasa túsinik 0–5 · topar birligi 0–5.","60 sekund · jámi 20 ball"],
 4:["Final · Ullı oylar","Pikirdiń avtorın úsh topar da qaǵazǵa jazadı hám birden kórsetedi. Hár durıs juwap — 15 ball.","30 sekund"]};
 const cols=()=>`<div class="cols">${TEAMS.map((n,t)=>`<div class="col" style="--c:${TC[t]};height:${[120,150,120][t]}px"><span>${n}</span></div>`).join("")}</div>`;
 
@@ -208,8 +211,9 @@ function render(){
     if(!aw){c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{stopT();st.sel[s.id]=b.dataset.k;award(s.id,b.dataset.k===q[1]?{[s.t]:5}:{});render()});bindTimer(15)}return}
   if(s.k==="r3"){const q=R3[s.i],aw=st.aw[s.id],v=aw?(aw[s.t]||0):null;
     c.innerHTML=`<div class="meta"><span class="tag">3-tur · ${s.i+1}/3</span>${tg}${timerHTML}</div><div class="tbar"><i id="tbi"></i></div>
-    <p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])} · Bahalaw: qádiriyattı durıs ataw, dálil, topardıń birligi.</p>
-    <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p>${esc(H3[s.i])}</p><p class="mu2">Ball: qádiriyattı ataw 0–5 · dálil 0–5 · filosof/túsinik 0–5 · topar birligi 0–5. Jaqsı — 15–20, ortasha — 5–10.</p></details>
+    <p class="sit">${esc(q[0])}</p><p class="hint">${esc(q[1])}</p>
+    <div class="crit"><b>Bahalaw ólshemi (jámi 20 ball):</b><span>Qádiriyattı anıq ataw — <i>0–5</i></span><span>Nege tańlaǵanın dálillew — <i>0–5</i></span><span>Filosof yamasa túsinik penen baylanıstırıw — <i>0–5</i></span><span>Topardıń birligi, anıq hám qısqa sóylew — <i>0–5</i></span></div>
+    <details class="tip"><summary>👁 Múǵallim ushın kórsetpe</summary><p>${esc(H3[s.i])}</p><p class="mu2">Jaqsı juwap — 15–20 ball, ortasha — 5–10 ball.</p></details>
     <div class="marks">${[0,5,10,15,20].map(p=>`<button class="tb${v===p?" on":""}" style="--c:${TC[s.t]}" data-p="${p}">${p}</button>`).join("")}</div>
     ${aw?`<div class="res ok">${TEAMS[s.t]} toparı +${v} ball</div>`:""}`;
     c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stopT();award(s.id,{[s.t]:+b.dataset.p});render()});
