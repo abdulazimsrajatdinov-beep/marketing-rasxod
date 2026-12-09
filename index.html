@@ -194,6 +194,7 @@ const colSum=(M,c)=>Object.values(M).reduce((a,r)=>a+(r[c]||0),0);
 let code=null;try{code=localStorage.getItem("mr_code")}catch(e){}
 let month=ym(new Date()),D=null,M={};const OPEN=new Set();
 const P=new URLSearchParams(location.search);
+if(P.get("k")){code=P.get("k").trim().toUpperCase();try{localStorage.setItem("mr_code",code)}catch(e){}history.replaceState(null,"",location.pathname)}
 if(P.get("r"))report(P.get("r"),P.get("m")||month);else if(code)load();else login();
 
 function login(err){
