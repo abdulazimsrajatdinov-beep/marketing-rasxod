@@ -137,29 +137,8 @@ table.r{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .tblw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;margin-bottom:18px}
 .rep h2{margin:22px 0 10px}
 @media print{body{background:#fff}.noprint{display:none!important}.tblw{border:0}.rep{padding:0;max-width:none}}
-.fn h2{display:flex;align-items:center;gap:10px}
-.fvis{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 16px}
-.fvis .st{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;min-width:220px;transition:width .3s}
-.fvis .st b{font-size:20px;font-weight:800}.fvis .st small{display:block;font-size:12px;font-weight:600;opacity:.85}
-.fvis .ar{font-size:12.5px;color:var(--mu);font-weight:700}
-.fk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
-.fk div{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:#FBFAF7}.fk span{display:block;color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.fk b{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.fw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px}
-table.ft{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
-.ft th,.ft td{padding:10px 8px;border-bottom:1px solid #F0ECE4;text-align:right;white-space:nowrap}
-.ft th{font-size:11.5px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#FBFAF7}
-.ft th:first-child,.ft td:first-child{text-align:left;padding-left:14px;font-weight:700}
-.ft tbody tr:last-child td{border-bottom:0}
-.ft input{width:82px;border:1.5px solid transparent;border-radius:10px;padding:9px 10px;text-align:right;font-size:15px;font-weight:600;background:#F6F4EF}
-.ft input:focus{outline:0;border-color:var(--ac);background:#fff;box-shadow:0 0 0 4px var(--ac2)}
-.ft input.saving{background:#EEF3F1}.ft input.saved{background:var(--okb);border-color:#8FD0AE}.ft input.fail{background:var(--badb);border-color:var(--bad)}
-.ft td.cost{font-weight:800}
-@media(max-width:760px){.fk{grid-template-columns:1fr 1fr}.fk b{font-size:18px}.fvis .st{min-width:0}
- .fw{border:0;overflow:visible}table.ft{min-width:0;display:block}.ft thead{display:none}.ft tbody,.ft tfoot{display:block}
- .ft tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
- .ft td{display:flex;flex-direction:column;gap:4px;padding:0!important;border:0!important;text-align:left!important;white-space:normal}
- .ft td::before{content:attr(data-l);font-size:11.5px;color:var(--mu);font-weight:700}.ft td:first-child{grid-column:1/-1;font-size:16px}.ft td:first-child::before{display:none}
- .ft input{width:100%}.ft tfoot tr{background:#1E3A34}.ft tfoot td::before{color:#A9C2B9}}.ft tfoot td{font-weight:800;background:#1E3A34;color:#fff;border:0}
+.g td.pc{font-weight:800;color:var(--ac)}
+.g input.stu{width:84px}
 </style>
 </head>
 <body>
@@ -244,27 +223,19 @@ function render(){
    <button class="btn sec" id="sh">Básshıǵa jiberiw</button></div>
   <div class="card total" id="kp"></div>
   <p class="mu hint"><span class="dot" style="background:var(--ok)"></span>Filialdıń atın basıp, katakların ashıń. Katakqa basıp, atın, túsindirmesin hám summasın jazıń, mısalı: Rasul · 30 video · 3 000 000.</p>
-  <div class="tw"><table class="g"><thead><tr><th>Filial</th>${CATS.map(c=>`<th><span class="h"><span class="dot" style="background:${CC[c]}"></span>${c}</span></th>`).join("")}<th>Jámi</th><th>Limit</th></tr></thead>
+  <div class="tw"><table class="g"><thead><tr><th>Filial</th>${CATS.map(c=>`<th><span class="h"><span class="dot" style="background:${CC[c]}"></span>${c}</span></th>`).join("")}<th>Jámi</th><th>Kelgen oqıwshı</th><th>1 oqıwshı baxası</th><th>Limit</th></tr></thead>
   <tbody>${D.branches.map((b,i)=>`<tr class="${OPEN.has(b.id)?"":"cl"}" id="tr-${b.id}"><td class="bn"><button type="button" class="bh" data-tg="${b.id}" aria-expanded="${OPEN.has(b.id)}"><span class="av" style="background:${BC[i%6]}" aria-hidden="true">${esc(b.name[0])}</span><span>${esc(b.name)}</span><span class="ov" id="ov-${b.id}"></span><span class="bt" id="bt-${b.id}">${fmt(rowSum(M,b.id))}<small>sum</small></span><span class="ch" aria-hidden="true">▼</span></button></td>
     ${CATS.map(c=>`<td data-l="${c}">${blCell(b,c)}</td>`).join("")}
-    <td class="tot" data-l="Jámi" id="rt-${b.id}">${fmt(rowSum(M,b.id))}</td><td class="lc" data-l="Limit" id="lc-${b.id}">${limitCell(b)}</td></tr>`).join("")}</tbody>
-  <tfoot><tr><td class="bn">Jámi</td>${CATS.map(c=>`<td data-l="${c}" id="ct-${c}">${fmt(colSum(M,c))}</td>`).join("")}<td data-l="Barlıǵı" id="ct-all">${fmt(T)}</td><td></td></tr></tfoot></table></div>
-  <div class="card fn" style="margin-bottom:16px"><h2><span class="dot" style="background:var(--gold)"></span>Oqıwshı voronkası · ${mname(month)}</h2>
-   <p class="mu" style="margin:-6px 0 14px">Hár filial boyınsha neshe adam qızıqqanın (lid), neshewi sınaq sabaqqa kelgenin hám neshewi oqıwǵa túskenin jazıń. 1 oqıwshı baxası = filial rasxodı ÷ oqıwǵa túskenler.</p>
-   <div id="fnTop"></div>
-   <div class="fw"><table class="ft"><thead><tr><th>Filial</th><th>Lid (qızıqqan)</th><th>Sınaq sabaq</th><th>Oqıwǵa túsken</th><th>Konversiya</th><th>1 lid baxası</th><th>1 oqıwshı baxası</th></tr></thead>
-   <tbody>${D.branches.map(b=>{const f=FN(b.id);return `<tr><td>${esc(b.name)}</td>
-     ${["l","t","s"].map(k=>`<td data-l="${FL[k]}"><input inputmode="numeric" data-fb="${b.id}" data-fk="${k}" value="${f[k]||""}" placeholder="0" aria-label="${esc(b.name)} · ${FL[k]}"></td>`).join("")}
-     <td data-l="Konversiya" id="fc-${b.id}"></td><td data-l="1 lid" id="fl-${b.id}"></td><td data-l="1 oqıwshı" class="cost" id="fs-${b.id}"></td></tr>`}).join("")}</tbody>
-   <tfoot><tr><td>Jámi</td><td data-l="Lid" id="fT-l"></td><td data-l="Sınaq" id="fT-t"></td><td data-l="Túsken" id="fT-s"></td><td data-l="Konversiya" id="fT-c"></td><td data-l="1 lid" id="fT-lc"></td><td data-l="1 oqıwshı" id="fT-sc"></td></tr></tfoot></table></div></div>
+    <td class="tot" data-l="Jámi" id="rt-${b.id}">${fmt(rowSum(M,b.id))}</td><td data-l="Kelgen oqıwshı"><input class="stu" inputmode="numeric" data-sb="${b.id}" value="${STU(b.id)||""}" placeholder="0" aria-label="${esc(b.name)} · kelgen oqıwshı"></td><td class="pc" data-l="1 oqıwshı baxası" id="pc-${b.id}"></td><td class="lc" data-l="Limit" id="lc-${b.id}">${limitCell(b)}</td></tr>`).join("")}</tbody>
+  <tfoot><tr><td class="bn">Jámi</td>${CATS.map(c=>`<td data-l="${c}" id="ct-${c}">${fmt(colSum(M,c))}</td>`).join("")}<td data-l="Barlıǵı" id="ct-all">${fmt(T)}</td><td data-l="Kelgen oqıwshı" id="sT"></td><td data-l="1 oqıwshı baxası" id="pT"></td><td></td></tr></tfoot></table></div>
   <div class="cats"><div class="card" id="cats"></div><div class="card" id="rank"></div></div></div>`;
-  drawCats();drawFn();
-  document.querySelectorAll("[data-fb]").forEach(inp=>{
-    inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,6)});
+  drawCats();drawStu();
+  document.querySelectorAll("[data-sb]").forEach(inp=>{
+    inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,5)});
     inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();inp.blur()}});
-    inp.addEventListener("change",()=>saveFn(inp.dataset.fb,inp))});
+    inp.addEventListener("change",()=>saveStu(inp.dataset.sb,inp))});
   $("#mp").onclick=()=>{month=shift(month,-1);load()};$("#mn").onclick=()=>{month=shift(month,1);load()};$("#sh").onclick=openShare;
-  document.querySelectorAll(".g input").forEach(inp=>{
+  document.querySelectorAll(".g input[data-c]").forEach(inp=>{
     inp.addEventListener("input",()=>{const d=inp.value.replace(/\D/g,"");inp.value=d?fmt(+d):""});
     inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();inp.blur()}});
     inp.addEventListener("change",()=>save(inp));
@@ -274,27 +245,14 @@ function render(){
     if(op)OPEN.add(id);else OPEN.delete(id);x.setAttribute("aria-expanded",op)});
   overDots();
 }
-const FL={l:"Lid",t:"Sınaq sabaq",s:"Oqıwǵa túsken"};
-function FN(b){const f=(D.funnel||{})[b]||{};return{l:+f.l||0,t:+f.t||0,s:+f.s||0}}
-const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
-const per=(sum,n)=>n?fmt(sum/n)+" sum":"—";
-function drawFn(){if(!$("#fnTop"))return;let L=0,Tt=0,S=0,spS=0,spL=0;
-  D.branches.forEach(b=>{const f=FN(b.id),sp=rowSum(M,b.id);L+=f.l;Tt+=f.t;S+=f.s;if(f.s)spS+=sp;if(f.l)spL+=sp;
-    $("#fc-"+b.id).textContent=f.l&&f.s?pct(f.s,f.l):"—";$("#fl-"+b.id).textContent=per(sp,f.l);$("#fs-"+b.id).textContent=per(sp,f.s)});
-  const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0);
-  $("#fT-l").textContent=fmt(L);$("#fT-t").textContent=fmt(Tt);$("#fT-s").textContent=fmt(S);$("#fT-c").textContent=L&&S?pct(S,L):"—";
-  $("#fT-lc").textContent=per(spL,L);$("#fT-sc").textContent=per(spS,S);
-  const mx=Math.max(L,Tt,S,1),w=v=>Math.max(58,Math.round(v/mx*100))+"%";
-  $("#fnTop").innerHTML=(L||Tt||S)?`<div class="fk"><div><span>Jumsalǵan</span><b>${fmt(T)} sum</b></div><div><span>Oqıwǵa túsken</span><b>${fmt(S)} adam</b></div><div><span>1 oqıwshı baxası</span><b>${per(spS,S)}</b></div><div><span>1 lid baxası</span><b>${per(spL,L)}</b></div></div>
-   <div class="fvis"><div class="st" style="width:${w(L)};background:#3B6B5C"><span>Lid (qızıqqan)</span><b>${fmt(L)}</b></div>
-   <div class="ar">↓ ${pct(Tt,L)} sınaqqa keldi</div><div class="st" style="width:${w(Tt)};background:#2C5247"><span>Sınaq sabaqqa kelgen</span><b>${fmt(Tt)}</b></div>
-   <div class="ar">↓ ${pct(S,Tt)} oqıwǵa tústi</div><div class="st" style="width:${w(S)};background:#1E3A34"><span>Oqıwǵa túsken</span><b>${fmt(S)}</b></div></div>`
-   :'<p class="mu hint" style="margin-bottom:14px">Bul ayǵa ele san jazılmaǵan. Tómendegi kestege jazıń.</p>'}
-async function saveFn(b,inp){const v={};document.querySelectorAll(`[data-fb="${b}"]`).forEach(x=>v[x.dataset.fk]=+x.value||0);
-  inp.classList.remove("saved","fail");inp.classList.add("saving");
-  try{await rpc("mr_funnel_set",{p_code:code,p_branch:b,p_month:month,p_leads:v.l,p_trial:v.t,p_students:v.s});
-    D.funnel=D.funnel||{};if(v.l||v.t||v.s)D.funnel[b]=v;else delete D.funnel[b];
-    inp.classList.remove("saving");inp.classList.add("saved");setTimeout(()=>inp.classList.remove("saved"),1200);drawFn()}
+const STU=b=>+(((D.funnel||{})[b]||{}).s)||0;
+const per=(sum,n)=>n?fmt(sum/n):"—";
+function drawStu(){let S=0,sp=0;D.branches.forEach(b=>{const n=STU(b.id),t=rowSum(M,b.id);S+=n;if(n)sp+=t;const e=$("#pc-"+b.id);if(e)e.textContent=per(t,n)});
+  if($("#sT"))$("#sT").textContent=fmt(S);if($("#pT"))$("#pT").textContent=per(sp,S)}
+async function saveStu(b,inp){const v=+inp.value||0;inp.classList.remove("saved","fail");inp.classList.add("saving");
+  try{await rpc("mr_funnel_set",{p_code:code,p_branch:b,p_month:month,p_leads:0,p_trial:0,p_students:v});
+    D.funnel=D.funnel||{};if(v)D.funnel[b]={s:v};else delete D.funnel[b];
+    inp.classList.remove("saving");inp.classList.add("saved");setTimeout(()=>inp.classList.remove("saved"),1200);drawStu()}
   catch(e){inp.classList.remove("saving");inp.classList.add("fail");toast("Saqlanbadı. Internetti tekseriń.")}}
 function overDots(){D.branches.forEach(b=>{const s=rowSum(M,b.id),bu=+(D.budgets[b.id]||0),e=$("#ov-"+b.id);if(!e)return;
   e.style.background=bu?(s>bu?"var(--bad)":(s/bu>.85?"var(--warn)":"var(--ok)")):"transparent";e.title=bu?(s>bu?"Limitten asqan":"Limit ishinde"):""})}
@@ -311,7 +269,7 @@ function drawCats(){const T=CATS.reduce((a,c)=>a+colSum(M,c),0),cs=CATS.map(c=>[
    <div><div class="lbl">Eń úlken rasxod</div><div class="s">${top?top[0]:"—"}</div><div class="s2">${top?Math.round(top[1]/T*100)+"% ulıwma summadan":""}</div></div>`}
 function refreshTotals(){D.branches.forEach(b=>{$("#bt-"+b.id).innerHTML=fmt(rowSum(M,b.id))+"<small>sum</small>";CATS.forEach(c=>$("#bl-"+b.id+"-"+c).outerHTML=blCell(b,c));$("#rt-"+b.id).textContent=fmt(rowSum(M,b.id));$("#lc-"+b.id).innerHTML=limitCell(b)});
   CATS.forEach(c=>$("#ct-"+c).textContent=fmt(colSum(M,c)));const T=D.branches.reduce((a,b)=>a+rowSum(M,b.id),0);
-  $("#ct-all").textContent=fmt(T);drawCats();bindBud();overDots();drawFn()}
+  $("#ct-all").textContent=fmt(T);drawCats();bindBud();overDots();drawStu()}
 async function save(inp){const b=inp.dataset.b,c=inp.dataset.c,v=num(inp.value);
   inp.classList.remove("saved","fail");inp.classList.add("saving");
   try{await rpc("mr_set_cell",{p_code:code,p_branch:b,p_month:month,p_cat:c,p_amount:v});
@@ -368,19 +326,14 @@ async function report(tok,m){
   const spB=Object.keys(R.budgets).reduce((a,k)=>a+rowSum(RM,k),0);
   const nav=k=>location.search="?r="+encodeURIComponent(tok)+"&m="+shift(m,k);
   const body=all
-   ?`<h2>Filiallar hám rasxod túrleri</h2><div class="tblw"><table class="r"><thead><tr><th>Filial</th>${CATS.map(c=>`<th>${c}</th>`).join("")}<th>Jámi</th><th>Limit</th></tr></thead><tbody>
-     ${R.branches.map(b=>{const s=rowSum(RM,b.id),bu=+(R.budgets[b.id]||0);return `<tr><td>${esc(b.name)}</td>${CATS.map(c=>`<td>${RM[b.id]&&RM[b.id][c]?fmt(RM[b.id][c]):"—"}</td>`).join("")}<td><b>${fmt(s)}</b></td><td>${bu?fmt(bu)+" ("+Math.round(s/bu*100)+"%)":"—"}</td></tr>`}).join("")}
-     </tbody><tfoot><tr><td>Jámi</td>${CATS.map(c=>`<td>${fmt(colSum(RM,c))}</td>`).join("")}<td>${fmt(T)}</td><td>${budT?fmt(budT):"—"}</td></tr></tfoot></table></div>`
+   ?`<h2>Filiallar hám rasxod túrleri</h2><div class="tblw"><table class="r"><thead><tr><th>Filial</th>${CATS.map(c=>`<th>${c}</th>`).join("")}<th>Jámi</th><th>Oqıwshı</th><th>1 oqıwshı</th><th>Limit</th></tr></thead><tbody>
+     ${R.branches.map(b=>{const s=rowSum(RM,b.id),bu=+(R.budgets[b.id]||0);return `<tr><td>${esc(b.name)}</td>${CATS.map(c=>`<td>${RM[b.id]&&RM[b.id][c]?fmt(RM[b.id][c]):"—"}</td>`).join("")}<td><b>${fmt(s)}</b></td><td>${rS(b.id)||"—"}</td><td><b>${pr(s,rS(b.id))}</b></td><td>${bu?fmt(bu)+" ("+Math.round(s/bu*100)+"%)":"—"}</td></tr>`}).join("")}
+     </tbody><tfoot><tr><td>Jámi</td>${CATS.map(c=>`<td>${fmt(colSum(RM,c))}</td>`).join("")}<td>${fmt(T)}</td><td>${fS||"—"}</td><td>${pr(fSp,fS)}</td><td>${budT?fmt(budT):"—"}</td></tr></tfoot></table></div>`
    :`<h2>Rasxod túrleri</h2><div class="tblw"><table class="r"><thead><tr><th>Túri</th><th>Summa</th><th>Úlesi</th></tr></thead><tbody>
      ${CATS.map(c=>{const v=(RM[R.scope]||{})[c]||0;return `<tr><td>${c}</td><td>${v?fmt(v):"—"}</td><td>${v&&T?Math.round(v/T*100)+"%":"—"}</td></tr>`}).join("")}
      </tbody><tfoot><tr><td>Jámi</td><td>${fmt(T)} sum</td><td></td></tr></tfoot></table></div>`;
-  const RF=R.funnel||{},rb=all?R.branches:R.branches.filter(b=>b.id===R.scope);
-  const fr=rb.map(b=>{const f=RF[b.id]||{},sp=rowSum(RM,b.id);return{b,l:+f.l||0,t:+f.t||0,s:+f.s||0,sp}});
-  const fL=fr.reduce((a,x)=>a+x.l,0),fTt=fr.reduce((a,x)=>a+x.t,0),fS=fr.reduce((a,x)=>a+x.s,0),fSp=fr.filter(x=>x.s).reduce((a,x)=>a+x.sp,0),fLp=fr.filter(x=>x.l).reduce((a,x)=>a+x.sp,0);
-  const pc=(a,b)=>b?Math.round(a/b*100)+"%":"—",pr=(a,n)=>n?fmt(a/n):"—";
-  const fnS=(fL||fTt||fS)?`<h2>Oqıwshı voronkası</h2><div class="tblw"><table class="r"><thead><tr><th>${all?"Filial":"Basqısh"}</th><th>Lid</th><th>Sınaq sabaq</th><th>Oqıwǵa túsken</th><th>Konversiya</th><th>1 lid baxası</th><th>1 oqıwshı baxası</th></tr></thead><tbody>
-     ${fr.map(x=>`<tr><td>${esc(x.b.name)}</td><td>${x.l||"—"}</td><td>${x.t||"—"}</td><td>${x.s||"—"}</td><td>${x.l&&x.s?pc(x.s,x.l):"—"}</td><td>${pr(x.sp,x.l)}</td><td><b>${pr(x.sp,x.s)}</b></td></tr>`).join("")}
-     </tbody>${all?`<tfoot><tr><td>Jámi</td><td>${fL}</td><td>${fTt}</td><td>${fS}</td><td>${fL&&fS?pc(fS,fL):"—"}</td><td>${pr(fLp,fL)}</td><td>${pr(fSp,fS)}</td></tr></tfoot>`:""}</table></div>`:"";
+  const RF=R.funnel||{},rS=id=>+((RF[id]||{}).s)||0,pr=(a,n)=>n?fmt(a/n):"—";
+  const fS=R.branches.reduce((a,b)=>a+rS(b.id),0),fSp=R.branches.filter(b=>rS(b.id)).reduce((a,b)=>a+rowSum(RM,b.id),0);
   const IT=R.items||[];
   const blS=IT.length?`<h2>Tolıq dizim</h2><div class="tblw"><table class="r"><thead><tr><th>Túri</th><th>Atı</th><th>Túsindirme</th>${all?"<th>Filial</th>":""}<th>Summa</th></tr></thead><tbody>
      ${CATS.flatMap(c=>IT.filter(x=>x.cat===c).map(x=>`<tr><td>${c}</td><td>${esc(x.name)}</td><td style="white-space:normal;text-align:left">${esc(x.note||"—")}</td>${all?`<td>${esc(bn[x.branch])}</td>`:""}<td>${fmt(x.amount)}</td></tr>`)).join("")}
@@ -391,9 +344,9 @@ async function report(tok,m){
    <button class="btn" onclick="window.print()">PDF / Basıp shıǵarıw</button></div></header>
   <div class="kpis"><div><span>Jumsalǵan</span><b>${fmt(T)} sum</b></div>
    <div><span>Limit</span><b>${budT?fmt(budT)+" sum":"—"}</b></div>
-   ${fS?`<div><span>Oqıwǵa túsken</span><b>${fS} adam</b></div><div><span>1 oqıwshı baxası</span><b>${pr(fSp,fS)} sum</b></div>`:""}
+   ${fS?`<div><span>Kelgen oqıwshı</span><b>${fS} adam</b></div><div><span>1 oqıwshı baxası</span><b>${pr(fSp,fS)} sum</b></div>`:""}
    <div><span>${budT?(spB>budT?"Limitten asqanı":"Limitten qaldıq"):"Eń kóp rasxod"}</span><b>${budT?fmt(Math.abs(budT-spB))+" sum":(T?CATS.map(c=>[c,all?colSum(RM,c):((RM[R.scope]||{})[c]||0)]).sort((a,b)=>b[1]-a[1])[0][0]:"—")}</b></div></div>
-  ${body}${fnS}${blS}</div>`;
+  ${body}${blS}</div>`;
   $("#rp").onclick=()=>nav(-1);$("#rn").onclick=()=>nav(1);
 }
 </script>
