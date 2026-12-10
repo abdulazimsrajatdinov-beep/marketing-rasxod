@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /inc/
-Disallow: /send.php
-
-Sitemap: https://kyzylkum-trails.uz/sitemap.xml
